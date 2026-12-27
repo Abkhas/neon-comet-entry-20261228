@@ -29,10 +29,11 @@ export class HeadbuttComet60 {
     this.city = buildCity(seed);
     this.catX = 668; this.headHalf = 138; this.squash = 0; this.shake = 0;
     this.slowUntil = -1; this.wider = false; this.lastWave = 1;
-    // Attract pose: the title screen is mid-action — giant filled cat right,
-    // a large comet rebounding up-right off the forehead, title left, start
-    // button centred. Starting respawns the comet at the top.
-    this.comets = [{ x: 872, y: 196, vx: 300, vy: -320, r: 58 }];
+    // Attract pose (polish8, one subject): giant cat lower-right, ONE huge
+    // comet (r72) in contact with its crown ring, fat dotted trail running
+    // back into the ring — the headbutt itself is the cover. Title/rule/
+    // start stack small at left. Starting respawns the comet at the top.
+    this.comets = [{ x: 730, y: 275, vx: 267, vy: -339, r: 68, trailFloor: 412 }];
     this.sparks = []; this.particles = []; this.popups = []; this.burst = null;
     this.spawnSparks(1);
     this.message = ''; this.messageUntil = 0;
@@ -57,10 +58,10 @@ export class HeadbuttComet60 {
   stageShot(kind) {
     if (kind === 'cover') {
       this.mode = 'title'; this.elapsed = 0; this.score = 0; this.bank = 0;
-      this.catX = 660; this.comets = [{ x: 872, y: 196, vx: 300, vy: -320, r: 58 }];
-      // Cover cat sits 34px lower than the lifted play cat (see drawCat
-      // lift), so the burst sits on its cover forehead line.
-      this.burst = { x: 668, y: HEAD_TOP + 34 - 16, until: 1e9, big: true };
+      // One-subject hierarchy: cat hw248 at x650 (cover lift +70 → crown
+      // y400), comet r72 striking the crown ring, trail into the ring.
+      this.catX = 650; this.comets = [{ x: 730, y: 275, vx: 267, vy: -339, r: 68, trailFloor: 412 }];
+      this.burst = { x: 650, y: HEAD_TOP + 70 - 2, until: 1e9, big: true };
       this.popups = [];
       this.sparks = [
         { x: 120, y: 372, phase: 1, taken: false },
@@ -77,14 +78,19 @@ export class HeadbuttComet60 {
       this.catX = 430; this.combo = 6; this.lastWave = 5;
       this.message = 'WAVE 5 · ROOF RAIN — 2 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 185, 745, 865, 975]) smashNearest(this.city, sx);
+      // Contact moment, fully in the crop band: comet r52 centred 8px off
+      // the crown (perfect), its underside touching the gold ring, burst
+      // ring over the crown, trail dots running into the contact point.
+      // Whole cat head y252–526 inside the band; PERFECT +25 clear right
+      // of the sign, clear of both comets, nothing overlapping.
       this.comets = [
-        { x: 468, y: 328, vx: 250, vy: -520, r: 50 },
-        { x: 845, y: 224, vx: -95, vy: 395, r: 44 }];
+        { x: 438, y: 268, vx: 250, vy: -520, r: 52, trailFloor: 342 },
+        { x: 878, y: 252, vx: -95, vy: 395, r: 44 }];
       this.burst = { x: 430, y: HEAD_TOP - 2, until: 1e9, big: true };
-      this.popups = [{ x: 555, y: 330, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 36 }];
+      this.popups = [{ x: 558, y: 256, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 36 }];
       this.sparks = [
-        { x: 620, y: 238, phase: 5, taken: false },
-        { x: 700, y: 170, phase: 1, taken: false }];
+        { x: 700, y: 152, phase: 5, taken: false },
+        { x: 628, y: 368, phase: 1, taken: false }];
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 140;
       this.bounces = 34; this.perfects = 12; this.misses = 7; this.sparksGot = 31; this.bestCombo = 9;
@@ -233,7 +239,9 @@ export class HeadbuttComet60 {
         // Popup sits beside the cat (never on its face/ear), flipping side
         // near the right edge so the text stays in frame.
         const popW = perfect ? 230 : 70;
-        const popX = c.x + 175 + popW < W ? c.x + 175 : c.x - 175 - popW;
+        let popX = c.x + 175 + popW < W ? c.x + 175 : c.x - 175 - popW;
+        // Never let PERFECT slide under the centre-band HUD sign (x≤294).
+        if (perfect && popX < 310 && 310 + popW < W) popX = 310;
         this.popups.push({ x: Math.max(16, popX), y: HEAD_TOP - 96,
           text: perfect ? `PERFECT +${pts}` : `+${pts}`,
           color: perfect ? '#ffe45e' : '#aefcff', until: this.t + 0.9, size: perfect ? 34 : 26 });
@@ -368,11 +376,14 @@ export class HeadbuttComet60 {
       ctx.globalAlpha = 1;
     }
     for (const s of this.sparks) if (!s.taken) drawSpark(ctx, s, t);
-    // Impact burst behind the cat: rays halo the forehead while the gold
-    // CENTRE ring on the cat stays visible in the still.
-    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big);
-    // Cover cat is GIANT (display half-width 224 vs the 138 gameplay head):
-    // character-forward attract pose; starting the run restores play size.
+    // Cover halo: one warm glow behind cat + comet so the single subject
+    // lifts off the towers instead of reading flat (gate11 cover punch).
+    if (this.mode === 'title') {
+      const halo = ctx.createRadialGradient(660, 410, 40, 660, 410, 430);
+      halo.addColorStop(0, 'rgba(255,140,70,.38)'); halo.addColorStop(0.55, 'rgba(255,60,170,.16)');
+      halo.addColorStop(1, 'rgba(255,60,170,0)');
+      ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
+    }
     // Comet light pools on the rooftops: each comet throws a warm pool
     // onto the street below it, tying the focal light into the city.
     for (const c of this.comets) {
@@ -381,11 +392,35 @@ export class HeadbuttComet60 {
       ctx.fillStyle = pool;
       ctx.beginPath(); ctx.ellipse(c.x, 606, 150, 24, 0, 0, 7); ctx.fill();
     }
-    // Title cat keeps the lower cover composition (+34 lift offset);
-    // play/end cat rides the lifted HEAD_TOP, clear of the shop pills.
-    drawCat(ctx, this.catX, this.mode === 'title' ? 224 : this.headHalf, t,
-      this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0, this.mode === 'title' ? 34 : 0);
+    // Cover cat is GIANT (display half-width 248 vs the 138 gameplay head),
+    // lower-third dominant with its whole face in frame (crown y400, chin
+    // y596); end cat keeps its polish7 framing (+64); play cat rides the
+    // lifted HEAD_TOP with its whole head inside the sheet crop band.
+    drawCat(ctx, this.catX, this.mode === 'title' ? 248 : this.headHalf, t,
+      this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0,
+      this.mode === 'title' ? 70 : this.mode === 'over' ? 64 : 0);
+    // Impact burst OVER the crown (under the comet core): the shockwave
+    // ring + rays at the contact point stay visible in the still, so the
+    // headbutt moment reads instead of hiding behind the head.
+    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big);
     for (const c of this.comets) drawComet(ctx, c, t);
+    // Cover foreground: near rooftop silhouettes cropped by both bottom
+    // corners, in FRONT of the cat's body — nearest depth layer, framing
+    // the one subject. (Play/end keep the behind-cat rooftops + shop row.)
+    if (this.mode === 'title') {
+      ctx.fillStyle = '#07021c';
+      ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 562); ctx.lineTo(212, 562); ctx.lineTo(264, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, 576); ctx.lineTo(858, 576); ctx.lineTo(812, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#37f4ff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+      ctx.fillRect(0, 558, 212, 5); ctx.fillRect(858, 572, W - 858, 5); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#07021c';
+      ctx.fillRect(52, 506, 56, 56); // water-tower tank, left foreground
+      ctx.beginPath(); ctx.moveTo(45, 506); ctx.lineTo(80, 476); ctx.lineTo(115, 506); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#07021c'; ctx.lineWidth = 6; // antenna, right foreground
+      ctx.beginPath(); ctx.moveTo(950, 576); ctx.lineTo(950, 498); ctx.stroke();
+      ctx.fillStyle = Math.sin(t * 3) > 0 ? '#ff4d6d' : '#7a1f33';
+      ctx.beginPath(); ctx.arc(950, 493, 6, 0, 7); ctx.fill();
+    }
     for (const p of this.particles) {
       ctx.globalAlpha = Math.max(0, p.life * 1.8); ctx.fillStyle = p.color;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
@@ -427,9 +462,10 @@ export class HeadbuttComet60 {
       this.text(ctx, 'HEADBUTT', 36, 50, 88, '#37f4ff', 'left', 26);
       this.text(ctx, 'THE COMET', 36, 132, 88, '#ff4fd8', 'left', 26);
       // ONE rule line on the whole cover: what a miss costs, plain words.
-      // No subtitle, no SLIDE/CENTRE side text — the giant cat carries it.
-      this.pill(ctx, 36, 200, 620, 54, 'rgba(8,2,36,.88)');
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 346, 228, 27, '#ffe45e', 'center', 10, true);
+      // Polish8: shrunk (560×50, ends x596) so it clears the comet core —
+      // one subject (cat + striking comet) + one rule, nothing competing.
+      this.pill(ctx, 36, 200, 560, 50, 'rgba(8,2,36,.88)');
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 316, 226, 25, '#ffe45e', 'center', 10, true);
     } else if (this.mode !== 'over') {
       // CENTRE-BAND HUD SIGN (left, y120–356): score + timer + wave +
       // buildings all live in the vertical centre band that survives
@@ -470,10 +506,10 @@ export class HeadbuttComet60 {
     // duplicate HUD ring stacked on the forehead.
     for (const p of this.popups) this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
     if (this.mode === 'title') {
-      // Pill 2 of 2: big start button, clear of the risk rule above, the
-      // comet core up-right and the giant cat's ears below.
-      this.pill(ctx, 242, 272, 540, 62, 'rgba(255,47,150,.95)');
-      this.text(ctx, '▶ SPACE / TAP — 60s', 512, 304, 38, '#ffffff', 'center');
+      // Pill 2 of 2, shrunk and tucked under the rule at left (polish8):
+      // the centred 540px button competed with the cat/comet subject.
+      this.pill(ctx, 36, 268, 372, 52, 'rgba(255,47,150,.95)');
+      this.text(ctx, '▶ SPACE / TAP — 60s', 222, 295, 30, '#ffffff', 'center');
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {

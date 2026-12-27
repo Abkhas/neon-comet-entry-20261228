@@ -3,12 +3,16 @@
 // The cat is a FILLED character, not thin line-art: bright violet fur gradient,
 // cream muzzle, pink inner ears + cheeks, filled body, paws and a curling tail,
 // so it carries the cover at thumbnail size.
-export const HEAD_TOP = 394; // forehead line the comet bounces on (lifted
-// clear of the shop-pill row: chin/whiskers end above the pills at y590)
+export const HEAD_TOP = 330; // forehead line the comet bounces on. Polish8:
+// lifted so the WHOLE head (ears y252 → chin y526, bell y518) sits inside
+// the sheet small-row centre crop band (y≈106–533) — gate11's play thumb
+// cropped the chin/body at the band's bottom edge. Cover/end keep their
+// lower framing via draw offsets in game60.js.
 
 export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
   const hw = headHalf, top = HEAD_TOP + lift + squash * 10;
   const cy = top + 92;
+  const ry = 104 * Math.pow(hw / 138, 0.35); // cover giant head grows taller, not just wider
   ctx.save();
   ctx.translate(x, 0);
   // Contact shadow / rooftop pool of light under the cat.
@@ -23,46 +27,48 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
     ctx.shadowColor = col; ctx.shadowBlur = wdt > 36 ? 16 : 0;
     ctx.beginPath();
-    ctx.moveTo(-hw * 0.95, 618);
-    ctx.quadraticCurveTo(-hw * 1.38, 560, -hw * 1.22 + wag, 468);
+    ctx.moveTo(-hw * 0.95, 596);
+    ctx.quadraticCurveTo(-hw * 1.38, 534, -hw * 1.22 + wag, 442);
     ctx.stroke();
   }
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#ff4fd8'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 14;
-  ctx.beginPath(); ctx.arc(-hw * 1.22 + wag, 462, 19, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.arc(-hw * 1.22 + wag, 436, 19, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
   // Shoulders / body: filled bright fur, cropped by the footer strip.
-  const body = ctx.createLinearGradient(0, 556, 0, 648);
+  // Raised with the polish8 head lift so chin meets body (no floating head).
+  const body = ctx.createLinearGradient(0, 528, 0, 620);
   body.addColorStop(0, '#9b3dff'); body.addColorStop(1, '#5a1ab0');
   ctx.fillStyle = body;
-  ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI, 0); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 620, hw * 1.28, 92, 0, Math.PI, 0); ctx.fill();
   ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 7; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 18;
-  ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 620, hw * 1.28, 92, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
   ctx.shadowBlur = 0;
   // Painted depth on the body: cool shadow down the right flank, warm
   // rim on the left, darker fur stripes — a lit form, not a flat blob.
   ctx.save();
-  ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI, 0); ctx.clip();
+  ctx.beginPath(); ctx.ellipse(0, 620, hw * 1.28, 92, 0, Math.PI, 0); ctx.clip();
   const flank = ctx.createLinearGradient(-hw * 1.28, 0, hw * 1.28, 0);
   flank.addColorStop(0, 'rgba(255,170,220,.28)'); flank.addColorStop(0.45, 'rgba(0,0,0,0)');
   flank.addColorStop(1, 'rgba(16,0,52,.55)');
-  ctx.fillStyle = flank; ctx.fillRect(-hw * 1.3, 540, hw * 2.6, 110);
+  ctx.fillStyle = flank; ctx.fillRect(-hw * 1.3, 512, hw * 2.6, 110);
   ctx.strokeStyle = 'rgba(38,6,92,.65)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
   for (const sx of [-0.92, -0.72, 0.72, 0.92]) {
-    ctx.beginPath(); ctx.moveTo(sx * hw, 586);
-    ctx.quadraticCurveTo(sx * hw * 1.04, 612, sx * hw * 0.96, 636); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx * hw, 558);
+    ctx.quadraticCurveTo(sx * hw * 1.04, 584, sx * hw * 0.96, 608); ctx.stroke();
   }
   ctx.restore();
   // Cream chest patch.
   ctx.fillStyle = '#ffe9f6';
-  ctx.beginPath(); ctx.ellipse(0, 648, hw * 0.52, 62, 0, Math.PI, 0); ctx.fill();
-  // Front paws planted on the rooftop, toe lines inked in.
+  ctx.beginPath(); ctx.ellipse(0, 620, hw * 0.52, 62, 0, Math.PI, 0); ctx.fill();
+  // Front paws planted on the rooftop, toe lines inked in (just above the
+  // y590 shop-pill row, so they read in the full frame).
   for (const s of [-1, 1]) {
     ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
     ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.ellipse(s * hw * 0.66, 614, 48, 23, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s * hw * 0.66, 586, 48, 23, 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(20,4,60,.75)'; ctx.lineWidth = 4;
     for (const dx of [-16, 0, 16]) {
-      ctx.beginPath(); ctx.moveTo(s * hw * 0.66 + dx, 600); ctx.lineTo(s * hw * 0.66 + dx, 614); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(s * hw * 0.66 + dx, 572); ctx.lineTo(s * hw * 0.66 + dx, 586); ctx.stroke();
     }
   }
   // Ears: filled violet triangles, big pink inners (read at 192px).
@@ -86,21 +92,21 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
   const g = ctx.createLinearGradient(0, top - 10, 0, cy + 110);
   g.addColorStop(0, '#c44dff'); g.addColorStop(0.38, '#8b2be2'); g.addColorStop(1, '#5518a8');
   ctx.fillStyle = g;
-  ctx.beginPath(); ctx.ellipse(0, cy, hw, 104 - squash * 8, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, cy, hw, ry - squash * 8, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
   ctx.shadowBlur = 0;
   // Painted rim light: a hot pink edge down the comet-facing right side
   // of the head + ear, so the silhouette separates from the dark towers.
   ctx.strokeStyle = 'rgba(255,79,216,.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
   ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 16;
-  ctx.beginPath(); ctx.ellipse(0, cy, hw - 3, 101 - squash * 8, 0, -1.15, 0.75); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, cy, hw - 3, ry - 3 - squash * 8, 0, -1.15, 0.75); ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(hw * 0.98, top - 78); ctx.lineTo(hw * 0.82, top + 34); ctx.stroke();
   ctx.shadowBlur = 0;
   // Warm highlight where the comet light lands + rosy cheeks + cream muzzle:
   // filled face planes, so the head is a character, not an outline.
   ctx.save();
-  ctx.beginPath(); ctx.ellipse(0, cy, hw - 4, 100 - squash * 8, 0, 0, 7); ctx.clip();
+  ctx.beginPath(); ctx.ellipse(0, cy, hw - 4, ry - 4 - squash * 8, 0, 0, 7); ctx.clip();
   const hl = ctx.createRadialGradient(-hw * 0.3, top + 6, 8, -hw * 0.3, top + 6, hw * 1.15);
   hl.addColorStop(0, 'rgba(255,205,110,.55)'); hl.addColorStop(1, 'rgba(255,205,110,0)');
   ctx.fillStyle = hl; ctx.fillRect(-hw, top - 10, hw * 2, 220);
@@ -195,16 +201,6 @@ export function drawComet(ctx, c, t) {
   ctx.save();
   // Dotted trail scales with the comet: the big cover comet leaves a
   // fat dotted arc aimed back at the forehead it just bounced off.
-  ctx.strokeStyle = 'rgba(255,180,80,.95)';
-  ctx.lineWidth = Math.max(9, c.r * 0.24); ctx.lineCap = 'round';
-  ctx.setLineDash([1, 17]);
-  ctx.beginPath();
-  for (let i = 0; i <= 14; i++) {
-    const dt = i * 0.055, px = c.x - c.vx * dt, py = c.y - c.vy * dt + 260 * dt * dt;
-    if (py > HEAD_TOP - 6) break; // never draw the trail across the cat's face
-    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-  }
-  ctx.stroke();
   // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
   // where the comet is GOING (onto the centre marker, or onto a roof) is
   // unmistakable in a still.
@@ -239,11 +235,29 @@ export function drawComet(ctx, c, t) {
     fg.addColorStop(1, 'rgba(255,60,120,0)');
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, r, 0, 7); ctx.fill();
   }
+  // Dotted trail OVER the flame tail (polish8 eye: flame swallowed it):
+  // dark under-stroke + cream-gold fat dots pop against the purple towers
+  // at 384px, and the per-comet trail floor lets staged trails run all
+  // the way INTO the crown ring they just struck.
+  ctx.lineCap = 'round'; ctx.setLineDash([1, 20]);
+  for (const [wdt, col] of [[Math.max(10, c.r * 0.30) + 8, 'rgba(46,8,40,.55)'],
+                            [Math.max(10, c.r * 0.30), '#ffe9a8']]) {
+    ctx.strokeStyle = col; ctx.lineWidth = wdt;
+    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+    ctx.beginPath();
+    for (let i = 0; i <= 14; i++) {
+      const dt = i * 0.055, px = c.x - c.vx * dt, py = c.y - c.vy * dt + 260 * dt * dt;
+      if (py > (c.trailFloor ?? HEAD_TOP - 6)) break; // never across the face
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.shadowBlur = 0;
   // Core: white-hot centre, orange shell, pink rim — the one glowing focal.
   const core = ctx.createRadialGradient(c.x - 8, c.y - 10, 3, c.x, c.y, c.r + 16);
   core.addColorStop(0, '#ffffff'); core.addColorStop(0.35, '#ffe45e');
   core.addColorStop(0.68, '#ff8a2a'); core.addColorStop(1, 'rgba(255,47,150,0)');
-  ctx.fillStyle = core; ctx.shadowColor = '#ff8a2a'; ctx.shadowBlur = 42;
+  ctx.fillStyle = core; ctx.shadowColor = '#ff8a2a'; ctx.shadowBlur = 42 + c.r * 0.35;
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
@@ -263,15 +277,16 @@ export function drawStarburst(ctx, x, y, t, big = false) {
   ctx.beginPath(); ctx.ellipse(0, 0, ringR, ringR * 0.42, 0, 0, 7); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.ellipse(0, 0, ringR * 0.68, ringR * 0.29, 0, 0, 7); ctx.stroke();
+  // Short ticks OUTSIDE the ring only — long rays through the CENTRE ring
+  // read as a gold scribble over the crown at sheet size (polish8 eye).
   ctx.strokeStyle = '#ffe45e'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
-  const n = big ? 12 : 9, R = big ? 62 : 46;
+  const n = 8, R = big ? 84 : 62;
   for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2 + t * 0.7, r1 = 20, r2 = R * (i % 2 ? 0.62 : 1);
-    ctx.lineWidth = i % 2 ? 4 : 7;
+    const a = i / n * Math.PI * 2 + t * 0.7, r1 = R * 0.68, r2 = R * (i % 2 ? 0.86 : 1);
+    ctx.lineWidth = i % 2 ? 4 : 6;
     ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
     ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
   }
-  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, big ? 17 : 12, 0, 7); ctx.fill();
   ctx.restore();
 }
 
