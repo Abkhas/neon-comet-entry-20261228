@@ -13,6 +13,9 @@ export class HeadbuttComet60 {
     this.post = new ShaderPost(glCanvas, this.scene);
     this.keys = new Set(); this.pointerX = null;
     this.shot = opts.shot || null;
+    // Persistent best score (shown on the game-over screen); storage optional.
+    try { this.best = Number(localStorage.getItem('headbutt-comet-best')) || 0; }
+    catch { this.best = 0; }
     this.reset(opts.seed ?? 11);
     if (this.shot) this.stageShot(this.shot);
     this.bindInput(hudCanvas);
@@ -23,11 +26,12 @@ export class HeadbuttComet60 {
     this.score = 0; this.bank = 0; this.combo = 0; this.bestCombo = 0;
     this.bounces = 0; this.perfects = 0; this.misses = 0; this.sparksGot = 0;
     this.city = buildCity(seed);
-    this.catX = W / 2; this.headHalf = 138; this.squash = 0; this.shake = 0;
+    this.catX = 672; this.headHalf = 138; this.squash = 0; this.shake = 0;
     this.slowUntil = -1; this.wider = false; this.lastWave = 1;
-    // Attract pose: the title screen is mid-action — a large comet just
-    // headbutted off the forehead stripe. Starting respawns it at the top.
-    this.comets = [{ x: W / 2, y: HEAD_TOP - 80, vx: 190, vy: -520, r: 40 }];
+    // Attract pose: the title screen is mid-action — cat right, a large comet
+    // just headbutted off the forehead stripe, title left, start button
+    // centred. Starting respawns the comet at the top.
+    this.comets = [{ x: 672, y: HEAD_TOP - 46, vx: 190, vy: -520, r: 40 }];
     this.sparks = []; this.particles = []; this.popups = []; this.burst = null;
     this.spawnSparks(1);
     this.message = ''; this.messageUntil = 0;
@@ -43,43 +47,55 @@ export class HeadbuttComet60 {
         phase: this.rng() * 6.28, taken: false });
   }
   // Deterministic staged frames for screenshots: cover = clean attract screen
-  // frozen mid-headbutt (large comet, PERFECT clear of the cat, start pill
-  // clear of the trail, no shop/instruction clutter), play = wave 5 split
-  // comets with giant speed proof, end = city saved with rank + feats.
+  // (big title, one stakes chip, big centred start button, cat+comet right,
+  // no floating popup, nothing touching the frame edge), play = wave 5 split
+  // hazard comets 1.5x with danger rings + small wave chip, end = game over,
+  // city saved, rank + feats + best.
   stageShot(kind) {
     if (kind === 'cover') {
       this.mode = 'title'; this.elapsed = 0; this.score = 0; this.bank = 0;
-      this.catX = 512; this.comets = [{ x: 512, y: HEAD_TOP - 80, vx: 190, vy: -520, r: 40 }];
-      this.burst = { x: 512, y: HEAD_TOP - 10, until: 1e9, big: true };
-      // Beside the comet, above the ear tip — never on the cat.
-      this.popups = [{ x: 672, y: 316, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 40 }];
+      this.catX = 672; this.comets = [{ x: 672, y: HEAD_TOP - 46, vx: 190, vy: -520, r: 40 }];
+      this.burst = { x: 672, y: HEAD_TOP - 10, until: 1e9, big: true };
+      this.popups = []; // the stakes chip already says PERFECT +25
       this.sparks = [
-        { x: 150, y: 300, phase: 1, taken: false },
-        { x: 660, y: 222, phase: 3, taken: false },
-        { x: 905, y: 228, phase: 5, taken: false }];
+        { x: 120, y: 330, phase: 1, taken: false },
+        { x: 905, y: 250, phase: 3, taken: false },
+        { x: 950, y: 390, phase: 5, taken: false }];
     } else if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 43; this.score = 940; this.bank = 265;
       this.catX = 400; this.combo = 6; this.lastWave = 5;
       this.message = 'WAVE 5 — SPEED ×1.60'; this.messageUntil = 1e9;
       for (const sx of [60, 185, 745, 865, 975]) smashNearest(this.city, sx);
+      // Hazard comets 1.5x the old staged size (r31 -> r47), mid-fall with
+      // trajectory dots + danger ring, clear of the wave chip and the cat.
       this.comets = [
-        { x: 430, y: 322, vx: 210, vy: 330, r: 31 },
-        { x: 845, y: 300, vx: -260, vy: 240, r: 31 }];
+        { x: 415, y: 312, vx: 210, vy: 330, r: 47 },
+        { x: 850, y: 306, vx: -260, vy: 240, r: 47 }];
       this.burst = { x: 430, y: HEAD_TOP - 4, until: 1e9, big: true };
-      this.popups = [{ x: 560, y: 384, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 32 }];
+      // A full head width clear of the cat's face/ears, left of the burst.
+      this.popups = [{ x: 28, y: 392, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 32 }];
       this.sparks = [
         { x: 120, y: 190, phase: 1, taken: false },
         { x: 215, y: 262, phase: 3, taken: false },
-        { x: 640, y: 300, phase: 5, taken: false }];
+        { x: 640, y: 330, phase: 5, taken: false }];
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 140;
       this.bounces = 34; this.perfects = 12; this.misses = 7; this.sparksGot = 31; this.bestCombo = 9;
+      this.best = 1795;
       for (let i = 0; i < 7; i++) smashNearest(this.city, 90 + i * 140);
       this.catX = 512; this.comets = [{ x: 150, y: 110, vx: 120, vy: -80, r: 26 }];
       this.sparks = []; this.popups = []; this.burst = null;
       this.won = true;
     }
     this.t = 2.4;
+  }
+  // Run over: record the best score for the game-over screen.
+  finish(won) {
+    this.mode = 'over'; this.won = won;
+    if (this.score > this.best) {
+      this.best = this.score;
+      try { localStorage.setItem('headbutt-comet-best', String(this.best)); } catch { /* optional */ }
+    }
   }
   // End-of-run rank + feat title, from buildings left standing.
   rank() {
@@ -164,7 +180,7 @@ export class HeadbuttComet60 {
         this.comets.push(this.spawnComet(150 + this.rng() * (W - 300)));
     }
     if (this.elapsed >= RUN_SECONDS) {
-      this.mode = 'over'; this.won = standingCount(this.city) > 0; return;
+      this.finish(standingCount(this.city) > 0); return;
     }
     const speed = 620;
     if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) this.catX -= speed * dt;
@@ -224,7 +240,7 @@ export class HeadbuttComet60 {
           text: 'BUILDING SMASHED!', color: '#ff5d7a', until: this.t + 1.2, size: 30 });
         this.beep(140, 0.22);
         Object.assign(c, this.spawnComet(140 + this.rng() * (W - 280)));
-        if (!hit || standingCount(this.city) === 0) { this.mode = 'over'; this.won = false; }
+        if (!hit || standingCount(this.city) === 0) this.finish(false);
       }
     }
     for (const p of this.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; }
@@ -272,8 +288,8 @@ export class HeadbuttComet60 {
     ctx.globalAlpha = 1;
     ctx.restore();
   }
-  text(ctx, str, x, y, size, color, align = 'left', glow = 0) {
-    ctx.font = `900 ${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  text(ctx, str, x, y, size, color, align = 'left', glow = 0, narrow = false) {
+    ctx.font = narrow ? `900 ${size}px Arial, sans-serif` : `900 ${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
     if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
     ctx.lineWidth = Math.max(3, size / 9); ctx.strokeStyle = 'rgba(4,0,24,.88)';
     ctx.strokeText(str, x, y); ctx.fillStyle = color; ctx.fillText(str, x, y);
@@ -290,12 +306,16 @@ export class HeadbuttComet60 {
     const wave = waveOf(Math.min(this.elapsed, 59.9));
     const remain = Math.max(0, RUN_SECONDS - this.elapsed);
     if (this.mode === 'title') {
-      // Clean attract cover: title, one mechanic line, nothing else up top.
-      // (Shop + full controls live in play / README, off the cover shot.)
-      this.text(ctx, 'HEADBUTT', 36, 56, 68, '#37f4ff', 'left', 24);
-      this.text(ctx, 'THE COMET', 36, 124, 68, '#ff4fd8', 'left', 24);
-      this.pill(ctx, 36, 164, 348, 46, 'rgba(8,2,36,.82)');
-      this.text(ctx, 'CENTRE = PERFECT +25', 210, 188, 27, '#ffe45e', 'center', 10);
+      // Clean attract cover: big title over a quieted skyline, ONE stakes
+      // chip (24 buildings + perfect value), nothing else up top. The giant
+      // counter and shop live in play/end, off the cover shot.
+      const scrim = ctx.createLinearGradient(0, 0, 680, 0);
+      scrim.addColorStop(0, 'rgba(3,0,22,.55)'); scrim.addColorStop(1, 'rgba(3,0,22,0)');
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 680, 248);
+      this.text(ctx, 'HEADBUTT', 36, 58, 86, '#37f4ff', 'left', 26);
+      this.text(ctx, 'THE COMET', 36, 140, 86, '#ff4fd8', 'left', 26);
+      this.pill(ctx, 36, 184, 572, 52, 'rgba(8,2,36,.88)');
+      this.text(ctx, '24 BUILDINGS · CENTRE = PERFECT +25', 322, 211, 26, '#ffe45e', 'center', 10);
     } else if (this.mode !== 'over') {
       this.pill(ctx, 24, 18, 306, 60, 'rgba(8,2,36,.82)');
       this.text(ctx, `SCORE ${this.score}`, 44, 49, 36, '#ffffff');
@@ -308,58 +328,62 @@ export class HeadbuttComet60 {
       ctx.fillRect(360, 86, 324 * remain / RUN_SECONDS, 9);
     }
     // Giant number: buildings standing is the health bar, readable at 192px.
-    this.text(ctx, String(standing), 988, 74, 104, standing <= 6 ? '#ff5d7a' : '#ffe45e', 'right', 26);
-    this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
-    this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
+    // (Cover folds the 24 into the stakes chip instead — no competing count.)
+    if (this.mode === 'playing' || this.mode === 'paused') {
+      this.text(ctx, String(standing), 988, 74, 104, standing <= 6 ? '#ff5d7a' : '#ffe45e', 'right', 26);
+      this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
+      this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
+    }
     if (this.mode === 'playing' && this.combo >= 2) {
       this.pill(ctx, 392, 104, 260, 50, 'rgba(8,2,36,.82)');
       this.text(ctx, `COMBO ×${this.combo}`, 522, 130, 34, '#ffe45e', 'center', 14);
     }
-    // Giant speed proof: wave banner dominates the play shot's mid-frame.
-    if (this.message && this.messageUntil > t)
-      this.text(ctx, this.message, 512, 216, this.message.length > 24 ? 44 : 54, '#ffffff', 'center', 20);
+    // Wave/message proof as a small top chip — never a banner over the
+    // playfield or the hazard comets.
+    if (this.message && this.messageUntil > t) {
+      this.pill(ctx, 252, 164, 520, 54, 'rgba(8,2,36,.88)');
+      this.text(ctx, this.message, 512, 192, this.message.length > 22 ? 30 : 36,
+        '#ffffff', 'center', 14);
+    }
     for (const p of this.popups) this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
     if (this.mode === 'title') {
-      // Start pill bottom-left over the rooftops: clear of the comet, its
-      // predicted arc (upper right) and the cat's whiskers.
-      this.pill(ctx, 36, 496, 308, 58, 'rgba(255,47,150,.92)');
-      this.text(ctx, '▶ SPACE / TAP — 60s', 190, 526, 27, '#ffffff', 'center');
+      // Big centred start button, impossible to miss: clear of the chip
+      // above, the comet core below-right and the cat's ears.
+      this.pill(ctx, 262, 252, 500, 68, 'rgba(255,47,150,.95)');
+      this.text(ctx, '▶ SPACE / TAP — 60s', 512, 287, 38, '#ffffff', 'center');
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
       ctx.fillStyle = 'rgba(4,0,26,.58)'; ctx.fillRect(0, 120, W, H - 120);
       this.text(ctx, String(standing), 988, 74, 104, '#ffe45e', 'right', 26);
-      this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
-      this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
-      this.text(ctx, this.won ? 'CITY SAVED!' : 'CITY FLATTENED', 512, 160, 76,
-        this.won ? '#5dff9d' : '#ff5d7a', 'center', 26);
-      this.text(ctx, `${standing} OF 24 BUILDINGS STANDING`, 512, 226, 38, '#ffe45e', 'center', 14);
-      // Rank + feat title, then the feat stats — the end shot proves a result.
+      this.text(ctx, this.won ? 'GAME OVER — CITY SAVED!' : 'GAME OVER — CITY FLATTENED',
+        512, 158, this.won ? 58 : 50, this.won ? '#5dff9d' : '#ff5d7a', 'center', 26);
+      this.text(ctx, `${standing} OF 24 BUILDINGS STANDING`, 512, 218, 38, '#ffe45e', 'center', 14);
+      // Rank + feat title, then the feat stats + best — the end shot proves
+      // a finished result, not just a win state.
       const [grade, featTitle] = this.rank();
-      this.pill(ctx, 262, 258, 500, 58, 'rgba(8,2,36,.88)');
-      this.text(ctx, `RANK ${grade} — ${featTitle}`, 512, 288, 34, '#ffe45e', 'center', 14);
-      this.pill(ctx, 162, 324, 700, 82, 'rgba(4,0,26,.72)');
-      this.text(ctx, `SCORE ${this.score} · ${this.bounces} HEADBUTTS · ${this.perfects} PERFECT`, 512, 348, 28, '#ffffff', 'center');
-      this.text(ctx, `FEATS: BEST COMBO ×${this.bestCombo} · ${this.sparksGot}/48 SPARKS · ${this.misses} SMASHED`, 512, 386, 24, '#aefcff', 'center');
-      this.pill(ctx, 322, 416, 380, 56, 'rgba(255,47,150,.92)');
-      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 445, 28, '#ffffff', 'center');
+      this.pill(ctx, 262, 242, 500, 58, 'rgba(8,2,36,.88)');
+      this.text(ctx, `RANK ${grade} — ${featTitle}`, 512, 272, 34, '#ffe45e', 'center', 14);
+      this.pill(ctx, 162, 312, 700, 116, 'rgba(4,0,26,.72)');
+      this.text(ctx, `SCORE ${this.score} · ${this.bounces} HEADBUTTS · ${this.perfects} PERFECT`, 512, 338, 28, '#ffffff', 'center');
+      this.text(ctx, `FEATS: BEST COMBO ×${this.bestCombo} · ${this.sparksGot}/48 SPARKS · ${this.misses} SMASHED`, 512, 372, 24, '#aefcff', 'center');
+      this.text(ctx, `BEST ${this.best.toLocaleString('en-US')}`, 512, 402, 28, '#ffe45e', 'center', 12);
+      this.pill(ctx, 322, 442, 380, 56, 'rgba(255,47,150,.92)');
+      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 471, 28, '#ffffff', 'center');
     }
-    // Footer: on the cover a clean scale strip (shop off the attract shot);
-    // in play/end the priced options, keys 1/2/3, bank on the right.
-    ctx.fillStyle = 'rgba(5,1,28,.94)'; ctx.fillRect(0, 602, W, 38);
-    ctx.fillStyle = '#37f4ff'; ctx.fillRect(0, 602, W, 2);
-    if (this.mode === 'title') {
-      this.text(ctx, '60 SECONDS · 6 WAVES · COMET SPLITS ×3 · MISS SMASHES 1 BUILDING',
-        512, 622, 23, '#aefcff', 'center', 8);
-    } else {
+    // Priced options in play/end as a floating bar inset 24px from every
+    // frame edge at 22px type — legible, never clipped. The cover carries
+    // no footer strip at all (chip + button already state the stakes).
+    if (this.mode !== 'title') {
+      this.pill(ctx, 24, 562, 976, 54, 'rgba(5,1,28,.94)');
       const opt = (x, label, price, key) => {
         const afford = this.bank >= price;
-        this.text(ctx, `[${key}] ${label} ${price}`, x, 622, 21, afford ? '#ffe45e' : '#8d86b8');
+        this.text(ctx, `[${key}] ${label} · ${price}`, x, 590, 22, afford ? '#ffe45e' : '#8d86b8', 'left', 0, true);
       };
-      opt(28, 'PATCH ROOF +3', PRICE_PATCH, 1);
-      opt(322, 'WIDER HEAD', PRICE_WIDER, 2);
-      opt(552, 'SLOW COMET', PRICE_SLOW, 3);
-      this.text(ctx, `✦ ${this.bank} SPARKS`, 988, 622, 22, '#ffe45e', 'right', 8);
+      opt(48, 'PATCH ROOF +3', PRICE_PATCH, 1);
+      opt(336, 'WIDER HEAD', PRICE_WIDER, 2);
+      opt(580, 'SLOW COMET', PRICE_SLOW, 3);
+      this.text(ctx, `✦ ${this.bank} SPARKS`, 976, 590, 22, '#ffe45e', 'right', 8, true);
     }
   }
   frame(dt) {

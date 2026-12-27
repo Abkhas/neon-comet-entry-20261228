@@ -16,7 +16,8 @@ Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **rank** (S Comet Tamer → C Still
-Standing) plus feat stats (perfects, best combo, sparks of 48).
+Standing) plus feat stats (perfects, best combo, sparks of 48) and a
+persistent **best score** on the game-over screen.
 **Space/tap** starts, **R** restarts, **P** pauses. **◀ ▶** / A·D / drag
 slides the cat; edge headbutts aim the rebound.
 
