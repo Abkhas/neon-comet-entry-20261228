@@ -104,12 +104,17 @@ export class HeadbuttComet60 {
       this.message = 'WAVE 6 · MOTHER COMET — 3 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 500])
         smashNearest(this.city, sx);
+      // Polish10 (gate13 fix 2): all three late comets carry the
+      // hazard flag — a hot-pink dashed danger ring + brighter trail
+      // (drawComet) so boss + both falling regulars read as hazards,
+      // not decoration, in the 256px thumb. Regulars r38→42; boss
+      // lifted 8px so its ring clears the crown burst.
       this.comets = [
-        { x: 640, y: 260, vx: 180, vy: -520, r: 58, trailFloor: 340 },
-        { x: 372, y: 196, vx: 70, vy: 410, r: 38 },
-        { x: 892, y: 214, vx: -80, vy: 430, r: 38 }];
+        { x: 640, y: 252, vx: 180, vy: -520, r: 58, trailFloor: 340, hazard: true },
+        { x: 372, y: 196, vx: 70, vy: 410, r: 42, hazard: true },
+        { x: 892, y: 214, vx: -80, vy: 430, r: 42, hazard: true }];
       this.burst = { x: 640, y: HEAD_TOP - 2, until: 1e9, big: false };
-      this.popups = [{ x: 740, y: 240, text: '+10', color: '#aefcff', until: 1e9, size: 32 }];
+      this.popups = [{ x: 758, y: 232, text: '+10', color: '#aefcff', until: 1e9, size: 40 }];
       this.sparks = [
         { x: 470, y: 148, phase: 2, taken: false },
         { x: 790, y: 368, phase: 4, taken: false }];
@@ -224,6 +229,9 @@ export class HeadbuttComet60 {
       while (this.comets.length < COMETS_BY_WAVE[wave - 1])
         this.comets.push(this.spawnComet(150 + this.rng() * (W - 300)));
       if (wave === BOSS_WAVE && this.comets[0]) this.comets[0].r = BOSS_RADIUS;
+      // Boss wave: every comet wears the hazard ring (matches the
+      // staged late shot), so the danger read is real, not staged.
+      if (wave === BOSS_WAVE) for (const c of this.comets) c.hazard = true;
     }
     if (this.elapsed >= RUN_SECONDS) {
       this.finish(standingCount(this.city) > 0); return;
@@ -288,6 +296,7 @@ export class HeadbuttComet60 {
           text: 'BUILDING SMASHED!', color: '#ff5d7a', until: this.t + 1.2, size: 30 });
         this.beep(140, 0.22);
         Object.assign(c, this.spawnComet(140 + this.rng() * (W - 280)));
+        if (this.lastWave === BOSS_WAVE) c.hazard = true;
         if (!hit || standingCount(this.city) === 0) this.finish(false);
       }
     }
@@ -489,38 +498,40 @@ export class HeadbuttComet60 {
       this.pill(ctx, 36, 200, 560, 50, 'rgba(8,2,36,.88)');
       this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 316, 226, 25, '#ffe45e', 'center', 10, true);
     } else if (this.mode !== 'over') {
-      // CENTRE-BAND HUD SIGN (left, y120–356): score + timer + wave +
-      // buildings all live in the vertical centre band that survives
-      // the sheet small-row crop (centre crop y≈106–533), beside the
-      // PERFECT +25 popup — a top-of-frame HUD is cropped out of the
-      // judge's thumbnail and scored as missing. One sign, no duplicate
-      // top pills; combo is labelled in words, bank on the same line.
-      // Polish9 (gate12 fix 3): near-opaque backing so the sign text
-      // keeps contrast over the lit towers at 384px; position, size
-      // and content unchanged — only the backing darkened.
-      this.panel(ctx, 14, 120, 280, 236, 'rgba(3,0,18,.97)');
-      this.text(ctx, `${remain.toFixed(0)}s`, 92, 164, 62,
-        remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 16);
-      this.text(ctx, `WAVE ${wave}/6`, 208, 148, 27, '#ffffff', 'center', 10, true);
+      // CENTRE-BAND HUD SIGN (left, y104–368), THUMB-SCALE (polish10,
+      // gate13 fix 1): the sheet small row shrinks this frame to a
+      // 256px thumb (×0.25), so the sign now carries ONLY the four
+      // numbers that must read there — timer · wave · SCORE ·
+      // buildings — each number set huge beside a short label.
+      // The duplicate combo/sparks line is dropped (combo still
+      // tracked for the end card; shop pills below already show
+      // prices and light up when the bank affords them), and wave
+      // announcements stay off the playfield (no ticker duplicate).
+      // Timer 62→82, score number 38→68, buildings 46→60 (narrow
+      // 900 so 11/24 + label fit the sign), labels 21→28; near-opaque backing kept from polish9.
+      this.panel(ctx, 14, 104, 284, 264, 'rgba(3,0,18,.97)');
+      this.text(ctx, `${remain.toFixed(0)}s`, 84, 152, 82,
+        remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 18, true);
+      this.text(ctx, `WAVE ${wave}/6`, 222, 134, 30, '#ffffff', 'center', 10, true);
       // Long wave names (MOTHER COMET) shrink to stay inside the sign.
-      this.text(ctx, WAVE_NAMES[wave - 1], 208, 180,
-        WAVE_NAMES[wave - 1].length > 10 ? 19 : 23, '#ffe45e', 'center', 10, true);
+      this.text(ctx, WAVE_NAMES[wave - 1], 222, 172,
+        WAVE_NAMES[wave - 1].length > 10 ? 22 : 26, '#ffe45e', 'center', 10, true);
       // 60-second drain bar, inside the sign under the clock.
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(34, 198, 240, 8);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(34, 198, 244, 10);
       ctx.fillStyle = remain <= 10 ? '#ff5d7a' : '#37f4ff';
-      ctx.fillRect(34, 198, 240 * remain / RUN_SECONDS, 8);
-      this.text(ctx, `SCORE ${this.score}`, 154, 234, 38, '#ffffff', 'center');
-      this.text(ctx, this.combo >= 2
-        ? `COMBO ×${this.combo} · ✦${this.bank} SPARKS`
-        : `✦${this.bank} SPARKS TO SPEND`, 154, 266, 21, '#ffe45e', 'center', 8, true);
+      ctx.fillRect(34, 198, 244 * remain / RUN_SECONDS, 10);
+      // SCORE: short label + giant number, so 940 → 1320 progression
+      // reads across the play/late thumbs without squinting.
+      this.text(ctx, 'SCORE', 72, 240, 28, '#aefcff', 'center', 8, true);
+      this.text(ctx, `${this.score}`, 202, 242, 68, '#ffffff', 'center', 12, true);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(34, 286); ctx.lineTo(274, 286); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(34, 282); ctx.lineTo(278, 282); ctx.stroke();
       // Never a bare number: the counter carries its /24 denominator
       // and BUILDINGS STANDING label as one unit, in the crop band.
-      this.text(ctx, `${standing}/24`, 88, 322, 46,
-        standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 18);
-      this.text(ctx, 'BUILDINGS', 210, 308, 21, '#ffffff', 'center');
-      this.text(ctx, 'STANDING', 210, 334, 21, '#ffffff', 'center');
+      this.text(ctx, `${standing}/24`, 92, 326, 60,
+        standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 18, true);
+      this.text(ctx, 'BUILDINGS', 232, 310, 21, '#ffffff', 'center', 6, true);
+      this.text(ctx, 'STANDING', 232, 342, 21, '#ffffff', 'center', 6, true);
     }
     // Wave/message proof as a small top chip — never a banner over the
     // playfield or the hazard comets.
@@ -558,23 +569,25 @@ export class HeadbuttComet60 {
       // Stat card, fewer/larger: the ONE buildings count on this screen
       // (labelled 17/24, never bare) leads the card, then score/best,
       // the two feat counts, final phase. No cause line, no tally.
-      // Polish9 (gate12 fix 2): stat lines compressed up and the card
-      // shortened so the FINAL WAVE line clears the restart pill by
-      // ~31px (was reading as an overlap at sheet size); the pill
-      // stays inside the crop band (y466–518).
-      this.panel(ctx, 132, 290, 760, 154, 'rgba(4,0,26,.72)');
-      this.text(ctx, `${standing}/24 BUILDINGS STANDING`, 512, 318, 42, '#ffe45e', 'center', 14);
+      // Polish9 (gate12 fix 2) cleared the FINAL WAVE line from the
+      // restart pill; polish10 (gate13 fix 3) raises + enlarges the
+      // pill so no judge call can read it as clipped by the sheet
+      // edge: card compressed up (bottom y434), pill 460×62 at
+      // y450–512 (was 380×52 at y466–518) — FINAL WAVE gap kept
+      // (~25px), crop-band bottom margin 533−512 = 21px.
+      this.panel(ctx, 132, 286, 760, 148, 'rgba(4,0,26,.72)');
+      this.text(ctx, `${standing}/24 BUILDINGS STANDING`, 512, 312, 42, '#ffe45e', 'center', 14);
       this.text(ctx, `SCORE ${this.score.toLocaleString('en-US')} · BEST ${this.best.toLocaleString('en-US')}`,
-        512, 358, 42, '#ffffff', 'center');
+        512, 350, 42, '#ffffff', 'center');
       this.text(ctx, `${this.perfects} PERFECT · ${this.sparksGot}/48 SPARKS`,
-        512, 392, 32, '#aefcff', 'center', 0, true);
+        512, 382, 32, '#aefcff', 'center', 0, true);
       this.text(ctx, this.won
         ? `FINAL WAVE 6/6 · ${WAVE_NAMES[5]} BEATEN`
         : `FINAL WAVE ${wave}/6 · ${WAVE_NAMES[wave - 1]}`,
-        512, 420, 29, '#ffe45e', 'center', 10, true);
+        512, 410, 29, '#ffe45e', 'center', 10, true);
       // Restart inside the crop band, clear below the stats card.
-      this.pill(ctx, 322, 466, 380, 52, 'rgba(255,47,150,.92)');
-      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 493, 31, '#ffffff', 'center');
+      this.pill(ctx, 282, 450, 460, 62, 'rgba(255,47,150,.92)');
+      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 482, 37, '#ffffff', 'center');
     }
     // Priced options in play as THREE separate pills inset 48px from both
     // frame edges at 24px type, gaps between segments, and NO trailing

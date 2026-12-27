@@ -240,8 +240,11 @@ export function drawComet(ctx, c, t) {
   // at 384px, and the per-comet trail floor lets staged trails run all
   // the way INTO the crown ring they just struck.
   ctx.lineCap = 'round'; ctx.setLineDash([1, 20]);
-  for (const [wdt, col] of [[Math.max(10, c.r * 0.30) + 8, 'rgba(46,8,40,.55)'],
-                            [Math.max(10, c.r * 0.30), '#ffe9a8']]) {
+  // Hazard comets (late wave) leave a fatter, whiter dotted trail so
+  // their fall path reads at thumb size, not just their cores.
+  const trailW = Math.max(10, c.r * 0.30) * (c.hazard ? 1.4 : 1);
+  for (const [wdt, col] of [[trailW + 8, 'rgba(46,8,40,.55)'],
+                            [trailW, c.hazard ? '#fff6cf' : '#ffe9a8']]) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
     ctx.beginPath();
@@ -261,9 +264,28 @@ export function drawComet(ctx, c, t) {
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
-  // No hazard-target ring: the white-hot core + flame tail + falling
-  // trajectory arrow already read as the threat; the dashed ring was
-  // HUD clutter competing with the gold CENTRE target on the forehead.
+  // Hazard ring (polish10, gate13 fix 2): ONLY flagged late-wave
+  // comets get it — a hot-pink dashed danger ring with four outward
+  // ticks, clearly distinct from the gold CENTRE ellipse on the
+  // forehead (round + pink + ticks vs flat + gold), so the boss and
+  // both falling regulars read as threats in the 256px thumb where
+  // the plain orange balls read as decoration. Ordinary comets keep
+  // no ring (polish6 clutter call still stands for them).
+  if (c.hazard) {
+    const rr = c.r + 17;
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.setLineDash([16, 11]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
+    ctx.setLineDash([]);
+    for (let i = 0; i < 4; i++) {
+      const a = i * Math.PI / 2 + Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(c.x + Math.cos(a) * (rr + 4), c.y + Math.sin(a) * (rr + 4));
+      ctx.lineTo(c.x + Math.cos(a) * (rr + 18), c.y + Math.sin(a) * (rr + 18));
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
   ctx.restore();
 }
 
