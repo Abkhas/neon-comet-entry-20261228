@@ -9,8 +9,9 @@ the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**;
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
-buildings**, left standing cracked and glowing — the giant `19/24 BUILDINGS
-STANDING` counter is your health bar. Survive all **6 named waves** (FIRST
+buildings**, left standing cracked, smoking and glowing — the `19/24 BUILDINGS
+STANDING` counter on the centre-band HUD sign (with the 60-second clock, named
+wave and score) is your health bar. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
 plus 2 regulars in wave 6) with buildings standing to save the city at dawn.

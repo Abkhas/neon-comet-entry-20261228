@@ -3,10 +3,11 @@
 // The cat is a FILLED character, not thin line-art: bright violet fur gradient,
 // cream muzzle, pink inner ears + cheeks, filled body, paws and a curling tail,
 // so it carries the cover at thumbnail size.
-export const HEAD_TOP = 428; // forehead line the comet bounces on
+export const HEAD_TOP = 394; // forehead line the comet bounces on (lifted
+// clear of the shop-pill row: chin/whiskers end above the pills at y590)
 
-export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
-  const hw = headHalf, top = HEAD_TOP + squash * 10;
+export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
+  const hw = headHalf, top = HEAD_TOP + lift + squash * 10;
   const cy = top + 92;
   ctx.save();
   ctx.translate(x, 0);
@@ -87,6 +88,14 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.ellipse(0, cy, hw, 104 - squash * 8, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
+  ctx.shadowBlur = 0;
+  // Painted rim light: a hot pink edge down the comet-facing right side
+  // of the head + ear, so the silhouette separates from the dark towers.
+  ctx.strokeStyle = 'rgba(255,79,216,.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 16;
+  ctx.beginPath(); ctx.ellipse(0, cy, hw - 3, 101 - squash * 8, 0, -1.15, 0.75); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(hw * 0.98, top - 78); ctx.lineTo(hw * 0.82, top + 34); ctx.stroke();
   ctx.shadowBlur = 0;
   // Warm highlight where the comet light lands + rosy cheeks + cream muzzle:
   // filled face planes, so the head is a character, not an outline.
@@ -184,7 +193,10 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
 export function drawComet(ctx, c, t) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,180,80,.95)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  // Dotted trail scales with the comet: the big cover comet leaves a
+  // fat dotted arc aimed back at the forehead it just bounced off.
+  ctx.strokeStyle = 'rgba(255,180,80,.95)';
+  ctx.lineWidth = Math.max(9, c.r * 0.24); ctx.lineCap = 'round';
   ctx.setLineDash([1, 17]);
   ctx.beginPath();
   for (let i = 0; i <= 14; i++) {
@@ -216,12 +228,12 @@ export function drawComet(ctx, c, t) {
   ctx.lineTo(ex + Math.cos(aa - 2.5) * 15, ey + Math.sin(aa - 2.5) * 15);
   ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
   }
-  // Flame tail opposite velocity.
-  const ang = Math.atan2(c.vy, c.vx);
+  // Flame tail opposite velocity, scaled to the comet's radius.
+  const ang = Math.atan2(c.vy, c.vx), fs = c.r / 46;
   for (let i = 0; i < 5; i++) {
-    const d = 26 + i * 17 + Math.sin(t * 22 + i * 2) * 5;
+    const d = (26 + i * 17 + Math.sin(t * 22 + i * 2) * 5) * fs;
     const fx = c.x - Math.cos(ang) * d, fy = c.y - Math.sin(ang) * d;
-    const r = 30 - i * 5;
+    const r = (30 - i * 5) * fs;
     const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, r);
     fg.addColorStop(0, `rgba(255,${190 - i * 28},60,${0.75 - i * 0.13})`);
     fg.addColorStop(1, 'rgba(255,60,120,0)');
@@ -243,6 +255,14 @@ export function drawComet(ctx, c, t) {
 
 export function drawStarburst(ctx, x, y, t, big = false) {
   ctx.save(); ctx.translate(x, y);
+  // Mid-headbutt impact ring on the crown: an expanding gold shockwave
+  // ellipse at the contact point, readable in a still frame.
+  const ringR = (big ? 74 : 52) * (1 + Math.sin(t * 6) * 0.06);
+  ctx.strokeStyle = 'rgba(255,228,94,.9)'; ctx.lineWidth = 6;
+  ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.ellipse(0, 0, ringR, ringR * 0.42, 0, 0, 7); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(0, 0, ringR * 0.68, ringR * 0.29, 0, 0, 7); ctx.stroke();
   ctx.strokeStyle = '#ffe45e'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
   const n = big ? 12 : 9, R = big ? 62 : 46;
   for (let i = 0; i < n; i++) {
@@ -257,11 +277,16 @@ export function drawStarburst(ctx, x, y, t, big = false) {
 
 export function drawSpark(ctx, s, t) {
   const pulse = 1 + Math.sin(t * 5 + s.phase) * 0.18;
-  ctx.save(); ctx.translate(s.x, s.y); ctx.scale(pulse, pulse); ctx.rotate(t * 1.6 + s.phase);
+  ctx.save(); ctx.translate(s.x, s.y); ctx.scale(pulse, pulse);
+  // Halo first: spark pickups must read as collectibles at thumbnail size.
+  const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 30);
+  halo.addColorStop(0, 'rgba(255,228,94,.55)'); halo.addColorStop(1, 'rgba(255,228,94,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fill();
+  ctx.rotate(t * 1.6 + s.phase);
   ctx.fillStyle = '#ffe45e'; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 16;
   ctx.beginPath();
   for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4, r = i % 2 ? 6 : 15;
+    const a = i * Math.PI / 4, r = i % 2 ? 7 : 18;
     i ? ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
   }
   ctx.closePath(); ctx.fill(); ctx.restore();

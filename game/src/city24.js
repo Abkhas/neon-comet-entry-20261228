@@ -86,6 +86,17 @@ export function drawCity(ctx, city, t) {
         for (let e = 0; e < 5; e++) ctx.fillRect(b.x + 10 + ((b.seed >> (e * 3)) % 44), topC + 44 + e * 26, 9, 13);
         ctx.fillStyle = 'rgba(255,110,60,.95)';
         for (let e = 0; e < 4; e++) ctx.fillRect(b.x + 8 + ((b.seed >> e) % 50), base - 8 - (e * 7) % 22, 4, 4);
+        // Smoke drifting off the broken top + ember glow pooled at the
+        // base: a smashed tower keeps burning, it does not just darken.
+        for (let p = 0; p < 3; p++) {
+          const px = b.x + b.w * (0.35 + p * 0.18) + Math.sin(t * 0.9 + b.seed % 7 + p) * 7;
+          const py = topC - 14 - p * 22 - ((t * 9 + b.seed % 13) % 16);
+          ctx.fillStyle = `rgba(150,140,190,${0.20 - p * 0.05})`;
+          ctx.beginPath(); ctx.ellipse(px, py, 20 + p * 8, 11 + p * 4, 0, 0, 7); ctx.fill();
+        }
+        const ember = ctx.createRadialGradient(b.x + b.w / 2, base, 4, b.x + b.w / 2, base, 56);
+        ember.addColorStop(0, 'rgba(255,110,60,.4)'); ember.addColorStop(1, 'rgba(255,110,60,0)');
+        ctx.fillStyle = ember; ctx.fillRect(b.x - 24, base - 26, b.w + 48, 32);
         continue;
       }
       // Painted volume: diagonal facade gradient (lit top-left, sinking
@@ -121,6 +132,23 @@ export function drawCity(ctx, city, t) {
       ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = back ? 6 : 14;
       ctx.fillRect(b.x - 1, b.top - 3, b.w + 2, back ? 3 : 5);
       ctx.shadowBlur = 0;
+      // Painted neon sign strip down some front facades (no text — a
+      // lit blade sign with segment ticks) + warm awning glow at street
+      // level: the front row reads as a lived-in arcade street.
+      if (!back && b.seed % 3 === 0) {
+        const sx = b.x + b.w - 13;
+        ctx.fillStyle = `hsla(${b.hue} 100% 68% / .9)`;
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;
+        ctx.fillRect(sx, b.top + 16, 7, Math.min(96, base - b.top - 40));
+        ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(4,0,22,.8)';
+        for (let sg = 0; sg < 5; sg++) ctx.fillRect(sx, b.top + 30 + sg * 18, 7, 3);
+      }
+      if (!back) {
+        const awn = ctx.createLinearGradient(0, base - 34, 0, base);
+        awn.addColorStop(0, `hsla(${b.hue} 100% 65% / 0)`);
+        awn.addColorStop(1, `hsla(${b.hue} 100% 65% / .22)`);
+        ctx.fillStyle = awn; ctx.fillRect(b.x + 3, base - 34, b.w - 6, 34);
+      }
       if (b.antenna) {
         ctx.strokeStyle = 'rgba(180,220,255,.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(b.x + b.w / 2, b.top); ctx.lineTo(b.x + b.w / 2, b.top - 26); ctx.stroke();
