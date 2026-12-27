@@ -1,5 +1,8 @@
 // Giant neon cat (the paddle) + flaming comet (the one glowing focal light).
 // The forehead contact point is the mechanic: centre = perfect, edge = angled rebound.
+// The cat is a FILLED character, not thin line-art: bright violet fur gradient,
+// cream muzzle, pink inner ears + cheeks, filled body, paws and a curling tail,
+// so it carries the cover at thumbnail size.
 export const HEAD_TOP = 428; // forehead line the comet bounces on
 
 export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
@@ -9,31 +12,77 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.translate(x, 0);
   // Contact shadow / rooftop pool of light under the cat.
   const pool = ctx.createRadialGradient(0, 612, 10, 0, 612, hw * 1.7);
-  pool.addColorStop(0, 'rgba(255,90,200,.34)'); pool.addColorStop(1, 'rgba(255,90,200,0)');
+  pool.addColorStop(0, 'rgba(255,90,200,.42)'); pool.addColorStop(1, 'rgba(255,90,200,0)');
   ctx.fillStyle = pool; ctx.beginPath(); ctx.ellipse(0, 612, hw * 1.7, 26, 0, 0, 7); ctx.fill();
-  // Shoulders / body cropped by the footer strip.
-  ctx.fillStyle = '#160b38';
+  // Curling tail behind the body (thick filled stroke, pink tip): the
+  // character reads as a cat in silhouette, not a floating head.
+  const wag = Math.sin(t * 2.2) * 10;
+  ctx.lineCap = 'round';
+  for (const [wdt, col] of [[42, '#37f4ff'], [32, '#8b2be2']]) {
+    ctx.strokeStyle = col; ctx.lineWidth = wdt;
+    ctx.shadowColor = col; ctx.shadowBlur = wdt > 36 ? 16 : 0;
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.95, 618);
+    ctx.quadraticCurveTo(-hw * 1.38, 560, -hw * 1.22 + wag, 468);
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#ff4fd8'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.arc(-hw * 1.22 + wag, 462, 19, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  // Shoulders / body: filled bright fur, cropped by the footer strip.
+  const body = ctx.createLinearGradient(0, 556, 0, 648);
+  body.addColorStop(0, '#9b3dff'); body.addColorStop(1, '#5a1ab0');
+  ctx.fillStyle = body;
   ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI, 0); ctx.fill();
-  ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 5; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 18;
+  ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 7; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
-  // Ears (big triangles read at 192px).
+  ctx.shadowBlur = 0;
+  // Cream chest patch.
+  ctx.fillStyle = '#ffe9f6';
+  ctx.beginPath(); ctx.ellipse(0, 648, hw * 0.52, 62, 0, Math.PI, 0); ctx.fill();
+  // Front paws planted on the rooftop, toe lines inked in.
+  for (const s of [-1, 1]) {
+    ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
+    ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.ellipse(s * hw * 0.66, 614, 48, 23, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(20,4,60,.75)'; ctx.lineWidth = 4;
+    for (const dx of [-16, 0, 16]) {
+      ctx.beginPath(); ctx.moveTo(s * hw * 0.66 + dx, 600); ctx.lineTo(s * hw * 0.66 + dx, 614); ctx.stroke();
+    }
+  }
+  // Ears: filled violet triangles, big pink inners (read at 192px).
   for (const s of [-1, 1]) {
     ctx.beginPath();
-    ctx.moveTo(s * hw * 0.82, top + 34); ctx.lineTo(s * hw * 0.98, top - 74); ctx.lineTo(s * hw * 0.34, top + 2);
+    ctx.moveTo(s * hw * 0.82, top + 34); ctx.lineTo(s * hw * 0.98, top - 78); ctx.lineTo(s * hw * 0.34, top + 2);
     ctx.closePath();
-    ctx.fillStyle = '#1d0f4a'; ctx.fill();
-    ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 6; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 20; ctx.stroke();
+    const ear = ctx.createLinearGradient(0, top - 78, 0, top + 34);
+    ear.addColorStop(0, '#c44dff'); ear.addColorStop(1, '#7b2ff7');
+    ctx.fillStyle = ear; ctx.fill();
+    ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 20; ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(s * hw * 0.72, top + 18); ctx.lineTo(s * hw * 0.84, top - 40); ctx.lineTo(s * hw * 0.48, top + 2);
-    ctx.closePath(); ctx.fillStyle = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
+    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, top - 44); ctx.lineTo(s * hw * 0.47, top + 4);
+    ctx.closePath(); ctx.fillStyle = '#ff7ad9'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
+    ctx.shadowBlur = 0;
   }
-  // Head: lit depth — warm comet light from above, cool rim below.
+  // Head: bright filled fur — warm comet light from above, violet depth below.
   const g = ctx.createLinearGradient(0, top - 10, 0, cy + 110);
-  g.addColorStop(0, '#4a2a8f'); g.addColorStop(0.35, '#2a1660'); g.addColorStop(1, '#12082e');
+  g.addColorStop(0, '#c44dff'); g.addColorStop(0.38, '#8b2be2'); g.addColorStop(1, '#5518a8');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.ellipse(0, cy, hw, 104 - squash * 8, 0, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 6; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
+  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
   ctx.shadowBlur = 0;
+  // Warm highlight where the comet light lands + rosy cheeks + cream muzzle:
+  // filled face planes, so the head is a character, not an outline.
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(0, cy, hw - 4, 100 - squash * 8, 0, 0, 7); ctx.clip();
+  const hl = ctx.createRadialGradient(-hw * 0.3, top + 6, 8, -hw * 0.3, top + 6, hw * 1.15);
+  hl.addColorStop(0, 'rgba(255,205,110,.55)'); hl.addColorStop(1, 'rgba(255,205,110,0)');
+  ctx.fillStyle = hl; ctx.fillRect(-hw, top - 10, hw * 2, 220);
+  ctx.fillStyle = 'rgba(255,110,190,.55)';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * hw * 0.62, cy + 40, 30, 17, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#ffe9f6';
+  ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.fill();
+  ctx.restore();
   // Forehead CENTRE marker: a gold target ring + centre dot + side ticks on
   // the sweet spot, so "centre = PERFECT" reads as a target in a still,
   // not just a stripe. Pulses gently to draw the eye.
@@ -45,32 +94,48 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.lineCap = 'round';
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 54, top + 4); ctx.lineTo(s * 72, top + 4); ctx.stroke(); }
   ctx.shadowBlur = 0;
-  // Forehead stripes.
-  ctx.strokeStyle = 'rgba(55,244,255,.75)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  for (const dx of [-52, 52]) { ctx.beginPath(); ctx.moveTo(dx, top + 16); ctx.lineTo(dx * 1.1, top + 44); ctx.stroke(); }
-  // Eyes looking up at the comet (the decision), nose, mouth, whiskers.
+  // Forehead stripes, thick enough to read as markings at thumbnail size.
+  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+  for (const dx of [-58, 58]) { ctx.beginPath(); ctx.moveTo(dx, top + 18); ctx.lineTo(dx * 1.12, top + 48); ctx.stroke(); }
+  ctx.shadowBlur = 0;
+  // Big filled eyes looking up at the comet (the decision), with catchlights.
   const look = Math.sin(t * 1.3) * 4;
   for (const s of [-1, 1]) {
-    ctx.fillStyle = '#aefcff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
-    ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 8, 17, blink ? 3 : 24, 0, 0, 7); ctx.fill();
-    if (!blink) { ctx.fillStyle = '#0a0430'; ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 14, 6, 15, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#e8feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 6, 21, blink ? 4 : 29, 0, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+    if (!blink) {
+      ctx.fillStyle = '#37c8e8';
+      ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 10, 13, 21, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#12042e';
+      ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 12, 7, 16, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(s * hw * 0.42 + look - 5, cy - 24, 5, 0, 7); ctx.fill();
+    }
   }
+  // Nose + mouth inked dark on the cream muzzle.
+  ctx.fillStyle = '#ff2f96'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.moveTo(-14, cy + 32); ctx.lineTo(14, cy + 32); ctx.lineTo(0, cy + 48); ctx.closePath(); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = '#ff4fd8';
-  ctx.beginPath(); ctx.moveTo(-11, cy + 34); ctx.lineTo(11, cy + 34); ctx.lineTo(0, cy + 47); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#ffd7f4'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(-13, cy + 44, 13, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
-  ctx.beginPath(); ctx.arc(13, cy + 44, 13, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-  ctx.strokeStyle = 'rgba(220,250,255,.85)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(-15, cy + 46, 15, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(15, cy + 46, 15, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 4;
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
     ctx.beginPath();
-    ctx.moveTo(s * 34, cy + 30 + i * 9);
-    ctx.quadraticCurveTo(s * hw * 0.8, cy + 18 + i * 14, s * hw * 1.12, cy + 8 + i * 17);
+    ctx.moveTo(s * 38, cy + 32 + i * 10);
+    ctx.quadraticCurveTo(s * hw * 0.82, cy + 20 + i * 15, s * hw * 1.14, cy + 10 + i * 18);
     ctx.stroke();
   }
-  // Collar bell.
-  ctx.fillStyle = '#ffe45e'; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 14;
-  ctx.beginPath(); ctx.arc(0, cy + 96, 13, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  // Collar band + bell.
+  ctx.strokeStyle = '#ff2f96'; ctx.lineWidth = 12; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.ellipse(0, cy + 80, hw * 0.58, 30, 0, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#ffe45e'; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 16;
+  ctx.beginPath(); ctx.arc(0, cy + 96, 16, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-10, cy + 102); ctx.lineTo(10, cy + 102); ctx.stroke();
   ctx.restore();
 }
 
