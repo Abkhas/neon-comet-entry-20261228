@@ -37,6 +37,20 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 7; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
   ctx.shadowBlur = 0;
+  // Painted depth on the body: cool shadow down the right flank, warm
+  // rim on the left, darker fur stripes — a lit form, not a flat blob.
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(0, 648, hw * 1.28, 92, 0, Math.PI, 0); ctx.clip();
+  const flank = ctx.createLinearGradient(-hw * 1.28, 0, hw * 1.28, 0);
+  flank.addColorStop(0, 'rgba(255,170,220,.28)'); flank.addColorStop(0.45, 'rgba(0,0,0,0)');
+  flank.addColorStop(1, 'rgba(16,0,52,.55)');
+  ctx.fillStyle = flank; ctx.fillRect(-hw * 1.3, 540, hw * 2.6, 110);
+  ctx.strokeStyle = 'rgba(38,6,92,.65)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  for (const sx of [-0.92, -0.72, 0.72, 0.92]) {
+    ctx.beginPath(); ctx.moveTo(sx * hw, 586);
+    ctx.quadraticCurveTo(sx * hw * 1.04, 612, sx * hw * 0.96, 636); ctx.stroke();
+  }
+  ctx.restore();
   // Cream chest patch.
   ctx.fillStyle = '#ffe9f6';
   ctx.beginPath(); ctx.ellipse(0, 648, hw * 0.52, 62, 0, Math.PI, 0); ctx.fill();
@@ -62,6 +76,9 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
     ctx.beginPath();
     ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, top - 44); ctx.lineTo(s * hw * 0.47, top + 4);
     ctx.closePath(); ctx.fillStyle = '#ff7ad9'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
+    ctx.beginPath(); // inner-ear shadow wedge = painted depth
+    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, top - 44); ctx.lineTo(s * hw * 0.66, top + 6);
+    ctx.closePath(); ctx.fillStyle = 'rgba(120,10,90,.45)'; ctx.fill();
     ctx.shadowBlur = 0;
   }
   // Head: bright filled fur — warm comet light from above, violet depth below.
@@ -80,9 +97,34 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.fillStyle = hl; ctx.fillRect(-hw, top - 10, hw * 2, 220);
   ctx.fillStyle = 'rgba(255,110,190,.55)';
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * hw * 0.62, cy + 40, 30, 17, 0, 0, 7); ctx.fill(); }
+  // Painted form: cool shadow wrapping the right side of the head,
+  // warm rim light on the left cheek, soft shade under the muzzle.
+  const wrap = ctx.createLinearGradient(-hw, 0, hw, 0);
+  wrap.addColorStop(0, 'rgba(255,190,230,.30)'); wrap.addColorStop(0.42, 'rgba(0,0,0,0)');
+  wrap.addColorStop(0.78, 'rgba(24,2,72,.34)'); wrap.addColorStop(1, 'rgba(12,0,44,.62)');
+  ctx.fillStyle = wrap; ctx.fillRect(-hw, top - 10, hw * 2, 230);
+  ctx.fillStyle = 'rgba(30,4,80,.38)';
+  ctx.beginPath(); ctx.ellipse(0, cy + 96, hw * 0.5, 20, 0, 0, 7); ctx.fill();
   ctx.fillStyle = '#ffe9f6';
   ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.fill();
+  const muzzleShade = ctx.createLinearGradient(0, cy + 14, 0, cy + 98);
+  muzzleShade.addColorStop(0, 'rgba(255,255,255,0)'); muzzleShade.addColorStop(1, 'rgba(190,120,190,.35)');
+  ctx.fillStyle = muzzleShade;
+  ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.fill();
   ctx.restore();
+  // Cheek fur tufts: three painted points each side break the ellipse
+  // silhouette so the head reads as fur, not a balloon.
+  ctx.fillStyle = '#7b2ff7'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+  for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const ty = cy + 6 + i * 30;
+    ctx.beginPath();
+    ctx.moveTo(sd * hw * 0.9, ty - 13);
+    ctx.lineTo(sd * (hw + 17 - i * 5), ty + 4);
+    ctx.lineTo(sd * hw * 0.88, ty + 17);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
   // Forehead CENTRE marker: a gold target ring + centre dot + side ticks on
   // the sweet spot, so "centre = PERFECT" reads as a target in a still,
   // not just a stripe. Pulses gently to draw the eye.
@@ -139,7 +181,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.restore();
 }
 
-export function drawComet(ctx, c, t, danger = false) {
+export function drawComet(ctx, c, t) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
   ctx.save();
   ctx.strokeStyle = 'rgba(255,180,80,.95)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
@@ -154,6 +196,7 @@ export function drawComet(ctx, c, t, danger = false) {
   // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
   // where the comet is GOING (onto the centre marker, or onto a roof) is
   // unmistakable in a still.
+  if (c.vy > 0) {
   ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 8;
   ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
   ctx.beginPath();
@@ -172,6 +215,7 @@ export function drawComet(ctx, c, t, danger = false) {
   ctx.lineTo(ex + Math.cos(aa + 2.5) * 15, ey + Math.sin(aa + 2.5) * 15);
   ctx.lineTo(ex + Math.cos(aa - 2.5) * 15, ey + Math.sin(aa - 2.5) * 15);
   ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+  }
   // Flame tail opposite velocity.
   const ang = Math.atan2(c.vy, c.vx);
   for (let i = 0; i < 5; i++) {
@@ -191,15 +235,9 @@ export function drawComet(ctx, c, t, danger = false) {
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
-  // Hazard ring in play: a rotating dashed danger circle so each falling
-  // comet reads as a threat at thumbnail size, distinct from sparks/moon.
-  if (danger) {
-    ctx.strokeStyle = 'rgba(255,93,122,.98)'; ctx.lineWidth = 8;
-    ctx.shadowColor = '#ff5d7a'; ctx.shadowBlur = 16;
-    ctx.setLineDash([22, 13]); ctx.lineDashOffset = -t * 60;
-    ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 30, 0, 7); ctx.stroke();
-    ctx.setLineDash([]); ctx.shadowBlur = 0;
-  }
+  // No hazard-target ring: the white-hot core + flame tail + falling
+  // trajectory arrow already read as the threat; the dashed ring was
+  // HUD clutter competing with the gold CENTRE target on the forehead.
   ctx.restore();
 }
 

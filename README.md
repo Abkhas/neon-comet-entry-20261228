@@ -20,8 +20,8 @@ Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings),
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
-plus feat stats (perfects, top combo, sparks of 48), the final phase
-reached, why the run ended, and a persistent **best score** on the
+plus feat stats (perfects, sparks of 48), the final wave
+reached, and a persistent **best score** on the
 game-over screen.
 **Space/tap** starts, **R** restarts, **P** pauses. **◀ ▶** / A·D / drag
 slides the cat; edge headbutts aim the rebound.

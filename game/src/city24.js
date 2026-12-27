@@ -44,10 +44,15 @@ function windows(ctx, b, t, back) {
     const lit = rng();
     if (lit < 0.38) continue;
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
+    const wx = b.x + 10 + c * (b.w - 20) / cols, wy = b.top + 18 + r * 30;
+    ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
+    ctx.fillRect(wx - 2, wy - 2, 13, 17);
     ctx.fillStyle = lit > 0.82
       ? `rgba(255,214,90,${(back ? 0.5 : 0.95) * flicker})`
       : `rgba(120,240,255,${(back ? 0.35 : 0.8) * flicker})`;
-    ctx.fillRect(b.x + 10 + c * (b.w - 20) / cols, b.top + 16 + r * 30, 9, 13);
+    ctx.fillRect(wx, wy, 9, 13);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; // glass glint, top-left
+    ctx.fillRect(wx, wy, 4, 4);
   }
 }
 
@@ -83,17 +88,34 @@ export function drawCity(ctx, city, t) {
         for (let e = 0; e < 4; e++) ctx.fillRect(b.x + 8 + ((b.seed >> e) % 50), base - 8 - (e * 7) % 22, 4, 4);
         continue;
       }
-      const g = ctx.createLinearGradient(0, b.top, 0, base);
-      if (back) { g.addColorStop(0, '#2b1b5e'); g.addColorStop(1, '#170d3d'); }
-      else { g.addColorStop(0, '#3a1a78'); g.addColorStop(1, '#170a3d'); }
+      // Painted volume: diagonal facade gradient (lit top-left, sinking
+      // to street shadow), a lighter roof slab seen from above, a dark
+      // right side face, cornice shadow under the roofline, and a soft
+      // contact shadow + neon reflection pooled at the base.
+      const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
+      if (back) { g.addColorStop(0, '#37236e'); g.addColorStop(0.55, '#241456'); g.addColorStop(1, '#120a33'); }
+      else { g.addColorStop(0, '#4a2296'); g.addColorStop(0.55, '#2c1464'); g.addColorStop(1, '#140838'); }
       ctx.fillStyle = g;
       ctx.fillRect(b.x, b.top, b.w, base - b.top);
-      // Lit left face / shaded right side strip: buildings get volume
-      // instead of reading as flat rectangles (cover depth).
-      ctx.fillStyle = 'rgba(160,220,255,.10)';
-      ctx.fillRect(b.x, b.top, 7, base - b.top);
-      ctx.fillStyle = 'rgba(2,0,18,.42)';
-      ctx.fillRect(b.x + b.w - 13, b.top, 13, base - b.top);
+      const side = ctx.createLinearGradient(b.x + b.w - 16, 0, b.x + b.w, 0);
+      side.addColorStop(0, 'rgba(2,0,18,.18)'); side.addColorStop(1, 'rgba(2,0,18,.66)');
+      ctx.fillStyle = side;
+      ctx.fillRect(b.x + b.w - 16, b.top, 16, base - b.top);
+      ctx.fillStyle = 'rgba(190,235,255,.16)'; // lit left edge
+      ctx.fillRect(b.x, b.top, 5, base - b.top);
+      ctx.fillStyle = 'rgba(2,0,18,.38)'; // cornice shadow
+      ctx.fillRect(b.x, b.top + 5, b.w, 9);
+      // Roof slab: top face catching sky light, offset toward viewer.
+      ctx.fillStyle = back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
+      ctx.beginPath();
+      ctx.moveTo(b.x - 2, b.top); ctx.lineTo(b.x + 7, b.top - 9);
+      ctx.lineTo(b.x + b.w + 2, b.top - 9); ctx.lineTo(b.x + b.w + 2, b.top);
+      ctx.closePath(); ctx.fill();
+      // Base contact shadow + faint neon reflection on the street.
+      ctx.fillStyle = 'rgba(2,0,16,.55)';
+      ctx.fillRect(b.x - 3, base - 4, b.w + 6, 8);
+      ctx.fillStyle = `hsla(${b.hue} 100% 65% / ${back ? 0.10 : 0.20})`;
+      ctx.fillRect(b.x + 4, base + 4, b.w - 8, 10);
       // Neon roof edge — the readable silhouette line at thumbnail size.
       ctx.fillStyle = `hsl(${b.hue} 100% ${back ? 62 : 72}%)`;
       ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = back ? 6 : 14;
