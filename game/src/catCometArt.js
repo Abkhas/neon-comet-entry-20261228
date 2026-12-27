@@ -34,9 +34,16 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.beginPath(); ctx.ellipse(0, cy, hw, 104 - squash * 8, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 6; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
   ctx.shadowBlur = 0;
-  // Forehead "sweet spot" stripe: the perfect-headbutt zone, always visible.
-  ctx.fillStyle = '#ffe45e'; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 16;
-  ctx.beginPath(); ctx.ellipse(0, top + 6, 30, 9, 0, 0, 7); ctx.fill();
+  // Forehead CENTRE marker: a gold target ring + centre dot + side ticks on
+  // the sweet spot, so "centre = PERFECT" reads as a target in a still,
+  // not just a stripe. Pulses gently to draw the eye.
+  const pulse = 1 + Math.sin(t * 4) * 0.07;
+  ctx.strokeStyle = '#ffe45e'; ctx.lineWidth = 5; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 16;
+  ctx.beginPath(); ctx.ellipse(0, top + 4, 44 * pulse, 17 * pulse, 0, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#ffe45e';
+  ctx.beginPath(); ctx.ellipse(0, top + 4, 26, 8, 0, 0, 7); ctx.fill();
+  ctx.lineCap = 'round';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 54, top + 4); ctx.lineTo(s * 72, top + 4); ctx.stroke(); }
   ctx.shadowBlur = 0;
   // Forehead stripes.
   ctx.strokeStyle = 'rgba(55,244,255,.75)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
@@ -70,8 +77,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
 export function drawComet(ctx, c, t, danger = false) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,180,80,.9)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-  ctx.setLineDash([1, 16]);
+  ctx.strokeStyle = 'rgba(255,180,80,.95)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.setLineDash([1, 17]);
   ctx.beginPath();
   for (let i = 0; i <= 14; i++) {
     const dt = i * 0.055, px = c.x - c.vx * dt, py = c.y - c.vy * dt + 260 * dt * dt;
@@ -79,14 +86,27 @@ export function drawComet(ctx, c, t, danger = false) {
     i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
   }
   ctx.stroke();
-  ctx.setLineDash([2, 14]); ctx.strokeStyle = 'rgba(120,240,255,.8)'; ctx.lineWidth = 6;
+  // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
+  // where the comet is GOING (onto the centre marker, or onto a roof) is
+  // unmistakable in a still.
+  ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 8;
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
   ctx.beginPath();
+  let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
   for (let i = 0; i <= 16; i++) {
     const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 260 * dt * dt;
     if (py > HEAD_TOP + 30) break;
     i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    ex = px; ey = py; pvx = c.vx; pvy = c.vy + 520 * dt;
   }
-  ctx.stroke(); ctx.setLineDash([]);
+  ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+  const aa = Math.atan2(pvy, pvx);
+  ctx.fillStyle = '#aefcff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+  ctx.beginPath();
+  ctx.moveTo(ex + Math.cos(aa) * 20, ey + Math.sin(aa) * 20);
+  ctx.lineTo(ex + Math.cos(aa + 2.5) * 15, ey + Math.sin(aa + 2.5) * 15);
+  ctx.lineTo(ex + Math.cos(aa - 2.5) * 15, ey + Math.sin(aa - 2.5) * 15);
+  ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
   // Flame tail opposite velocity.
   const ang = Math.atan2(c.vy, c.vx);
   for (let i = 0; i < 5; i++) {
@@ -121,9 +141,9 @@ export function drawComet(ctx, c, t, danger = false) {
 export function drawStarburst(ctx, x, y, t, big = false) {
   ctx.save(); ctx.translate(x, y);
   ctx.strokeStyle = '#ffe45e'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
-  const n = big ? 12 : 9, R = big ? 86 : 58;
+  const n = big ? 12 : 9, R = big ? 62 : 46;
   for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2 + t * 0.7, r1 = 16, r2 = R * (i % 2 ? 0.62 : 1);
+    const a = i / n * Math.PI * 2 + t * 0.7, r1 = 20, r2 = R * (i % 2 ? 0.62 : 1);
     ctx.lineWidth = i % 2 ? 4 : 7;
     ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
     ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();

@@ -56,16 +56,30 @@ export function drawCity(ctx, city, t) {
     for (const b of city.filter(x => (x.row === 0) === back)) {
       const base = 606;
       if (!b.standing) {
-        // Rubble stump: jagged broken silhouette + embers, so the loss stays visible.
-        ctx.fillStyle = back ? '#1a1033' : '#120a26';
-        ctx.beginPath();
-        ctx.moveTo(b.x, base);
+        // Cracked tower, not a stump: it keeps ~72% of its height with a
+        // jagged broken top, dark facade, one big glowing crack down the
+        // face and embers — the loss reads at thumbnail size, above the
+        // shop bar, instead of hiding behind it.
         const rng = makeRng(b.seed);
-        for (let s = 0; s <= 4; s++) ctx.lineTo(b.x + b.w * s / 4, base - 34 - rng() * 44);
+        const topC = base - (base - b.top) * 0.72;
+        ctx.fillStyle = back ? '#1a1033' : '#140a2c';
+        ctx.beginPath();
+        ctx.moveTo(b.x, base); ctx.lineTo(b.x, topC + 26);
+        for (let s = 1; s <= 4; s++) ctx.lineTo(b.x + b.w * s / 4, topC + rng() * 34);
         ctx.lineTo(b.x + b.w, base); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 4; ctx.shadowColor = '#ff5d7a'; ctx.shadowBlur = 10;
-        ctx.beginPath(); ctx.moveTo(b.x + 8, base - 62); ctx.lineTo(b.x + b.w - 8, base - 18); ctx.moveTo(b.x + b.w - 8, base - 62); ctx.lineTo(b.x + 8, base - 18); ctx.stroke(); ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,110,60,.9)';
+        ctx.strokeStyle = 'rgba(255,93,122,.85)'; ctx.lineWidth = 3;
+        ctx.shadowColor = '#ff5d7a'; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0;
+        // The crack: a bright jagged fault from broken top to street.
+        ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+        ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 12;
+        ctx.beginPath();
+        let cx = b.x + b.w * 0.55; ctx.moveTo(cx, topC + 12);
+        for (let s = 1; s <= 5; s++) { cx += (rng() - 0.5) * 26; ctx.lineTo(cx, topC + 12 + (base - topC - 24) * s / 5); }
+        ctx.stroke(); ctx.shadowBlur = 0;
+        // A few dead windows + embers at the base.
+        ctx.fillStyle = 'rgba(90,80,140,.5)';
+        for (let e = 0; e < 5; e++) ctx.fillRect(b.x + 10 + ((b.seed >> (e * 3)) % 44), topC + 44 + e * 26, 9, 13);
+        ctx.fillStyle = 'rgba(255,110,60,.95)';
         for (let e = 0; e < 4; e++) ctx.fillRect(b.x + 8 + ((b.seed >> e) % 50), base - 8 - (e * 7) % 22, 4, 4);
         continue;
       }
@@ -74,6 +88,12 @@ export function drawCity(ctx, city, t) {
       else { g.addColorStop(0, '#3a1a78'); g.addColorStop(1, '#170a3d'); }
       ctx.fillStyle = g;
       ctx.fillRect(b.x, b.top, b.w, base - b.top);
+      // Lit left face / shaded right side strip: buildings get volume
+      // instead of reading as flat rectangles (cover depth).
+      ctx.fillStyle = 'rgba(160,220,255,.10)';
+      ctx.fillRect(b.x, b.top, 7, base - b.top);
+      ctx.fillStyle = 'rgba(2,0,18,.42)';
+      ctx.fillRect(b.x + b.w - 13, b.top, 13, base - b.top);
       // Neon roof edge — the readable silhouette line at thumbnail size.
       ctx.fillStyle = `hsl(${b.hue} 100% ${back ? 62 : 72}%)`;
       ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = back ? 6 : 14;

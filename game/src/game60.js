@@ -1,5 +1,6 @@
 import { W, H, RUN_SECONDS, WAVES, COMETS_BY_WAVE, SCORE_BOUNCE, SCORE_PERFECT, SCORE_SPARK,
-  SPARKS_PER_WAVE, PRICE_PATCH, PRICE_WIDER, PRICE_SLOW, waveOf, speedFactor, makeRng } from './config60.js';
+  SPARKS_PER_WAVE, PRICE_PATCH, PRICE_WIDER, PRICE_SLOW, WAVE_NAMES, BOSS_WAVE, BOSS_RADIUS,
+  waveOf, speedFactor, makeRng } from './config60.js';
 import { buildCity, drawCity, standingCount, smashNearest, patchRoofs } from './city24.js';
 import { drawCat, drawComet, drawStarburst, drawSpark, HEAD_TOP } from './catCometArt.js';
 import { ShaderPost } from './shaderPost.js';
@@ -54,7 +55,7 @@ export class HeadbuttComet60 {
   stageShot(kind) {
     if (kind === 'cover') {
       this.mode = 'title'; this.elapsed = 0; this.score = 0; this.bank = 0;
-      this.catX = 672; this.comets = [{ x: 672, y: HEAD_TOP - 46, vx: 190, vy: -520, r: 40 }];
+      this.catX = 672; this.comets = [{ x: 672, y: HEAD_TOP - 54, vx: 215, vy: -540, r: 48 }];
       this.burst = { x: 672, y: HEAD_TOP - 10, until: 1e9, big: true };
       this.popups = []; // the stakes chip already says PERFECT +25
       this.sparks = [
@@ -62,22 +63,24 @@ export class HeadbuttComet60 {
         { x: 905, y: 250, phase: 3, taken: false },
         { x: 950, y: 390, phase: 5, taken: false }];
     } else if (kind === 'play') {
+      // Two distinct gameplay moments in one frame, mechanic first:
+      // (1) the big comet has JUST headbutted dead-centre on the gold
+      //     CENTRE target ring — burst at the contact point, PERFECT +25
+      //     beside it, cyan rebound arc carrying it up-right;
+      // (2) a second comet falls on the right, its trajectory arrow
+      //     aimed at the tall cracked building it is about to smash.
       this.mode = 'playing'; this.elapsed = 43; this.score = 940; this.bank = 265;
-      this.catX = 400; this.combo = 6; this.lastWave = 5;
-      this.message = 'WAVE 5 — SPEED ×1.60'; this.messageUntil = 1e9;
+      this.catX = 380; this.combo = 6; this.lastWave = 5;
+      this.message = 'WAVE 5 · ROOF RAIN — 2 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 185, 745, 865, 975]) smashNearest(this.city, sx);
-      // Hazard comets 1.5x the old staged size (r31 -> r47), mid-fall with
-      // trajectory dots + danger ring, clear of the wave chip and the cat.
       this.comets = [
-        { x: 415, y: 312, vx: 210, vy: 330, r: 47 },
-        { x: 850, y: 306, vx: -260, vy: 240, r: 47 }];
-      this.burst = { x: 430, y: HEAD_TOP - 4, until: 1e9, big: true };
-      // A full head width clear of the cat's face/ears, left of the burst.
-      this.popups = [{ x: 28, y: 392, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 32 }];
+        { x: 418, y: 300, vx: 250, vy: -520, r: 50 },
+        { x: 845, y: 238, vx: -95, vy: 395, r: 44 }];
+      this.burst = { x: 380, y: HEAD_TOP - 2, until: 1e9, big: true };
+      this.popups = [{ x: 505, y: 356, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 36 }];
       this.sparks = [
         { x: 120, y: 190, phase: 1, taken: false },
-        { x: 215, y: 262, phase: 3, taken: false },
-        { x: 640, y: 330, phase: 5, taken: false }];
+        { x: 640, y: 300, phase: 5, taken: false }];
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 140;
       this.bounces = 34; this.perfects = 12; this.misses = 7; this.sparksGot = 31; this.bestCombo = 9;
@@ -173,11 +176,14 @@ export class HeadbuttComet60 {
     if (wave !== this.lastWave) {
       this.lastWave = wave; this.spawnSparks(wave);
       const sfText = speedFactor(wave).toFixed(2);
-      this.say(wave === 4 ? `WAVE 4 — 2 COMETS ×${sfText}`
-        : wave === 6 ? `WAVE 6 — 3 COMETS ×${sfText}`
-        : `WAVE ${wave} — SPEED ×${sfText}`);
+      // Named progression: every wave announces its name; the boss wave
+      // names the MOTHER COMET and the lead comet grows to boss size.
+      this.say(wave === BOSS_WAVE ? `⚠ BOSS — ${WAVE_NAMES[wave - 1]}!`
+        : COMETS_BY_WAVE[wave - 1] > 1 ? `WAVE ${wave} · ${WAVE_NAMES[wave - 1]} — ${COMETS_BY_WAVE[wave - 1]} COMETS`
+        : `WAVE ${wave} · ${WAVE_NAMES[wave - 1]} — SPEED ×${sfText}`);
       while (this.comets.length < COMETS_BY_WAVE[wave - 1])
         this.comets.push(this.spawnComet(150 + this.rng() * (W - 300)));
+      if (wave === BOSS_WAVE && this.comets[0]) this.comets[0].r = BOSS_RADIUS;
     }
     if (this.elapsed >= RUN_SECONDS) {
       this.finish(standingCount(this.city) > 0); return;
@@ -271,12 +277,74 @@ export class HeadbuttComet60 {
     }
     // Crescent moon, cool counterpoint to the warm comet focal.
     ctx.fillStyle = '#d9f6ff'; ctx.shadowColor = '#8fe8ff'; ctx.shadowBlur = 26;
-    ctx.beginPath(); ctx.arc(745, 84, 28, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.fillStyle = '#0d0636'; ctx.beginPath(); ctx.arc(758, 77, 23, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(712, 84, 28, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#0d0636'; ctx.beginPath(); ctx.arc(725, 77, 23, 0, 7); ctx.fill();
     const horizon = ctx.createRadialGradient(512, 610, 60, 512, 610, 720);
     horizon.addColorStop(0, 'rgba(255,80,190,.34)'); horizon.addColorStop(1, 'rgba(255,80,190,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
+    // Dawn break on a won game-over: a second, distinct moment from the
+    // night play shot — warm sun disc + gold wash behind the skyline.
+    if (this.mode === 'over' && this.won) {
+      const dawn = ctx.createRadialGradient(512, 640, 40, 512, 640, 760);
+      dawn.addColorStop(0, 'rgba(255,190,80,.55)'); dawn.addColorStop(0.5, 'rgba(255,110,140,.28)');
+      dawn.addColorStop(1, 'rgba(255,110,140,0)');
+      ctx.fillStyle = dawn; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#ffd76a'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 44;
+      ctx.beginPath(); ctx.arc(512, 618, 64, Math.PI, 0); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    // Third depth layer: a hazy far skyline silhouette behind the 24, so
+    // the city sits in space instead of on a flat backdrop.
+    const far = makeRng(7);
+    ctx.fillStyle = 'rgba(58,38,130,.55)';
+    for (let x = -10; x < W; x += 46 + far() * 40) {
+      const fh = 190 + far() * 210;
+      ctx.fillRect(x, 606 - fh, 40 + far() * 34, fh);
+    }
+    ctx.fillStyle = 'rgba(120,90,220,.16)'; ctx.fillRect(0, 300, W, 306);
+    // Drifting cloud bands + two slow searchlight beams sweeping the sky.
+    ctx.fillStyle = 'rgba(150,130,255,.10)';
+    for (let i = 0; i < 5; i++) {
+      const cx = ((i * 263 + t * (6 + i * 2)) % (W + 320)) - 160, cy = 96 + i * 52;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 150, 17, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + 70, cy + 12, 105, 13, 0, 0, 7); ctx.fill();
+    }
+    for (const [bx, phase] of [[150, 0], [880, 2.4]]) {
+      const a = -Math.PI / 2 + Math.sin(t * 0.35 + phase) * 0.42;
+      const beam = ctx.createLinearGradient(bx, 560, bx + Math.cos(a) * 560, 560 + Math.sin(a) * 560);
+      beam.addColorStop(0, 'rgba(140,240,255,.20)'); beam.addColorStop(1, 'rgba(140,240,255,0)');
+      ctx.fillStyle = beam; ctx.beginPath();
+      ctx.moveTo(bx, 560);
+      ctx.lineTo(bx + Math.cos(a - 0.055) * 580, 560 + Math.sin(a - 0.055) * 580);
+      ctx.lineTo(bx + Math.cos(a + 0.055) * 580, 560 + Math.sin(a + 0.055) * 580);
+      ctx.closePath(); ctx.fill();
+    }
     drawCity(ctx, this.city, t);
+    // Foreground rooftops cropped by the frame corners (parapet, water
+    // tower, antenna): the nearest depth layer, in front of the 24.
+    ctx.fillStyle = '#0a0424';
+    ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, 566); ctx.lineTo(196, 566); ctx.lineTo(238, 640); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W, H); ctx.lineTo(W, 578); ctx.lineTo(842, 578); ctx.lineTo(800, 640); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#37f4ff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+    ctx.fillRect(0, 563, 196, 4); ctx.fillRect(842, 575, 182, 4); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#0a0424';
+    ctx.fillRect(52, 512, 54, 54); // water-tower tank
+    ctx.beginPath(); ctx.moveTo(46, 512); ctx.lineTo(79, 484); ctx.lineTo(112, 512); ctx.closePath(); ctx.fill();
+    ctx.fillRect(58, 566, 6, 30); ctx.fillRect(94, 566, 6, 30);
+    ctx.strokeStyle = '#0a0424'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(946, 578); ctx.lineTo(946, 500); ctx.stroke();
+    ctx.fillStyle = Math.sin(t * 3) > 0 ? '#ff4d6d' : '#7a1f33';
+    ctx.beginPath(); ctx.arc(946, 496, 5, 0, 7); ctx.fill();
+    // Confetti over a saved city (deterministic fall, won end screen only).
+    if (this.mode === 'over' && this.won) {
+      const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
+      for (let i = 0; i < 90; i++) {
+        const x = conf() * W, y = (conf() * H + t * (26 + conf() * 30)) % H;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(conf() * 6.28 + t);
+        ctx.fillStyle = cols[i % 4]; ctx.globalAlpha = 0.85;
+        ctx.fillRect(-5, -2, 10, 4); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
     for (const s of this.sparks) if (!s.taken) drawSpark(ctx, s, t);
     drawCat(ctx, this.catX, this.headHalf, t, this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0);
     for (const c of this.comets) drawComet(ctx, c, t, this.mode === 'playing');
@@ -317,33 +385,41 @@ export class HeadbuttComet60 {
       this.pill(ctx, 36, 184, 572, 52, 'rgba(8,2,36,.88)');
       this.text(ctx, '24 BUILDINGS · CENTRE = PERFECT +25', 322, 211, 26, '#ffe45e', 'center', 10);
     } else if (this.mode !== 'over') {
-      this.pill(ctx, 24, 18, 306, 60, 'rgba(8,2,36,.82)');
-      this.text(ctx, `SCORE ${this.score}`, 44, 49, 36, '#ffffff');
-      this.pill(ctx, 342, 18, 360, 60, 'rgba(8,2,36,.82)');
-      this.text(ctx, `${remain.toFixed(0)}s · WAVE ${wave}/6`, 522, 49, 38,
+      // Score + combo share one pill (no separate combo band stacking the
+      // centre of the frame); the clock says LEFT so 17s is explained.
+      this.pill(ctx, 24, 18, 330, 60, 'rgba(8,2,36,.82)');
+      this.text(ctx, this.combo >= 2 ? `SCORE ${this.score} · ×${this.combo}` : `SCORE ${this.score}`,
+        189, 49, 34, '#ffffff', 'center');
+      this.pill(ctx, 366, 18, 336, 60, 'rgba(8,2,36,.82)');
+      this.text(ctx, `${remain.toFixed(0)}s LEFT · WAVE ${wave}/6`, 534, 49, 34,
         remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 12);
       // 60-second drain bar.
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(360, 86, 324, 9);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(384, 86, 300, 9);
       ctx.fillStyle = remain <= 10 ? '#ff5d7a' : '#37f4ff';
-      ctx.fillRect(360, 86, 324 * remain / RUN_SECONDS, 9);
+      ctx.fillRect(384, 86, 300 * remain / RUN_SECONDS, 9);
     }
     // Giant number: buildings standing is the health bar, readable at 192px.
     // (Cover folds the 24 into the stakes chip instead — no competing count.)
     if (this.mode === 'playing' || this.mode === 'paused') {
-      this.text(ctx, String(standing), 988, 74, 104, standing <= 6 ? '#ff5d7a' : '#ffe45e', 'right', 26);
-      this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
-      this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
-    }
-    if (this.mode === 'playing' && this.combo >= 2) {
-      this.pill(ctx, 392, 104, 260, 50, 'rgba(8,2,36,.82)');
-      this.text(ctx, `COMBO ×${this.combo}`, 522, 130, 34, '#ffe45e', 'center', 14);
+      // Never a bare number: the giant counter always carries its /24
+      // denominator and BUILDINGS STANDING label as one unit.
+      this.text(ctx, `${standing}/24`, 988, 66, 84, standing <= 6 ? '#ff5d7a' : '#ffe45e', 'right', 26);
+      this.text(ctx, 'BUILDINGS', 988, 118, 26, '#ffffff', 'right');
+      this.text(ctx, 'STANDING', 988, 146, 26, '#ffffff', 'right');
     }
     // Wave/message proof as a small top chip — never a banner over the
     // playfield or the hazard comets.
     if (this.message && this.messageUntil > t) {
-      this.pill(ctx, 252, 164, 520, 54, 'rgba(8,2,36,.88)');
-      this.text(ctx, this.message, 512, 192, this.message.length > 22 ? 30 : 36,
+      this.pill(ctx, 222, 108, 580, 54, 'rgba(8,2,36,.88)');
+      this.text(ctx, this.message, 512, 136, this.message.length > 24 ? 29 : 36,
         '#ffffff', 'center', 14);
+    }
+    if (this.mode === 'title' || this.mode === 'playing') {
+      ctx.strokeStyle = '#ffe45e'; ctx.lineWidth = 5; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.ellipse(this.catX, HEAD_TOP + 4, 46, 18, 0, 0, 7); ctx.stroke();
+      ctx.lineCap = 'round';
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(this.catX + sd * 56, HEAD_TOP + 4); ctx.lineTo(this.catX + sd * 76, HEAD_TOP + 4); ctx.stroke(); }
+      ctx.shadowBlur = 0;
     }
     for (const p of this.popups) this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
     if (this.mode === 'title') {
@@ -351,11 +427,19 @@ export class HeadbuttComet60 {
       // above, the comet core below-right and the cat's ears.
       this.pill(ctx, 262, 252, 500, 68, 'rgba(255,47,150,.95)');
       this.text(ctx, '▶ SPACE / TAP — 60s', 512, 287, 38, '#ffffff', 'center');
+      // Mechanic in the cover still: slide arrows flanking the cat's head
+      // and a CENTRE label pointing at the gold target ring.
+      this.text(ctx, '◀', this.catX - 196, HEAD_TOP + 66, 54, '#37f4ff', 'center', 18);
+      this.text(ctx, '▶', this.catX + 196, HEAD_TOP + 66, 54, '#37f4ff', 'center', 18);
+      this.pill(ctx, this.catX + 128, HEAD_TOP - 62, 172, 44, 'rgba(8,2,36,.88)');
+      this.text(ctx, '◎ CENTRE', this.catX + 214, HEAD_TOP - 39, 27, '#ffe45e', 'center', 10);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
-      ctx.fillStyle = 'rgba(4,0,26,.58)'; ctx.fillRect(0, 120, W, H - 120);
-      this.text(ctx, String(standing), 988, 74, 104, '#ffe45e', 'right', 26);
+      ctx.fillStyle = 'rgba(4,0,26,.50)'; ctx.fillRect(0, 120, W, H - 120);
+      // Labelled counter, same unit as play — never a bare 17.
+      this.text(ctx, `${standing}/24`, 988, 62, 78, '#ffe45e', 'right', 26);
+      this.text(ctx, 'BUILDINGS STANDING', 988, 114, 23, '#ffffff', 'right');
       this.text(ctx, this.won ? 'GAME OVER — CITY SAVED!' : 'GAME OVER — CITY FLATTENED',
         512, 158, this.won ? 58 : 50, this.won ? '#5dff9d' : '#ff5d7a', 'center', 26);
       this.text(ctx, `${standing} OF 24 BUILDINGS STANDING`, 512, 218, 38, '#ffe45e', 'center', 14);
@@ -364,10 +448,13 @@ export class HeadbuttComet60 {
       const [grade, featTitle] = this.rank();
       this.pill(ctx, 262, 242, 500, 58, 'rgba(8,2,36,.88)');
       this.text(ctx, `RANK ${grade} — ${featTitle}`, 512, 272, 34, '#ffe45e', 'center', 14);
-      this.pill(ctx, 162, 312, 700, 116, 'rgba(4,0,26,.72)');
-      this.text(ctx, `SCORE ${this.score} · ${this.bounces} HEADBUTTS · ${this.perfects} PERFECT`, 512, 338, 28, '#ffffff', 'center');
-      this.text(ctx, `FEATS: BEST COMBO ×${this.bestCombo} · ${this.sparksGot}/48 SPARKS · ${this.misses} SMASHED`, 512, 372, 24, '#aefcff', 'center');
-      this.text(ctx, `BEST ${this.best.toLocaleString('en-US')}`, 512, 402, 28, '#ffe45e', 'center', 12);
+      this.pill(ctx, 132, 306, 760, 128, 'rgba(4,0,26,.72)');
+      this.text(ctx, `SCORE ${this.score} · ${this.bounces} HEADBUTTS · ${this.perfects} PERFECT`, 512, 330, 28, '#ffffff', 'center');
+      this.text(ctx, `FEATS: BEST COMBO ×${this.bestCombo} · ${this.sparksGot}/48 SPARKS · ${this.misses} SMASHED`, 512, 362, 24, '#aefcff', 'center');
+      // Progression proof: named waves cleared + the boss, beside BEST.
+      this.text(ctx, this.won ? `WAVES 6/6 · BOSS MOTHER COMET BEATEN · BEST ${this.best.toLocaleString('en-US')}`
+        : `REACHED WAVE ${wave}/6 · ${WAVE_NAMES[wave - 1]} · BEST ${this.best.toLocaleString('en-US')}`,
+        512, 396, 24, '#ffe45e', 'center', 10);
       this.pill(ctx, 322, 442, 380, 56, 'rgba(255,47,150,.92)');
       this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 471, 28, '#ffffff', 'center');
     }
@@ -378,11 +465,11 @@ export class HeadbuttComet60 {
       this.pill(ctx, 24, 562, 976, 54, 'rgba(5,1,28,.94)');
       const opt = (x, label, price, key) => {
         const afford = this.bank >= price;
-        this.text(ctx, `[${key}] ${label} · ${price}`, x, 590, 22, afford ? '#ffe45e' : '#8d86b8', 'left', 0, true);
+        this.text(ctx, `[${key}] ${label} · ${price}✦`, x, 590, 22, afford ? '#ffe45e' : '#8d86b8', 'left', 0, true);
       };
-      opt(48, 'PATCH ROOF +3', PRICE_PATCH, 1);
-      opt(336, 'WIDER HEAD', PRICE_WIDER, 2);
-      opt(580, 'SLOW COMET', PRICE_SLOW, 3);
+      opt(44, 'PATCH ROOF +3', PRICE_PATCH, 1);
+      opt(344, 'WIDER HEAD', PRICE_WIDER, 2);
+      opt(602, 'SLOW COMET', PRICE_SLOW, 3);
       this.text(ctx, `✦ ${this.bank} SPARKS`, 976, 590, 22, '#ffe45e', 'right', 8, true);
     }
   }

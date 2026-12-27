@@ -6,11 +6,14 @@
 
 Slide a giant neon cat along the rooftops with **◀ ▶** (or drag) and headbutt
 the falling comet back into the sky for 60 seconds. Centre the comet on the
-glowing forehead stripe for a **perfect headbutt (+25)**; edge it to aim the
+gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**;
+edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
-buildings** — the giant counter is your health bar. Survive all **6 waves**
-(speed +15% per wave; the comet splits into 2 in wave 4 and 3 in wave 6) with
-buildings standing to save the city.
+buildings**, left standing cracked and glowing — the giant `19/24 BUILDINGS
+STANDING` counter is your health bar. Survive all **6 named waves** (FIRST
+FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
+COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
+plus 2 regulars in wave 6) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
