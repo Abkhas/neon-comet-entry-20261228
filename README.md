@@ -15,7 +15,10 @@ buildings standing to save the city.
 Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
-**Space/tap** starts, **R** restarts, **P** pauses.
+Finish with buildings standing for a **rank** (S Comet Tamer → C Still
+Standing) plus feat stats (perfects, best combo, sparks of 48).
+**Space/tap** starts, **R** restarts, **P** pauses. **◀ ▶** / A·D / drag
+slides the cat; edge headbutts aim the rebound.
 
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
 (12 hazy back towers + 12 lit front rooftops) under one WebGL fragment

@@ -67,7 +67,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0) {
   ctx.restore();
 }
 
-export function drawComet(ctx, c, t) {
+export function drawComet(ctx, c, t, danger = false) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
   ctx.save();
   ctx.strokeStyle = 'rgba(255,180,80,.85)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
@@ -106,6 +106,15 @@ export function drawComet(ctx, c, t) {
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
+  // Hazard ring in play: a rotating dashed danger circle so each falling
+  // comet reads as a threat at thumbnail size, distinct from sparks/moon.
+  if (danger) {
+    ctx.strokeStyle = 'rgba(255,93,122,.95)'; ctx.lineWidth = 4;
+    ctx.shadowColor = '#ff5d7a'; ctx.shadowBlur = 12;
+    ctx.setLineDash([14, 10]); ctx.lineDashOffset = -t * 60;
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 24, 0, 7); ctx.stroke();
+    ctx.setLineDash([]); ctx.shadowBlur = 0;
+  }
   ctx.restore();
 }
 
