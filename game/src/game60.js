@@ -1,0 +1,313 @@
+import { W, H, RUN_SECONDS, WAVES, COMETS_BY_WAVE, SCORE_BOUNCE, SCORE_PERFECT, SCORE_SPARK,
+  SPARKS_PER_WAVE, PRICE_PATCH, PRICE_WIDER, PRICE_SLOW, waveOf, speedFactor, makeRng } from './config60.js';
+import { buildCity, drawCity, standingCount, smashNearest, patchRoofs } from './city24.js';
+import { drawCat, drawComet, drawStarburst, drawSpark, HEAD_TOP } from './catCometArt.js';
+import { ShaderPost } from './shaderPost.js';
+
+const FONT = '"Arial Black", Arial, sans-serif';
+export class HeadbuttComet60 {
+  constructor(glCanvas, hudCanvas, opts = {}) {
+    this.scene = document.createElement('canvas'); this.scene.width = W; this.scene.height = H;
+    this.sctx = this.scene.getContext('2d');
+    this.hud = hudCanvas.getContext('2d');
+    this.post = new ShaderPost(glCanvas, this.scene);
+    this.keys = new Set(); this.pointerX = null;
+    this.shot = opts.shot || null;
+    this.reset(opts.seed ?? 11);
+    if (this.shot) this.stageShot(this.shot);
+    this.bindInput(hudCanvas);
+  }
+  reset(seed = 11) {
+    this.rng = makeRng(seed);
+    this.mode = 'title'; this.t = 0; this.elapsed = 0;
+    this.score = 0; this.bank = 0; this.combo = 0; this.bestCombo = 0;
+    this.bounces = 0; this.perfects = 0; this.misses = 0; this.sparksGot = 0;
+    this.city = buildCity(seed);
+    this.catX = W / 2; this.headHalf = 138; this.squash = 0; this.shake = 0;
+    this.slowUntil = -1; this.wider = false; this.lastWave = 1;
+    this.comets = [this.spawnComet(W * 0.62)];
+    this.sparks = []; this.particles = []; this.popups = []; this.burst = null;
+    this.spawnSparks(1);
+    this.message = ''; this.messageUntil = 0;
+  }
+  spawnComet(x) {
+    return { x, y: 90, vx: (this.rng() < 0.5 ? -1 : 1) * (120 + this.rng() * 90),
+      vy: 60, r: 27, trailSeed: this.rng() * 9 };
+  }
+  spawnSparks(wave) {
+    this.sparks = [];
+    for (let i = 0; i < SPARKS_PER_WAVE; i++)
+      this.sparks.push({ x: 90 + this.rng() * (W - 180), y: 140 + this.rng() * 165,
+        phase: this.rng() * 6.28, taken: false });
+  }
+  // Deterministic staged frames for screenshots: cover = mid-action contact,
+  // play = wave 5 split comets, end = city saved game-over. Real game states.
+  stageShot(kind) {
+    if (kind === 'cover') {
+      this.mode = 'title'; this.elapsed = 17; this.score = 385; this.bank = 210;
+      this.catX = 512; this.comets = [{ x: 512, y: HEAD_TOP - 66, vx: 190, vy: -520, r: 31 }];
+      this.burst = { x: 512, y: HEAD_TOP - 14, until: 1e9, big: false };
+      this.popups = [{ x: 612, y: 352, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 34 }];
+    } else if (kind === 'play') {
+      this.mode = 'playing'; this.elapsed = 43; this.score = 940; this.bank = 265;
+      this.catX = 400; this.combo = 6;
+      for (const sx of [60, 185, 745, 865, 975]) smashNearest(this.city, sx);
+      this.comets = [
+        { x: 430, y: 300, vx: 210, vy: 330, r: 27 },
+        { x: 760, y: 190, vx: -260, vy: 240, r: 27 }];
+      this.burst = { x: 430, y: HEAD_TOP - 4, until: 1e9, big: false };
+      this.popups = [{ x: 520, y: 380, text: '+25', color: '#ffe45e', until: 1e9, size: 30 }];
+    } else if (kind === 'end') {
+      this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 140;
+      this.bounces = 34; this.perfects = 12; this.misses = 7; this.sparksGot = 31; this.bestCombo = 9;
+      for (let i = 0; i < 7; i++) smashNearest(this.city, 90 + i * 140);
+      this.catX = 512; this.comets = [{ x: 175, y: 135, vx: 120, vy: -80, r: 24 }];
+      this.won = true;
+    }
+    this.t = 2.4;
+  }
+  bindInput(canvas) {
+    addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+      this.keys.add(e.code);
+      if (e.code === 'Space' || e.code === 'Enter') this.advance();
+      if (e.code === 'KeyR') this.restart();
+      if (e.code === 'Digit1') this.buy('patch');
+      if (e.code === 'Digit2') this.buy('wider');
+      if (e.code === 'Digit3') this.buy('slow');
+      if (e.code === 'KeyP' && this.mode === 'playing') this.mode = 'paused';
+      else if (e.code === 'KeyP' && this.mode === 'paused') this.mode = 'playing';
+    });
+    addEventListener('keyup', e => this.keys.delete(e.code));
+    const toGame = e => { const r = canvas.getBoundingClientRect();
+      return (e.clientX - r.left) / r.width * W; };
+    canvas.addEventListener('pointerdown', e => { this.pointerX = toGame(e); this.advance(); });
+    canvas.addEventListener('pointermove', e => { if (e.buttons) this.pointerX = toGame(e); });
+    canvas.addEventListener('pointerup', () => this.pointerX = null);
+  }
+  advance() {
+    if (this.shot) return;
+    if (this.mode === 'title') { this.mode = 'playing'; this.beep(660, 0.09); }
+    else if (this.mode === 'over') this.restart();
+  }
+  restart() { if (!this.shot) { this.reset(11 + Math.floor(Math.random() * 999)); this.mode = 'playing'; } }
+  buy(kind) {
+    if (this.mode !== 'playing') return;
+    const price = { patch: PRICE_PATCH, wider: PRICE_WIDER, slow: PRICE_SLOW }[kind];
+    if (this.bank < price) { this.say(`NEED ${price} SPARKS`); return; }
+    if (kind === 'patch') {
+      if (standingCount(this.city) >= 24) { this.say('ALL 24 STANDING'); return; }
+      this.bank -= price; patchRoofs(this.city, 3); this.say('PATCH ROOF +3 BUILDINGS');
+    } else if (kind === 'wider') {
+      if (this.wider) { this.say('HEAD ALREADY WIDER'); return; }
+      this.bank -= price; this.wider = true; this.headHalf = 176; this.say('WIDER HEAD!');
+    } else { this.bank -= price; this.slowUntil = this.elapsed + 8; this.say('SLOW COMET 8s'); }
+    this.beep(880, 0.08);
+  }
+  say(text) { this.message = text; this.messageUntil = this.t + 1.6; }
+  beep(freq, dur) {
+    try {
+      this.audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      const o = this.audio.createOscillator(), g = this.audio.createGain();
+      o.frequency.value = freq; o.type = 'triangle';
+      g.gain.setValueAtTime(0.08, this.audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.audio.currentTime + dur);
+      o.connect(g).connect(this.audio.destination); o.start(); o.stop(this.audio.currentTime + dur);
+    } catch { /* sound optional */ }
+  }
+  update(dt) {
+    this.t += dt;
+    if (this.mode !== 'playing') return;
+    this.elapsed += dt;
+    const wave = waveOf(this.elapsed);
+    if (wave !== this.lastWave) {
+      this.lastWave = wave; this.spawnSparks(wave);
+      this.say(wave === 4 ? 'WAVE 4 — COMET SPLITS IN 2!' : wave === 6 ? 'WAVE 6 — 3 COMETS!' : `WAVE ${wave} — FASTER!`);
+      while (this.comets.length < COMETS_BY_WAVE[wave - 1])
+        this.comets.push(this.spawnComet(150 + this.rng() * (W - 300)));
+    }
+    if (this.elapsed >= RUN_SECONDS) {
+      this.mode = 'over'; this.won = standingCount(this.city) > 0; return;
+    }
+    const speed = 620;
+    if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) this.catX -= speed * dt;
+    if (this.keys.has('ArrowRight') || this.keys.has('KeyD')) this.catX += speed * dt;
+    if (this.pointerX !== null) this.catX += (this.pointerX - this.catX) * Math.min(1, dt * 14);
+    this.catX = Math.max(this.headHalf * 0.72, Math.min(W - this.headHalf * 0.72, this.catX));
+    this.squash = Math.max(0, this.squash - dt * 5);
+    this.shake = Math.max(0, this.shake - dt * 3);
+    const slow = this.elapsed < this.slowUntil ? 0.55 : 1;
+    const sf = speedFactor(wave) * slow;
+    for (const c of this.comets) {
+      c.vy += 520 * sf * dt;
+      c.x += c.vx * sf * dt; c.y += c.vy * sf * dt;
+      if (c.x < c.r) { c.x = c.r; c.vx = Math.abs(c.vx); }
+      if (c.x > W - c.r) { c.x = W - c.r; c.vx = -Math.abs(c.vx); }
+      if (c.y < 70) { c.y = 70; c.vy = Math.abs(c.vy) * 0.6; }
+      // Forehead contact: offset from centre sets the rebound angle.
+      const off = c.x - this.catX;
+      if (c.vy > 0 && Math.abs(off) < this.headHalf && c.y + c.r >= HEAD_TOP && c.y < HEAD_TOP + 46) {
+        const perfect = Math.abs(off) < 30;
+        c.y = HEAD_TOP - c.r;
+        c.vy = -(perfect ? 560 : 505);
+        c.vx = off * 2.6 + (perfect ? (this.rng() - 0.5) * 60 : 0);
+        c.vx = Math.max(-430, Math.min(430, c.vx));
+        const pts = perfect ? SCORE_PERFECT : SCORE_BOUNCE;
+        this.score += pts; this.bank += perfect ? 10 : 2; this.bounces++; // bank is scarcer than score: prices bite
+        this.combo = perfect ? this.combo + 1 : 0;
+        this.bestCombo = Math.max(this.bestCombo, this.combo);
+        if (perfect) this.perfects++;
+        this.squash = 1;
+        this.burst = { x: c.x, y: HEAD_TOP - 6, until: this.t + 0.28, big: perfect };
+        this.popups.push({ x: c.x + 56, y: HEAD_TOP - 64,
+          text: perfect ? `PERFECT +${pts}` : `+${pts}`,
+          color: perfect ? '#ffe45e' : '#aefcff', until: this.t + 0.9, size: perfect ? 32 : 25 });
+        this.spray(c.x, HEAD_TOP - 10, perfect ? 22 : 12, '#ffe45e');
+        this.beep(perfect ? 990 : 620, 0.07);
+      }
+      // Spark collection by comet flight path.
+      for (const s of this.sparks) {
+        if (!s.taken && Math.hypot(c.x - s.x, c.y - s.y) < 52) {
+          s.taken = true; this.sparksGot++;
+          this.score += SCORE_SPARK; this.bank += SCORE_SPARK;
+          this.popups.push({ x: s.x + 20, y: s.y - 18, text: '+5', color: '#ffe45e', until: this.t + 0.7, size: 22 });
+          this.spray(s.x, s.y, 10, '#ffe45e'); this.beep(1320, 0.05);
+        }
+      }
+      // Miss: comet reaches the rooftops -> exactly one building smashed.
+      if (c.y > 548) {
+        const hit = smashNearest(this.city, c.x);
+        this.misses++; this.combo = 0; this.shake = 1;
+        this.spray(c.x, 548, 34, '#ff7a3c');
+        this.popups.push({ x: Math.min(W - 190, Math.max(30, c.x - 90)), y: 470,
+          text: 'BUILDING SMASHED!', color: '#ff5d7a', until: this.t + 1.2, size: 30 });
+        this.beep(140, 0.22);
+        Object.assign(c, this.spawnComet(140 + this.rng() * (W - 280)));
+        if (!hit || standingCount(this.city) === 0) { this.mode = 'over'; this.won = false; }
+      }
+    }
+    for (const p of this.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; }
+    this.particles = this.particles.filter(p => p.life > 0);
+    this.popups = this.popups.filter(p => p.until > this.t);
+  }
+  spray(x, y, n, color) {
+    for (let i = 0; i < n; i++) {
+      const a = this.rng() * 6.28, v = 80 + this.rng() * 300;
+      this.particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120,
+        life: 0.45 + this.rng() * 0.4, color, r: 2 + this.rng() * 4 });
+    }
+  }
+  drawScene() {
+    const ctx = this.sctx, t = this.t;
+    ctx.save();
+    if (this.shake > 0) ctx.translate((this.rng() - 0.5) * 14 * this.shake, (this.rng() - 0.5) * 10 * this.shake);
+    // Depth stack: one night, horizon glow, stars, far haze, city rows, cat foreground.
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#05021f'); sky.addColorStop(0.45, '#160a45');
+    sky.addColorStop(0.78, '#3d1160'); sky.addColorStop(1, '#57124d');
+    ctx.fillStyle = sky; ctx.fillRect(-20, -20, W + 40, H + 40);
+    const rng = makeRng(42);
+    for (let i = 0; i < 130; i++) {
+      const x = rng() * W, y = rng() * 380, r = rng() * 1.9 + 0.4;
+      ctx.fillStyle = `rgba(200,240,255,${0.35 + 0.6 * Math.abs(Math.sin(t * 1.4 + i))})`;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    // Crescent moon, cool counterpoint to the warm comet focal.
+    ctx.fillStyle = '#d9f6ff'; ctx.shadowColor = '#8fe8ff'; ctx.shadowBlur = 26;
+    ctx.beginPath(); ctx.arc(700, 96, 30, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#0d0636'; ctx.beginPath(); ctx.arc(714, 88, 25, 0, 7); ctx.fill();
+    const horizon = ctx.createRadialGradient(512, 610, 60, 512, 610, 720);
+    horizon.addColorStop(0, 'rgba(255,80,190,.34)'); horizon.addColorStop(1, 'rgba(255,80,190,0)');
+    ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
+    drawCity(ctx, this.city, t);
+    for (const s of this.sparks) if (!s.taken) drawSpark(ctx, s, t);
+    drawCat(ctx, this.catX, this.headHalf, t, this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0);
+    for (const c of this.comets) drawComet(ctx, c, t);
+    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big);
+    for (const p of this.particles) {
+      ctx.globalAlpha = Math.max(0, p.life * 1.8); ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+  text(ctx, str, x, y, size, color, align = 'left', glow = 0) {
+    ctx.font = `900 ${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
+    ctx.lineWidth = Math.max(3, size / 9); ctx.strokeStyle = 'rgba(4,0,24,.88)';
+    ctx.strokeText(str, x, y); ctx.fillStyle = color; ctx.fillText(str, x, y);
+    ctx.shadowBlur = 0;
+  }
+  pill(ctx, x, y, w, h, fill) {
+    ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(140,240,255,.65)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill(); ctx.stroke();
+  }
+  drawHud() {
+    const ctx = this.hud, t = this.t;
+    ctx.clearRect(0, 0, W, H);
+    const standing = standingCount(this.city);
+    const wave = waveOf(Math.min(this.elapsed, 59.9));
+    const remain = Math.max(0, RUN_SECONDS - this.elapsed);
+    if (this.mode === 'title') {
+      this.text(ctx, 'HEADBUTT', 36, 58, 64, '#37f4ff', 'left', 22);
+      this.text(ctx, 'THE COMET', 36, 122, 64, '#ff4fd8', 'left', 22);
+      this.text(ctx, '◀ ▶ SLIDE THE CAT · CENTRE = PERFECT +25', 38, 172, 23, '#ffffff');
+      this.text(ctx, 'EDGE = AIM THE REBOUND · MISS SMASHES 1', 38, 202, 23, '#ffd7f4');
+    } else if (this.mode !== 'over') {
+      this.pill(ctx, 24, 20, 300, 54, 'rgba(8,2,36,.78)');
+      this.text(ctx, `SCORE ${this.score}`, 42, 48, 32, '#ffffff');
+      this.pill(ctx, 338, 20, 348, 54, 'rgba(8,2,36,.78)');
+      this.text(ctx, `${remain.toFixed(0)}s  WAVE ${wave}/6`, 512, 48, 32,
+        remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 10);
+      // 60-second drain bar.
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(354, 82, 316, 8);
+      ctx.fillStyle = remain <= 10 ? '#ff5d7a' : '#37f4ff';
+      ctx.fillRect(354, 82, 316 * remain / RUN_SECONDS, 8);
+    }
+    // Giant number: buildings standing is the health bar, readable at 192px.
+    this.text(ctx, String(standing), 988, 74, 104, standing <= 6 ? '#ff5d7a' : '#ffe45e', 'right', 26);
+    this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
+    this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
+    if (this.combo >= 2) this.text(ctx, `COMBO ×${this.combo}`, 512, 118, 30, '#ffe45e', 'center', 14);
+    if (this.message && this.messageUntil > t)
+      this.text(ctx, this.message, 512, 252, 36, '#ffffff', 'center', 16);
+    for (const p of this.popups) this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
+    if (this.mode === 'title') {
+      this.pill(ctx, 292, 238, 440, 56, 'rgba(255,47,150,.88)');
+      this.text(ctx, 'SPACE / TAP TO START — 60s', 512, 267, 27, '#ffffff', 'center');
+      this.text(ctx, 'THE COMET KEEPS FALLING', 512, 322, 21, '#ffb3e6', 'center', 8);
+    }
+    if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
+    if (this.mode === 'over') {
+      ctx.fillStyle = 'rgba(4,0,26,.55)'; ctx.fillRect(0, 120, W, H - 120);
+      this.text(ctx, String(standing), 988, 74, 104, '#ffe45e', 'right', 26);
+      this.text(ctx, 'BUILDINGS', 988, 140, 27, '#ffffff', 'right');
+      this.text(ctx, 'STANDING', 988, 170, 27, '#ffffff', 'right');
+      this.text(ctx, this.won ? 'CITY SAVED!' : 'CITY FLATTENED', 512, 168, 76,
+        this.won ? '#5dff9d' : '#ff5d7a', 'center', 26);
+      this.text(ctx, `${standing} OF 24 BUILDINGS STANDING`, 512, 238, 38, '#ffe45e', 'center', 14);
+      this.text(ctx, `SCORE ${this.score} · ${this.bounces} HEADBUTTS · ${this.perfects} PERFECT`, 512, 302, 29, '#ffffff', 'center');
+      this.text(ctx, `${this.sparksGot} SPARKS · BEST COMBO ×${this.bestCombo} · ${this.misses} SMASHED`, 512, 342, 25, '#aefcff', 'center');
+      this.pill(ctx, 322, 386, 380, 58, 'rgba(255,47,150,.92)');
+      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 416, 28, '#ffffff', 'center');
+    }
+    // Footer: priced options, always visible, keys 1/2/3. Bank on the right.
+    ctx.fillStyle = 'rgba(5,1,28,.92)'; ctx.fillRect(0, 606, W, 34);
+    ctx.fillStyle = '#37f4ff'; ctx.fillRect(0, 606, W, 2);
+    const opt = (x, label, price, key) => {
+      const afford = this.bank >= price;
+      this.text(ctx, `[${key}] ${label} ${price}`, x, 624, 20, afford ? '#ffe45e' : '#8d86b8');
+    };
+    opt(28, 'PATCH ROOF +3', PRICE_PATCH, 1);
+    opt(318, 'WIDER HEAD', PRICE_WIDER, 2);
+    opt(548, 'SLOW COMET', PRICE_SLOW, 3);
+    this.text(ctx, `✦ ${this.bank} SPARKS`, 988, 624, 21, '#ffe45e', 'right', 8);
+  }
+  frame(dt) {
+    this.update(Math.min(dt, 0.05));
+    this.drawScene();
+    const focal = this.comets[0] || { x: 512, y: 200 };
+    this.post.present(focal.x, focal.y, this.t);
+    this.drawHud();
+  }
+}
