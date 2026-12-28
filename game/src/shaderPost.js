@@ -19,9 +19,11 @@ void main(){
   float glow = exp(-dist * 3.4) * 0.42;
   float rays = pow(abs(sin(atan(d.y, d.x) * 7.0 + time * 0.6)), 6.0) * exp(-dist * 2.6) * 0.16;
   c += vec3(1.0, 0.55, 0.18) * (glow + rays);
-  // Vignette.
+  // Polish11 (gate14 fix 1): exposure lift + gentler vignette so the
+  // play/late/end thumbs read bright, not cramped-dark, at 256px.
+  c = c * 1.14 + vec3(0.035, 0.03, 0.045);
   float vig = smoothstep(1.25, 0.42, length((uv - 0.5) * vec2(1.25, 1.5)));
-  c *= mix(0.62, 1.0, vig);
+  c *= mix(0.80, 1.0, vig);
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -61,7 +63,7 @@ export class ShaderPost {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(scene, 0, 0);
       const vg = ctx.createRadialGradient(512, 300, 240, 512, 320, 760);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,0,18,.55)');
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,0,18,.34)');
       ctx.fillStyle = vg; ctx.fillRect(0, 0, 1024, 640);
       const glow = ctx.createRadialGradient(focalX, focalY, 4, focalX, focalY, 300);
       glow.addColorStop(0, 'rgba(255,150,50,.30)'); glow.addColorStop(1, 'rgba(255,150,50,0)');

@@ -48,9 +48,9 @@ function windows(ctx, b, t, back) {
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
     ctx.fillRect(wx - 2, wy - 2, 13, 17);
     ctx.fillStyle = lit > 0.82
-      ? `rgba(255,214,90,${(back ? 0.5 : 0.95) * flicker})`
-      : `rgba(120,240,255,${(back ? 0.35 : 0.8) * flicker})`;
-    ctx.fillRect(wx, wy, 9, 13);
+      ? `rgba(255,224,110,${(back ? 0.72 : 1) * flicker})`
+      : `rgba(150,248,255,${(back ? 0.55 : 0.95) * flicker})`;
+    ctx.fillRect(wx, wy, 10, 14);
     ctx.fillStyle = 'rgba(255,255,255,.35)'; // glass glint, top-left
     ctx.fillRect(wx, wy, 4, 4);
   }
@@ -67,7 +67,7 @@ export function drawCity(ctx, city, t) {
         // shop bar, instead of hiding behind it.
         const rng = makeRng(b.seed);
         const topC = base - (base - b.top) * 0.72;
-        ctx.fillStyle = back ? '#1a1033' : '#140a2c';
+        ctx.fillStyle = back ? '#2e1c52' : '#261447';
         ctx.beginPath();
         ctx.moveTo(b.x, base); ctx.lineTo(b.x, topC + 26);
         for (let s = 1; s <= 4; s++) ctx.lineTo(b.x + b.w * s / 4, topC + rng() * 34);
@@ -104,8 +104,10 @@ export function drawCity(ctx, city, t) {
       // right side face, cornice shadow under the roofline, and a soft
       // contact shadow + neon reflection pooled at the base.
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
-      if (back) { g.addColorStop(0, '#37236e'); g.addColorStop(0.55, '#241456'); g.addColorStop(1, '#120a33'); }
-      else { g.addColorStop(0, '#4a2296'); g.addColorStop(0.55, '#2c1464'); g.addColorStop(1, '#140838'); }
+      // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
+      // row reads as a lit city, not dark blocks, at thumbnail size.
+      if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
+      else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
       ctx.fillRect(b.x, b.top, b.w, base - b.top);
       const side = ctx.createLinearGradient(b.x + b.w - 16, 0, b.x + b.w, 0);
