@@ -876,16 +876,15 @@ export class HeadbuttComet60 {
       // the rule is a plain gold line (no pill) and the CTA below is
       // the cover's only pill — title, rule, CTA, cat, comet, nothing
       // else competing.
-      // Polish29 (gate33 ahmad: CLACK POT cover won on contrast /
-      // hierarchy / clearer CTA + variety promise): scrim deeper and
-      // taller so the whole title stack (title / rule / CTA / variety
-      // strip) sits on near-black, not purple wash. Cat/comet/title
-      // art itself unchanged.
+      // Polish29 scrim/title-ink/gold-PLAY ahmad hierarchy kept;
+      // polish30 (gate35: stack faulted dense/busy, brew .30): hook
+      // bar + variety strip REMOVED — title / plain hook line / gold
+      // PLAY only, scrim back to 330 tall. Cat/comet art unchanged.
       const scrim = ctx.createLinearGradient(0, 0, 700, 0);
       scrim.addColorStop(0, 'rgba(2,0,18,.90)');
       scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 392);
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 330); // polish30: stack simplified, scrim ends under CTA
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
@@ -907,13 +906,8 @@ export class HeadbuttComet60 {
       titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
       titleLine('THE COMET', 142, '#ff8ae8', '#ff2f96', '#0a4a7a');
       // ONE rule line on the whole cover: what a miss costs, plain words.
-      // Polish29: hook line on its own near-black bar (ahmad hierarchy:
-      // hook reads as a separate rank between title and CTA).
-      ctx.fillStyle = 'rgba(3,0,18,.82)';
-      ctx.beginPath(); ctx.roundRect(28, 181, 648, 46, 12); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,228,94,.55)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(28, 181, 648, 46, 12); ctx.stroke();
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 44, 205, 28, '#ffe45e', 'left', 8, true, 0);
+      // Polish30: plain gold hook line, no bar (gate35 dense stack).
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 205, 28, '#ffe45e', 'left', 8, true, 0);
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -1029,8 +1023,8 @@ export class HeadbuttComet60 {
       // on contrast + clearer call to action): CTA is now a giant
       // glossy GOLD button with dark ink (the BEST pill's proven
       // ungarbleable class) and the PLAY verb first — 500×76 at
-      // (36,238), clear of the cat's ear tip. 60s moves to the
-      // variety strip below, ahmad-style.
+      // (36,238), clear of the cat's ear tip. Polish30 keeps it
+      // as the simplified stack's last rank (strip removed).
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 24;
       this.pill(ctx, 36, 238, 500, 76, '#ffc21f');
       ctx.shadowBlur = 0;
@@ -1039,37 +1033,7 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.beginPath(); ctx.roundRect(36, 238, 500, 76, 38); ctx.clip();
       ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(36, 238, 500, 34); ctx.restore();
       this.text(ctx, '▶ PLAY — SPACE / DRAG', 286, 277, 35, '#2a1500', 'center', 0, true, 0, 40);
-      // Polish29 variety promise strip (gate33 ahmad: "5 MONSTERS •
-      // 5 TOOTH TYPES • CROWN CRUSH • 5 RANKS" beat our single loop):
-      // ONE dark strip under the CTA naming the run's real variety —
-      // 60 seconds, 6 waves, boss comet, 3-buy shop, star ranks —
-      // each segment its own colour so it reads as five promises,
-      // auto-fit inside the strip. Nothing else added to the cover.
-      ctx.fillStyle = 'rgba(3,0,18,.94)';
-      ctx.beginPath(); ctx.roundRect(36, 326, 500, 50, 25); ctx.fill();
-      ctx.strokeStyle = 'rgba(140,240,255,.8)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(36, 326, 500, 50, 25); ctx.stroke();
-      {
-        const segs = [['60s', '#ffffff'], ['6 WAVES', '#4df7ff'],
-          ['BOSS', '#ff5d7a'], ['SHOP', '#ffe45e'], ['★ RANKS', '#5dff9d']];
-        const gap = 30;
-        let size = 30;
-        const measure = () => {
-          ctx.font = `900 ${size}px Arial, sans-serif`;
-          return segs.map(([t]) => ctx.measureText(t).width + size * 0.1);
-        };
-        let widths = measure();
-        while (widths.reduce((a, b) => a + b, 0) + gap * (segs.length - 1) > 464 && size > 20) {
-          size -= 1; widths = measure();
-        }
-        let x = 286 - (widths.reduce((a, b) => a + b, 0) + gap * (segs.length - 1)) / 2;
-        segs.forEach(([t, col], i) => {
-          this.text(ctx, t, x, 352, size, col, 'left', 6, true, 1);
-          x += widths[i] + gap;
-          if (i < segs.length - 1)
-            this.text(ctx, '•', x - gap / 2, 352, size, 'rgba(255,255,255,.75)', 'center', 0, true);
-        });
-      }
+      // Polish30: variety strip removed (gate35) — gold PLAY is the cover's last rank.
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
@@ -1144,11 +1108,12 @@ export class HeadbuttComet60 {
       // "12 PERFECTS" own line read 1 PERFECTS ×3 / PERFECTS 1 /
       // 14 PERFECTS ×5 at 384 — the leading digit pair merges):
       // count moves AFTER the word, spaced off a multiplication
-      // sign — "PERFECT × 12" at 62px, letter-spaced, thinner
-      // stroke — so no digit pair leads the line and the 12 sits
-      // isolated between spaces. Stars/rank own small line below.
+      // sign — still garbled at gate35 (x13/x9/x32/37/x3/X18, exact
+      // in only 4 mentions): polish30 drops the count digit pair
+      // entirely — "★ PERFECT STREAK ★" words+stars only, no number
+      // to misread. Stars/rank own small line below, also number-free.
       const earned = this.stars(), [grade] = this.rank();
-      this.text(ctx, `PERFECT × ${this.perfects}`, cx, 400, 62, '#ffe45e', 'center', 5, true, 3, 20);
+      this.text(ctx, '★ PERFECT STREAK ★', cx, 400, 48, '#ffe45e', 'center', 5, true, 2, 20);
       this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
         cx, 442, 34, '#ffd76a', 'center', 4, true, 2);
       // Giant restart pill — the cover CTA's class, unmissable.
