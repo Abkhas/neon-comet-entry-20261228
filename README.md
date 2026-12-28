@@ -19,9 +19,8 @@ buildings** (a giant red **-1** over the tower caught mid-collapse), left
 cracked, smoking and glowing (a giant red **-1 / ROOF** pill names the loss).
 The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
-run in giant labeled blocks — **WAVE FIVE** spelled out over six progress pips (the
-last ringed red for the boss ahead; no wave digit to misread),
-**ROOF RAIN**, giant **SCORE 9,400** (five figures, 13,200 late, labels demoted so the digits carry) and **BUILDINGS 19/24** over a 24-segment
+run in giant labeled blocks — a small **WAVE** label over a giant
+**5 / 6** digit fraction (red **6 / 6** on the boss wave), giant **SCORE 9,400** (five figures, 13,200 late, labels demoted so the digits carry) and **BUILDINGS 19/24** over a 24-segment
 roof bar (lit = standing, dark red = smashed) — nothing else
 competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
@@ -33,8 +32,7 @@ trajectory arc into an impact star), so player → comet → building
 reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6, the sign turning red **WAVE 6** with all six
-pips lit (**WAVE SIX** spelled out), hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6, the sign turning red **6 / 6**, hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -46,17 +44,17 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **BEST 20,000**
+**SCORE**, your persistent **BEST 20,000**
 score giant and spaced on a glossy gold pill (NEW BEST when you beat it), one giant
-**★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**`12 PERFECTS`** line, one **★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover is three
 ranked lines: glossy title, the one giant gold hook line
 (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), and a giant gold
 **▶ PLAY 60s** button (the loop demoted small inside it:
-**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one small
-**SPACE / DRAG** chip) — title / hook / PLAY is the whole ranked
+**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one bright line under it:
+**SPACE/DRAG TO SLIDE**) — title / hook / PLAY is the whole ranked
 cover stack, the giant cat leaping into the headbutt at full size, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge

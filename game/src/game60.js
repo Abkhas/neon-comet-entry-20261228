@@ -165,8 +165,8 @@ export class HeadbuttComet60 {
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
-      for (let i = 0; i < 12; i++) {
-        const a = -2.6 + i * 0.42, d = 88 + (i % 4) * 22;
+      for (let i = 0; i < 6; i++) { // gate49 declutter: play sparks 12->6
+        const a = -2.6 + i * 0.84, d = 92 + (i % 3) * 24;
         this.particles.push({ x: 545 + Math.cos(a) * d, y: 230 + Math.sin(a) * d * 0.55,
           vx: 0, vy: 0, life: 0.55, color: i % 3 ? '#ffe45e' : '#ffffff', r: 3 + (i % 3) });
       }
@@ -210,8 +210,8 @@ export class HeadbuttComet60 {
       // p27 cramp; particles 22 -> 14, debris 14 -> 9.
       this.comets = [
         { x: 755, y: 204, vx: 150, vy: -500, r: 104, trailFloor: 308, hazard: true, boss: true, showArc: true, split: true },
-        { x: 458, y: 212, vx: 20, vy: 420, r: 64, hazard: true, targetRoof: true, arcFloor: 356, streak: true },
-        { x: 916, y: 326, vx: -55, vy: 430, r: 62, hazard: true, targetRoof: true, arcFloor: 500, streak: true }]; // polish38 hazard ring fully in frame (was cropped at right edge)
+        { x: 472, y: 206, vx: 20, vy: 420, r: 60, hazard: true, targetRoof: true, arcFloor: 356, streak: true },
+        { x: 924, y: 298, vx: -55, vy: 430, r: 58, hazard: true, targetRoof: true, arcFloor: 500, streak: true }]; // polish38 hazard ring fully in frame (was cropped at right edge)
       this.burst = { x: 740, y: 304, until: 1e9, big: true };
       // Polish15 (gate18 fix 5): failure visual BIGGER, not a pill —
       // one giant red -1 numeral pinned to the mid-collapse tower
@@ -223,7 +223,7 @@ export class HeadbuttComet60 {
       // showering off the MOTHER COMET contact + the collapsing tower,
       // so late reads as damage/fire, not a recoloured play frame.
       this.particles = [];
-      for (let i = 0; i < 7; i++) { // polish38 WAVE SIX declutter: ember shower halved (28->14)
+      for (let i = 0; i < 4; i++) { // gate49 declutter: late embers 14->8
         const a = i * 2.39996, d = 92 + (i % 5) * 20;
         this.particles.push({ x: 755 + Math.cos(a) * d, y: 300 + Math.sin(a) * d * 0.62,
           vx: 0, vy: 0, life: 0.55, color: i % 3 ? '#ffb02a' : '#ff5d7a', r: 3 + (i % 4) });
@@ -234,7 +234,7 @@ export class HeadbuttComet60 {
       // tower and the boss impact — damage in the air, not just
       // cracked facades.
       this.debris = [];
-      for (let i = 0; i < 5; i++) { // polish38 WAVE SIX declutter: debris 18->10, -1 pill + sign carry the frame
+      for (let i = 0; i < 3; i++) { // gate49 declutter: late debris 10->6
         const a = i * 2.39996;
         this.debris.push({ x: 448 + Math.cos(a) * (40 + (i % 4) * 26),
           y: 430 + Math.sin(a) * (30 + (i % 3) * 30), vx: 0, vy: 0,
@@ -1058,26 +1058,18 @@ export class HeadbuttComet60 {
       // Polish34 (gate43/44 WAVE-8 misread persists): wave number
       // SPELLED OUT — no digit glyph at all (the TWELVE PERFECTS
       // pattern), pips below still show total/progression.
-      this.text(ctx, `WAVE ${['ONE','TWO','THREE','FOUR','FIVE','SIX'][wave - 1]}`, sx, 162, 52, // polish34 eye: 60 overflowed the sign panel
-        boss ? '#ff5d7a' : '#aefcff', 'center', 8, true, 1); // polish37 wave block tightened below
-      for (let i = 0; i < WAVES; i++) {
-        const px2 = sx - 95 + i * 38, last = i === WAVES - 1;
-        ctx.beginPath(); ctx.arc(px2, 200, last ? 14 : 12, 0, 7); // polish37
-        if (i < wave) {
-          ctx.fillStyle = boss || last ? '#ff5d7a' : '#4df7ff';
-          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
-          ctx.fillStyle = 'rgba(255,255,255,.9)';
-          ctx.beginPath(); ctx.arc(px2 - 4, 196, 4, 0, 7); ctx.fill(); // polish37
-        } else {
-          ctx.fillStyle = 'rgba(140,240,255,.14)'; ctx.fill();
-          ctx.strokeStyle = last ? '#ff5d7a' : 'rgba(140,240,255,.55)';
-          ctx.lineWidth = last ? 4 : 3; ctx.stroke();
-        }
-      }
-      // polish39: wave-name micro-row deleted (brew leg dense micro-text); WAVE + pips carry it, names still announce in real play.
+      // Gate49 synthesis: spelled WAVE FIVE/SIX read 0/32 for the
+      // third straight gate and the six pips were pure clutter at
+      // thumb size. WAVE becomes a small label over a GIANT digit
+      // fraction (5 / 6, 6 / 6) in the sign-digit class (no glow,
+      // thin ink, spaced slash so the digits cannot merge) — the
+      // same class that reads 19/24 and 11/24. Pips deleted.
+      this.text(ctx, 'WAVE', sx, 152, 30, boss ? '#ff8fa5' : '#aefcff', 'center', 0, true, 12, 40);
+      this.text(ctx, `${wave} / ${WAVES}`, sx, 204, 88,
+        boss ? '#ff5d7a' : '#4df7ff', 'center', 0, true, 2, 40);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 226); ctx.lineTo(332, 226); ctx.stroke(); // polish37
-      this.text(ctx, 'SCORE', sx, 252, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
+      ctx.beginPath(); ctx.moveTo(44, 244); ctx.lineTo(332, 244); ctx.stroke(); // polish37
+      this.text(ctx, 'SCORE', sx, 268, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
       { // polish36: 5-figure score auto-fit inside the sign (9,400 -> 13,200)
         const scoreStr = this.score.toLocaleString('en-US');
         let scoreSize = 104; // polish37: 9,400 at 104 (was 92), 13,200 auto-fits wider sign
@@ -1085,10 +1077,10 @@ export class HeadbuttComet60 {
         while (ctx.measureText(scoreStr).width + scoreStr.length * 4 > 320 && scoreSize > 56) {
           scoreSize -= 2; ctx.font = `900 ${scoreSize}px Arial, sans-serif`;
         }
-        this.text(ctx, scoreStr, sx, 308, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish37 no glow/thin ink: leading digit garbled 9->3/5, 13->15 at thumb (gate47)
+        this.text(ctx, scoreStr, sx, 322, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish37 no glow/thin ink: leading digit garbled 9->3/5, 13->15 at thumb (gate47)
       }
-      this.text(ctx, 'BUILDINGS', sx, 384, 38, '#ffe45e', 'center', 0, true, 6, 40); // polish37 label demoted, count hero
-      this.text(ctx, `${standing}/24`, sx, 442, 104, // polish39 count up after name-row deletion // polish37 count up 88->96, no glow/thin ink (19/24 exact 3/32 gate47)
+      this.text(ctx, 'BUILDINGS', sx, 390, 38, '#ffe45e', 'center', 0, true, 6, 40); // polish37 label demoted, count hero
+      this.text(ctx, `${standing}/24`, sx, 448, 104, // polish39 count up after name-row deletion // polish37 count up 88->96, no glow/thin ink (19/24 exact 3/32 gate47)
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 0, true, 8, 40);
       // Polish33 lives picture (gate42 ahmad hearts / brew danger-
       // lives read): 24 roof segments under the count, lit gold =
@@ -1098,7 +1090,7 @@ export class HeadbuttComet60 {
         const bx2 = 40 + i * 12.4; // polish37 segments span wider sign
         ctx.fillStyle = i < standing ? '#ffd76a' : 'rgba(255,93,122,.30)';
         if (i < standing) { ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 6; }
-        ctx.beginPath(); ctx.roundRect(bx2, 486, 10, 14, 3); ctx.fill(); ctx.shadowBlur = 0; // polish37
+        ctx.beginPath(); ctx.roundRect(bx2, 490, 10, 14, 3); ctx.fill(); ctx.shadowBlur = 0; // polish37
       }
     }
     // Polish19 (gate22 fix 1): the old WAVE 6 top banner is gone
@@ -1188,7 +1180,7 @@ export class HeadbuttComet60 {
       this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 316, 322, 28, '#5a3200', 'center', 0, true, 1, 40); // polish38 loop inside CTA
       // polish39: controls as one bright line under the CTA (brew footer
       // class); bottom-left chip deleted so the lit city fills that corner.
-      this.text(ctx, 'SPACE / DRAG TO SLIDE', 40, 386, 32, '#aefcff', 'left', 8, true, 2);
+      this.text(ctx, 'SPACE/DRAG TO SLIDE', 40, 388, 34, '#aefcff', 'left', 8, true, 2);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
@@ -1215,8 +1207,8 @@ export class HeadbuttComet60 {
       // Lit skyline strip along the panel floor, behind the pill.
       const skyRng = makeRng(31);
       for (let bx = px + 6; bx < px + pw - 30; bx += 34 + skyRng() * 22) {
-        const bh = 84 + skyRng() * 92, bw = 28 + skyRng() * 18;
-        ctx.fillStyle = 'rgba(16,6,48,.92)';
+        const bh = 52 + skyRng() * 48, bw = 28 + skyRng() * 18;
+        ctx.fillStyle = 'rgba(16,6,48,.78)';
         ctx.fillRect(bx, py + ph - bh, bw, bh);
         for (let i = 0; i < 10; i++) {
           if (skyRng() < 0.4) continue;
@@ -1251,13 +1243,13 @@ export class HeadbuttComet60 {
       const bestVal = Math.max(this.best, this.score);
       const bestLabel = this.score >= this.best && this.score > 0 ? 'NEW BEST' : 'BEST'; // polish38 star glyph crowded the B (BEST garble)
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
-      this.pill(ctx, cx - 268, 286, 536, 84, '#ffc21f'); // polish38 wider still, digits breathe
+      this.pill(ctx, cx - 268, 284, 536, 78, '#ffc21f'); // polish38 wider still, digits breathe
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(cx - 268, 286, 536, 84, 42); ctx.stroke(); // polish38
-      ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 268, 286, 536, 84, 42); ctx.clip();
-      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 268, 286, 536, 12); ctx.restore(); // polish38 gloss lip only — 32px band washed digit tops
-      this.text(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 330, 60, '#2a1500', 'center', 0, true, 5, 40); // polish38 BEST 20,000 bigger, spaced, thin ink (sign-digit class)
+      ctx.beginPath(); ctx.roundRect(cx - 268, 284, 536, 78, 39); ctx.stroke(); // polish38
+      ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 268, 284, 536, 78, 39); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 268, 284, 536, 12); ctx.restore(); // polish38 gloss lip only — 32px band washed digit tops
+      this.text(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 325, 60, '#2a1500', 'center', 0, true, 5, 40); // polish38 BEST 20,000 bigger, spaced, thin ink (sign-digit class)
       // Polish26 (gate29): PERFECTS garbled in p25's combined
       // 36px stats line. Polish29 (gate33: even the giant 64px
       // "12 PERFECTS" own line read 1 PERFECTS ×3 / PERFECTS 1 /
@@ -1273,38 +1265,27 @@ export class HeadbuttComet60 {
       // — "★ TWELVE PERFECTS ★" has no digit pair to garble at 384
       // and no missing stat to invent. Counts over thirty (real
       // full-size screen only) fall back to digits, auto-fit.
-      const WORDS = ['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN',
-        'ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN',
-        'TWENTY','TWENTY-ONE','TWENTY-TWO','TWENTY-THREE','TWENTY-FOUR','TWENTY-FIVE','TWENTY-SIX',
-        'TWENTY-SEVEN','TWENTY-EIGHT','TWENTY-NINE','THIRTY'];
-      const perfStr = this.perfects <= 30
-        ? `${WORDS[this.perfects]} PERFECTS` : `${this.perfects} PERFECTS`; // polish35: star glyphs dropped so the words grow (gate45 TWELVE exact 0/32)
-      let perfSize = 62; // polish36 giant (gate46 TWELVE->TWENTY misread 18/32 at 54)
+      // Gate49 synthesis: TWELVE PERFECTS read 0/32 (spelled value
+      // never registers at thumb size). Back to digits but in the
+      // sign-digit class at giant size: 12 PERFECTS at 76px, no
+      // glow, thin ink, letter-spacing so the digit pair cannot
+      // merge, clear air above/below (BEST pill ends y362).
+      const perfStr = `${this.perfects} PERFECTS`;
+      let perfSize = 76;
       ctx.font = `900 ${perfSize}px Arial, sans-serif`;
-      while (ctx.measureText(perfStr).width + perfStr.length * 2 > 536 && perfSize > 30) {
+      while (ctx.measureText(perfStr).width + perfStr.length * 4 > 540 && perfSize > 30) {
         perfSize -= 2; ctx.font = `900 ${perfSize}px Arial, sans-serif`;
       }
-      this.text(ctx, perfStr, cx, 390, perfSize, '#ffe45e', 'center', 5, true, 2, 20);
-      // Polish33 reward depth (gate42 ahmad rank ribbon / brew
-      // fuller game-over stats): the small stars-rank line becomes
-      // TWO stat chips — stars + RANK grade, and the run's best
-      // COMBO streak (real bestCombo; staged \u00d79 traces to the
-      // late shot's streak) — same row, bigger, no new panel.
-      // Polish35 (gate45: richer rival game-over/rank displays cost
-      // ahmad/yowl): RANK chip (registered 23/32 at p34) + a waves
-      // chip — fuller end stats, both spelled/graded, no digit pair.
-      // polish36 (gate46: RANK B exact 1/32, SIX WAVES 0/32 — chips
-      // do not register at 384): SIX WAVES chip REMOVED, rank is
-      // one GIANT line under TWELVE PERFECTS, no chip boxes.
+      this.text(ctx, perfStr, cx, 400, perfSize, '#ffe45e', 'center', 0, true, 4, 40);
       this.text(ctx, `${'\u2605'.repeat(earned)}${'\u2606'.repeat(3 - earned)} RANK ${grade}`,
-        cx, 442, 56, '#ffd76a', 'center', 6, true, 3);
+        cx, 452, 48, '#ffd76a', 'center', 0, true, 3, 40);
       // Giant restart pill — the cover CTA's class, unmissable.
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
-      this.pill(ctx, cx - 230, 470, 460, 76, 'rgba(255,36,146,1)');
+      this.pill(ctx, cx - 230, 478, 460, 76, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(cx - 230, 470, 460, 76, 38); ctx.stroke();
-      this.text(ctx, '▶ PLAY AGAIN', cx, 509, 52, '#ffffff', 'center', 5, true, 2);
+      ctx.beginPath(); ctx.roundRect(cx - 230, 478, 460, 76, 38); ctx.stroke();
+      this.text(ctx, '▶ PLAY AGAIN', cx, 517, 52, '#ffffff', 'center', 5, true, 2);
     }
     // Priced options as ONE clean bar in REAL play — spark bank
     // first, then the three priced buys; affordable buys glow
