@@ -11,14 +11,17 @@ gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings**, left standing cracked, smoking and glowing — the `19/24 BUILDINGS
-STANDING` counter on the centre-band HUD sign (with the 60-second clock, named
-wave and score) is your health bar. Survive all **6 named waves** (FIRST
+STANDING` counter on the centre-band HUD sign (three giant numbers: the
+60-second clock, score and buildings, plus a small WAVE n/6 label) is
+your health bar. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
 plus 2 regulars in wave 6, under a giant red **WAVE 6 — MOTHER COMET**
 banner, hazard-ringed comets and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
-Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings),
+Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings,
+rebuilt with green repair plates — the end card reconciles the count,
+e.g. `17 OF 24 STANDING (11+6 PATCHED)` after two patch buys),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect

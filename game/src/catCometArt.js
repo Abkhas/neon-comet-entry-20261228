@@ -208,7 +208,10 @@ export function drawComet(ctx, c, t) {
   // path onto its target building, and a just-headbutted comet's rebound
   // arc away from the crown (vy<0 while still low, or flagged showArc) —
   // so contact → trajectory reads in a still, not just the ball.
-  if (c.vy > 0 || c.showArc || (c.vy < 0 && c.y > HEAD_TOP - 190)) {
+  // Polish13 (gate16 fix 2): cover comet carries noArc — the dashed
+  // forward arc + arrowhead competed with title/CTA at 384px; the
+  // dotted trail INTO the crown ring still shows the contact verb.
+  if (!c.noArc && (c.vy > 0 || c.showArc || (c.vy < 0 && c.y > HEAD_TOP - 190))) {
   ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 9;
   ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
   ctx.beginPath();
