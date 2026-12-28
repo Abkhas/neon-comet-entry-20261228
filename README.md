@@ -46,18 +46,18 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **★ BEST 20,000**
-score giant on a glossy gold pill (★ NEW BEST when you beat it), one giant
+**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **BEST 20,000**
+score giant and spaced on a glossy gold pill (NEW BEST when you beat it), one giant
 **★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
-same by tap. **◀ ▶** / A·D / drag slides the cat — the cover fills the
-frame: glossy title, the one gold hook line on a solid band
-(**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), the giant cat centred
-leaping into the headbutt, and a single full-width gold
-**▶ PLAY 60s** button across the bottom (the loop and controls demoted
-small inside it: **SLIDE → HEADBUTT → SAVE ROOFS · SPACE / DRAG**) —
-title / hook / cat / PLAY is the whole ranked cover stack, the
+same by tap. **◀ ▶** / A·D / drag slides the cat — the cover is three
+ranked lines: glossy title, the one giant gold hook line
+(**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), and a giant gold
+**▶ PLAY 60s** button (the loop demoted small inside it:
+**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one small
+**SPACE / DRAG** chip) — title / hook / PLAY is the whole ranked
+cover stack, the giant cat leaping into the headbutt at full size, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
