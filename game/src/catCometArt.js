@@ -9,7 +9,13 @@ export const HEAD_TOP = 330; // forehead line the comet bounces on. Polish8:
 // cropped the chin/body at the band's bottom edge. Cover/end keep their
 // lower framing via draw offsets in game60.js.
 
-export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy = 0) {
+// Polish20 (gate23 fix 1): pose differentiates the moments —
+// 'leap' (play: cat airborne mid-headbutt, paws tucked, tail
+// streaming), 'brace' (late: squashed low, paws planted wide,
+// ears flattened, determined brows, gritted teeth), 'celebrate'
+// (end: one paw raised waving). Same cat, three silhouettes, so
+// play vs late never read as "same pose, only the HUD changes".
+export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy = 0, pose = 'normal') {
   const hw = headHalf, top = HEAD_TOP + lift + squash * 10;
   const cy = top + 92;
   const ry = 104 * Math.pow(hw / 138, 0.35); // cover giant head grows taller, not just wider
@@ -18,6 +24,10 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   // paws, tail) so staged/cover/end framing shows the complete
   // cat in frame instead of a head cropped by the bottom bar.
   ctx.translate(x, dy);
+  // Whole-cat lean per pose, pivoting at the rooftop base so the
+  // crown stays under the comet contact point.
+  const lean = pose === 'leap' ? -0.055 : pose === 'brace' ? 0.04 : pose === 'celebrate' ? -0.03 : 0;
+  if (lean) { ctx.translate(0, 600); ctx.rotate(lean); ctx.translate(0, -600); }
   // Contact shadow / rooftop pool of light under the cat.
   const pool = ctx.createRadialGradient(0, 612, 10, 0, 612, hw * 1.7);
   pool.addColorStop(0, 'rgba(255,90,200,.42)'); pool.addColorStop(1, 'rgba(255,90,200,0)');
@@ -26,17 +36,24 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   // character reads as a cat in silhouette, not a floating head.
   const wag = Math.sin(t * 2.2) * 10;
   ctx.lineCap = 'round';
+  // Leap: tail streams low behind the jump. Brace: tail puffs up
+  // high and fat (startled). Celebrate: tail curls up tall.
+  const tailTip = pose === 'leap' ? [-hw * 1.34 + wag, 548]
+    : pose === 'brace' ? [-hw * 1.3 + wag, 398]
+    : pose === 'celebrate' ? [-hw * 1.26 + wag, 410]
+    : [-hw * 1.22 + wag, 442];
+  const tailMid = pose === 'leap' ? [-hw * 1.42, 592] : [-hw * 1.38, 534];
   for (const [wdt, col] of [[42, '#37f4ff'], [32, '#8b2be2']]) {
-    ctx.strokeStyle = col; ctx.lineWidth = wdt;
+    ctx.strokeStyle = col; ctx.lineWidth = pose === 'brace' ? wdt + 10 : wdt;
     ctx.shadowColor = col; ctx.shadowBlur = wdt > 36 ? 16 : 0;
     ctx.beginPath();
     ctx.moveTo(-hw * 0.95, 596);
-    ctx.quadraticCurveTo(-hw * 1.38, 534, -hw * 1.22 + wag, 442);
+    ctx.quadraticCurveTo(tailMid[0], tailMid[1], tailTip[0], tailTip[1]);
     ctx.stroke();
   }
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#ff4fd8'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 14;
-  ctx.beginPath(); ctx.arc(-hw * 1.22 + wag, 436, 19, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.arc(tailTip[0], tailTip[1] - 6, pose === 'brace' ? 24 : 19, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
   // Shoulders / body: filled bright fur, cropped by the footer strip.
   // Raised with the polish8 head lift so chin meets body (no floating head).
   const body = ctx.createLinearGradient(0, 528, 0, 620);
@@ -66,28 +83,40 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   // Front paws planted on the rooftop, toe lines inked in (just above the
   // y590 shop-pill row, so they read in the full frame).
   for (const s of [-1, 1]) {
+    // Leap: both paws tucked up under the chest (airborne).
+    // Brace: paws planted wide and low. Celebrate: right paw
+    // raised high beside the head, waving; left paw planted.
+    const raised = pose === 'celebrate' && s === 1;
+    const px = raised ? hw * 1.12 : pose === 'brace' ? s * hw * 0.88
+      : pose === 'leap' ? s * hw * 0.5 : s * hw * 0.66;
+    const py = raised ? cy - 72 : pose === 'brace' ? 594 : pose === 'leap' ? 548 : 586;
     ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
     ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.ellipse(s * hw * 0.66, 586, 48, 23, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(px, py, raised ? 34 : 48, raised ? 44 : 23, raised ? 0.5 : 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(20,4,60,.75)'; ctx.lineWidth = 4;
     for (const dx of [-16, 0, 16]) {
-      ctx.beginPath(); ctx.moveTo(s * hw * 0.66 + dx, 572); ctx.lineTo(s * hw * 0.66 + dx, 586); ctx.stroke();
+      ctx.beginPath();
+      if (raised) { ctx.moveTo(px + dx * 0.7, py - 34); ctx.lineTo(px + dx * 0.7, py - 16); }
+      else { ctx.moveTo(px + dx, py - 14); ctx.lineTo(px + dx, py); }
+      ctx.stroke();
     }
   }
   // Ears: filled violet triangles, big pink inners (read at 192px).
   for (const s of [-1, 1]) {
+    const earTipY = pose === 'brace' ? top - 44 : pose === 'leap' ? top - 66 : top - 78;
+    const earTipX = pose === 'brace' ? s * hw * 1.06 : s * hw * 0.98;
     ctx.beginPath();
-    ctx.moveTo(s * hw * 0.82, top + 34); ctx.lineTo(s * hw * 0.98, top - 78); ctx.lineTo(s * hw * 0.34, top + 2);
+    ctx.moveTo(s * hw * 0.82, top + 34); ctx.lineTo(earTipX, earTipY); ctx.lineTo(s * hw * 0.34, top + 2);
     ctx.closePath();
     const ear = ctx.createLinearGradient(0, top - 78, 0, top + 34);
     ear.addColorStop(0, '#c44dff'); ear.addColorStop(1, '#7b2ff7');
     ctx.fillStyle = ear; ctx.fill();
     ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 10; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 24; ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, top - 44); ctx.lineTo(s * hw * 0.47, top + 4);
+    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, earTipY + 30); ctx.lineTo(s * hw * 0.47, top + 4);
     ctx.closePath(); ctx.fillStyle = '#ff7ad9'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
     ctx.beginPath(); // inner-ear shadow wedge = painted depth
-    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, top - 44); ctx.lineTo(s * hw * 0.66, top + 6);
+    ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, earTipY + 30); ctx.lineTo(s * hw * 0.66, top + 6);
     ctx.closePath(); ctx.fillStyle = 'rgba(120,10,90,.45)'; ctx.fill();
     ctx.shadowBlur = 0;
   }
@@ -104,7 +133,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 16;
   ctx.beginPath(); ctx.ellipse(0, cy, hw - 3, ry - 3 - squash * 8, 0, -1.15, 0.75); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(hw * 0.98, top - 78); ctx.lineTo(hw * 0.82, top + 34); ctx.stroke();
+  ctx.moveTo(hw * (pose === 'brace' ? 1.06 : 0.98), top - (pose === 'brace' ? 44 : 78)); ctx.lineTo(hw * 0.82, top + 34); ctx.stroke();
   ctx.shadowBlur = 0;
   // Warm highlight where the comet light lands + rosy cheeks + cream muzzle:
   // filled face planes, so the head is a character, not an outline.
@@ -171,8 +200,14 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     // Raised brow arc above each eye.
     ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 8 * fs; ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(ex - s * 26 * fs, ey - 42 * fs);
-    ctx.quadraticCurveTo(ex, ey - 58 * fs, ex + s * 26 * fs, ey - 44 * fs);
+    if (pose === 'brace') { // determined: inner ends dropped toward the nose
+      ctx.moveTo(ex - s * 28 * fs, ey - 34 * fs);
+      ctx.lineTo(ex + s * 28 * fs, ey - 52 * fs);
+    } else {
+      const browLift = (pose === 'leap' || pose === 'celebrate') ? 10 * fs : 0;
+      ctx.moveTo(ex - s * 26 * fs, ey - 42 * fs - browLift);
+      ctx.quadraticCurveTo(ex, ey - 58 * fs - browLift, ex + s * 26 * fs, ey - 44 * fs - browLift);
+    }
     ctx.stroke();
     ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
     ctx.beginPath(); ctx.ellipse(ex, ey, 23 * fs, blink ? 4 : 31 * fs, 0, 0, 7); ctx.fill();
@@ -216,11 +251,29 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.fillStyle = 'rgba(255,255,255,.85)';
   ctx.beginPath(); ctx.ellipse(-5 * fs, cy + 35 * fs, 4 * fs, 2.4 * fs, -0.5, 0, 7); ctx.fill();
   ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 5.5 * fs; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(-15 * fs, cy + 45 * fs, 15 * fs, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
-  ctx.beginPath(); ctx.arc(15 * fs, cy + 45 * fs, 15 * fs, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-  ctx.fillStyle = '#ffffff'; // fang
-  ctx.beginPath(); ctx.moveTo(17 * fs, cy + 56 * fs); ctx.lineTo(26 * fs, cy + 56 * fs);
-  ctx.lineTo(21 * fs, cy + 69 * fs); ctx.closePath(); ctx.fill();
+  if (pose === 'brace') { // gritted teeth: white bar with inked divisions
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.roundRect(-24 * fs, cy + 48 * fs, 48 * fs, 15 * fs, 6 * fs); ctx.fill();
+    ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 3.5 * fs;
+    ctx.beginPath(); ctx.roundRect(-24 * fs, cy + 48 * fs, 48 * fs, 15 * fs, 6 * fs); ctx.stroke();
+    for (const dx of [-12, 0, 12]) {
+      ctx.beginPath(); ctx.moveTo(dx * fs, cy + 49 * fs); ctx.lineTo(dx * fs, cy + 62 * fs); ctx.stroke();
+    }
+  } else if (pose === 'leap' || pose === 'celebrate') { // open delighted mouth
+    ctx.fillStyle = '#5a0a3a';
+    ctx.beginPath(); ctx.ellipse(0, cy + 58 * fs, 17 * fs, 13 * fs, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ff7ad9';
+    ctx.beginPath(); ctx.ellipse(0, cy + 64 * fs, 11 * fs, 6 * fs, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffff'; // fang over the open mouth
+    ctx.beginPath(); ctx.moveTo(8 * fs, cy + 47 * fs); ctx.lineTo(17 * fs, cy + 47 * fs);
+    ctx.lineTo(12 * fs, cy + 59 * fs); ctx.closePath(); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.arc(-15 * fs, cy + 45 * fs, 15 * fs, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(15 * fs, cy + 45 * fs, 15 * fs, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; // fang
+    ctx.beginPath(); ctx.moveTo(17 * fs, cy + 56 * fs); ctx.lineTo(26 * fs, cy + 56 * fs);
+    ctx.lineTo(21 * fs, cy + 69 * fs); ctx.closePath(); ctx.fill();
+  }
   ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 4;
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
     ctx.beginPath();
@@ -242,6 +295,68 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
 export function drawComet(ctx, c, t) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
   ctx.save();
+  // Polish20 (gate23 fix 1): long motion streaks opposite the
+  // velocity on flagged comets — incoming hazards read as fast
+  // falling objects in a still, not parked orbs.
+  if (c.streak) {
+    const a = Math.atan2(c.vy, c.vx), px = -Math.sin(a), py = Math.cos(a);
+    ctx.lineCap = 'round';
+    for (let i = -2; i <= 2; i++) {
+      const off = i * c.r * 0.42, len = (120 - Math.abs(i) * 26) * (c.r / 44);
+      const sx = c.x + px * off - Math.cos(a) * c.r * 0.7;
+      const sy = c.y + py * off - Math.sin(a) * c.r * 0.7;
+      ctx.strokeStyle = i === 0 ? 'rgba(255,246,207,.95)' : 'rgba(255,176,42,.75)';
+      ctx.lineWidth = i === 0 ? 7 : 5;
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(sx, sy);
+      ctx.lineTo(sx - Math.cos(a) * len, sy - Math.sin(a) * len); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
+  // Polish20: split halves flying apart from a headbutted comet —
+  // two jagged half-cores arcing up-left / up-right with streaks
+  // back to the impact, so the split is an event, not a crack.
+  if (c.halves) {
+    for (const sd of [-1, 1]) {
+      const hx = c.x + sd * c.halves, hy = c.y - c.r * 0.72;
+      const hr = c.r * (sd < 0 ? 0.54 : 0.48);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        ctx.strokeStyle = 'rgba(255,233,168,.85)'; ctx.lineWidth = 5 - i;
+        ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.moveTo(hx - sd * hr * 0.4, hy + hr * 0.5 + i * 9);
+        ctx.lineTo(c.x + sd * c.r * 0.25, c.y - c.r * 0.1 + i * 9);
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      const hg = ctx.createRadialGradient(hx - 5, hy - 6, 2, hx, hy, hr + 10);
+      hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.4, '#ffe45e');
+      hg.addColorStop(0.75, '#ff8a2a'); hg.addColorStop(1, 'rgba(255,47,150,0)');
+      ctx.fillStyle = hg; ctx.shadowColor = '#ff8a2a'; ctx.shadowBlur = 30;
+      // True half-disc: sampled outer arc (away from the core)
+      // closed by a jagged broken chord facing the core.
+      ctx.beginPath();
+      for (let i = 0; i <= 12; i++) {
+        const a = -Math.PI / 2 + (i / 12) * Math.PI; // top -> bottom
+        const px2 = hx + sd * Math.cos(a) * hr, py2 = hy + Math.sin(a) * hr;
+        i ? ctx.lineTo(px2, py2) : ctx.moveTo(px2, py2);
+      }
+      ctx.lineTo(hx - sd * hr * 0.28, hy + hr * 0.45);
+      ctx.lineTo(hx + sd * hr * 0.12, hy);
+      ctx.lineTo(hx - sd * hr * 0.28, hy - hr * 0.45);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(46,4,40,.92)'; ctx.lineWidth = Math.max(4, hr * 0.15);
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(hx, hy + hr);
+      ctx.lineTo(hx - sd * hr * 0.28, hy + hr * 0.45);
+      ctx.lineTo(hx + sd * hr * 0.12, hy);
+      ctx.lineTo(hx - sd * hr * 0.28, hy - hr * 0.45);
+      ctx.lineTo(hx, hy - hr);
+      ctx.stroke();
+    }
+  }
   // Dotted trail scales with the comet: the big cover comet leaves a
   // fat dotted arc aimed back at the forehead it just bounced off.
   // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
