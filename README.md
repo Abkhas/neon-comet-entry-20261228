@@ -14,14 +14,18 @@ under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
-cracked, smoking and glowing. The labeled HUD sign carries the whole run at
-a glance — **WAVE** over a giant **5 OF 6** with the wave's name, the
-60-second clock, **SCORE** and **BUILDINGS** `19/24` — the buildings
-count is your health bar. Survive all **6 named waves** (FIRST
+cracked, smoking and glowing. The clock is its own giant **timer pill** (clock face + `17s` + drain
+bar, red under 10s) and the HUD sign carries the run in four blocks —
+**WAVE 5/6** in one line, **SCORE**, a gold **COMBO x6** perfect-streak
+badge, and the buildings count `19/24` over **24 house icons** (gold
+lit = standing, dark slashed = smashed) — the city is your health bar.
+In play the city dims behind spotlights on the cat and on the building
+each falling comet threatens (flashing outline, chevrons, dotted
+trajectory arc into an impact star), so player → comet → building
+reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6, the sign turning red **6 OF 6 · MOTHER
-COMET**, hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6, the sign turning red **WAVE 6/6**, hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -32,10 +36,9 @@ Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a lit dawn game-over panel (gradient sky, sun glow, lit skyline strip)
-whose headline is the buildings count itself (e.g. `11 OF 24` over
-**BUILDINGS SAVED!** flanked by house icons), with giant **SCORE** and
-**PERFECTS** lines, **BEST** in its own box, and a giant **▶ PLAY AGAIN**
-pill for one-tap restart.
+whose headline is one giant line — **`11/24 SAVED!`** over the 24 house
+icons — with **SCORE** and **PERFECTS** lines, a round **BEST 2000** in
+its own box, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — one large

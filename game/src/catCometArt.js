@@ -370,10 +370,18 @@ export function drawComet(ctx, c, t) {
   // forward arc + arrowhead competed with title/CTA at 384px; the
   // dotted trail INTO the crown ring still shows the contact verb.
   if (!c.noArc && (c.vy > 0 || c.showArc || (c.vy < 0 && c.y > HEAD_TOP - 190))) {
-  ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 9;
+  // Polish21 (gate23c fix 4): the arc is the middle link of the
+  // cat -> comet -> building chain — fat white-cyan dots with a
+  // dark under-stroke so the path survives at 192, ending in a
+  // big arrowhead on the threatened roof (highlighted in
+  // game60.js drawTargetHighlights).
+  ctx.lineCap = 'round';
+  let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
+  for (const [wdt, col] of [[19, 'rgba(4,20,50,.65)'], [13, 'rgba(190,252,255,.98)']]) {
+  ctx.setLineDash([2, 19]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
   ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
   ctx.beginPath();
-  let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
+  ex = c.x; ey = c.y; pvx = c.vx; pvy = c.vy;
   for (let i = 0; i <= 16; i++) {
     const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 260 * dt * dt;
     // Falling clear of the cat: run the arc all the way onto the roof it
@@ -384,12 +392,13 @@ export function drawComet(ctx, c, t) {
     ex = px; ey = py; pvx = c.vx; pvy = c.vy + 520 * dt;
   }
   ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+  }
   const aa = Math.atan2(pvy, pvx);
-  ctx.fillStyle = '#aefcff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+  ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
   ctx.beginPath();
-  ctx.moveTo(ex + Math.cos(aa) * 20, ey + Math.sin(aa) * 20);
-  ctx.lineTo(ex + Math.cos(aa + 2.5) * 15, ey + Math.sin(aa + 2.5) * 15);
-  ctx.lineTo(ex + Math.cos(aa - 2.5) * 15, ey + Math.sin(aa - 2.5) * 15);
+  ctx.moveTo(ex + Math.cos(aa) * 34, ey + Math.sin(aa) * 34);
+  ctx.lineTo(ex + Math.cos(aa + 2.5) * 25, ey + Math.sin(aa + 2.5) * 25);
+  ctx.lineTo(ex + Math.cos(aa - 2.5) * 25, ey + Math.sin(aa - 2.5) * 25);
   ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
   }
   // Flame tail opposite velocity, scaled to the comet's radius.
