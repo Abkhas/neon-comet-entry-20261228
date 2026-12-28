@@ -9,9 +9,9 @@ the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
 (stacked giant **PERFECT! / +25** pill + rebound trajectory arc at the
 contact point, the giant warm comet visibly splitting into two smooth halves
-on the crown, both halves flying apart; in play the whole cat slides grounded
-along a neon rooftop ledge under giant comets — a wide gameplay shot unlike
-the cover's leaping close-up — braces low and gritted on the same ledge
+on the crown, both halves flying apart; in play the whole cat leaps off a
+neon rooftop ledge under giant comets, then braces low and gritted grounded
+on the same ledge
 under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
@@ -39,7 +39,7 @@ rebuilt with green repair plates),
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
-on a lit dawn game-over panel (gradient sky, sun glow, lit skyline strip)
+on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
 **SCORE**, a giant simple **`12 PERFECTS`** line and your persistent **★ BEST 2,000**
 score giant on a glossy gold pill (★ NEW BEST when you beat it), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
