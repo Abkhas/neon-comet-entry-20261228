@@ -59,7 +59,8 @@ export class HeadbuttComet60 {
     // airborne dy -48, and the warm comet rebounds up-right OFF the
     // crown (x810, clear of the title/rule/CTA stack ending x<=615) —
     // no title-comet collision, comet not sitting on the face.
-    this.comets = [{ x: 850, y: 192, vx: 390, vy: -310, r: 78, trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
+    this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
+       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
     this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
     this.spawnSparks(1);
@@ -93,7 +94,8 @@ export class HeadbuttComet60 {
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
       this.catX = 745; this.squash = 0.2; // polish38: p36 cover cat restored
-      this.comets = [{ x: 850, y: 192, vx: 390, vy: -310, r: 78, trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
+      this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
+       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
       this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
       this.popups = [];
       // The cracked tower the arc threatens: a tall back-row tower at
@@ -562,8 +564,8 @@ export class HeadbuttComet60 {
       // sky leaves the cat's hue family entirely — deep navy-teal
       // planes behind a bright magenta cat + warm comet, magenta
       // kept only as a thin horizon band. Play/end sky unchanged.
-      sky.addColorStop(0, '#010a2e'); sky.addColorStop(0.42, '#06305e');
-      sky.addColorStop(0.74, '#0a4a6e'); sky.addColorStop(0.92, '#5e1a6e');
+      sky.addColorStop(0, '#062a6e'); sky.addColorStop(0.42, '#0a4a8e'); // polish39 brighter cover sky (p38 brew leg: darker/muddier)
+      sky.addColorStop(0.74, '#0e6a9e'); sky.addColorStop(0.92, '#7e1a7e');
       sky.addColorStop(1, '#9c1e78');
     } else {
       // Polish11 (gate14 fix 1): play/late/end sky lifted so the small
@@ -958,10 +960,10 @@ export class HeadbuttComet60 {
       // bar + variety strip REMOVED — title / plain hook line / gold
       // PLAY only, scrim back to 330 tall. Cat/comet art unchanged.
       const scrim = ctx.createLinearGradient(0, 0, 700, 0);
-      scrim.addColorStop(0, 'rgba(2,0,18,.95)');
-      scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
+      scrim.addColorStop(0, 'rgba(2,0,18,.84)'); // polish39 lighter scrim, city shows lower-left
+      scrim.addColorStop(0.72, 'rgba(2,0,18,.48)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 412); // polish38 p36 scrim under title/hook/PLAY, clear of cat face
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 364); // polish39 scrim ends under CTA under title/hook/PLAY, clear of cat face
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
@@ -1072,19 +1074,10 @@ export class HeadbuttComet60 {
           ctx.lineWidth = last ? 4 : 3; ctx.stroke();
         }
       }
-      {
-        const nameStr = WAVE_NAMES[wave - 1];
-        let nameSize = boss ? 38 : 40; // polish34: flavour name demoted under WAVE
-        ctx.font = `900 ${nameSize}px Arial, sans-serif`;
-        while (ctx.measureText(nameStr).width + nameStr.length > 288 && nameSize > 32) {
-          nameSize -= 2; ctx.font = `900 ${nameSize}px Arial, sans-serif`;
-        }
-        this.text(ctx, nameStr, sx, 236, nameSize, // polish37
-          boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
-      }
+      // polish39: wave-name micro-row deleted (brew leg dense micro-text); WAVE + pips carry it, names still announce in real play.
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 258); ctx.lineTo(332, 258); ctx.stroke(); // polish37
-      this.text(ctx, 'SCORE', sx, 278, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
+      ctx.beginPath(); ctx.moveTo(44, 226); ctx.lineTo(332, 226); ctx.stroke(); // polish37
+      this.text(ctx, 'SCORE', sx, 252, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
       { // polish36: 5-figure score auto-fit inside the sign (9,400 -> 13,200)
         const scoreStr = this.score.toLocaleString('en-US');
         let scoreSize = 104; // polish37: 9,400 at 104 (was 92), 13,200 auto-fits wider sign
@@ -1092,10 +1085,10 @@ export class HeadbuttComet60 {
         while (ctx.measureText(scoreStr).width + scoreStr.length * 4 > 320 && scoreSize > 56) {
           scoreSize -= 2; ctx.font = `900 ${scoreSize}px Arial, sans-serif`;
         }
-        this.text(ctx, scoreStr, sx, 326, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish37 no glow/thin ink: leading digit garbled 9->3/5, 13->15 at thumb (gate47)
+        this.text(ctx, scoreStr, sx, 308, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish37 no glow/thin ink: leading digit garbled 9->3/5, 13->15 at thumb (gate47)
       }
-      this.text(ctx, 'BUILDINGS', sx, 392, 38, '#ffe45e', 'center', 0, true, 6, 40); // polish37 label demoted, count hero
-      this.text(ctx, `${standing}/24`, sx, 442, 96, // polish37 count up 88->96, no glow/thin ink (19/24 exact 3/32 gate47)
+      this.text(ctx, 'BUILDINGS', sx, 384, 38, '#ffe45e', 'center', 0, true, 6, 40); // polish37 label demoted, count hero
+      this.text(ctx, `${standing}/24`, sx, 442, 104, // polish39 count up after name-row deletion // polish37 count up 88->96, no glow/thin ink (19/24 exact 3/32 gate47)
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 0, true, 8, 40);
       // Polish33 lives picture (gate42 ahmad hearts / brew danger-
       // lives read): 24 roof segments under the count, lit gold =
@@ -1193,8 +1186,9 @@ export class HeadbuttComet60 {
       ctx.restore();
       this.text(ctx, '\u25b6 PLAY 60s', 316, 276, 62, '#2a1500', 'center', 0, true, 1, 40);
       this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 316, 322, 28, '#5a3200', 'center', 0, true, 1, 40); // polish38 loop inside CTA
-      this.pill(ctx, 36, 582, 252, 42, 'rgba(3,0,18,.88)');
-      this.text(ctx, 'SPACE / DRAG', 162, 604, 26, '#aefcff', 'center', 4, true, 4);
+      // polish39: controls as one bright line under the CTA (brew footer
+      // class); bottom-left chip deleted so the lit city fills that corner.
+      this.text(ctx, 'SPACE / DRAG TO SLIDE', 40, 386, 32, '#aefcff', 'left', 8, true, 2);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
