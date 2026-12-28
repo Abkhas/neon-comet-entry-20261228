@@ -6,8 +6,8 @@
 
 Slide a giant neon cat along the rooftops with **◀ ▶** (or drag) and headbutt
 the falling comet back into the sky for 60 seconds. Centre the comet on the
-gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
-(stacked giant two-line **PERFECT! / +25** pill + rebound trajectory arc at the
+gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+250)**
+(stacked giant two-line **PERFECT! / +250** pill + rebound trajectory arc at the
 contact point, the giant warm comet visibly splitting into two smooth halves
 on the crown, both halves flying apart; in play the whole cat leaps off a
 neon rooftop ledge under giant comets, then braces low and gritted grounded
@@ -21,7 +21,7 @@ The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
 run in giant labeled blocks — **WAVE FIVE** spelled out over six progress pips (the
 last ringed red for the boss ahead; no wave digit to misread),
-**ROOF RAIN**, giant **SCORE 940** (comma thousands at 1,320) and **BUILDINGS 19/24** over a 24-segment
+**ROOF RAIN**, giant **SCORE 9,400** (five figures, 13,200 late) and **BUILDINGS 19/24** over a 24-segment
 roof bar (lit = standing, dark red = smashed) — nothing else
 competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
@@ -41,21 +41,22 @@ Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
 the priced buys): **[1] PATCH ROOF 120** (+3 buildings,
 rebuilt with green repair plates),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
-Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
+Score: bounce 100 · perfect 250 · spark 50 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **★ BEST 2,000**
-score giant on a glossy gold pill (★ NEW BEST when you beat it), two stat
-chips (**★★☆ RANK B** and **SIX WAVES**), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **★ BEST 20,000**
+score giant on a glossy gold pill (★ NEW BEST when you beat it), one giant
+**★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
-gold **▶ PLAY 60s** button (controls demoted small inside it: **SPACE / DRAG**) carries the 60-second token under the glossy
-title and the gold hook line (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**) —
-title / hook / PLAY / one plain loop line (**SLIDE → HEADBUTT → SAVE ROOFS**)
-is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
+gold **▶ PLAY 60s** button (the loop demoted small inside it:
+**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one small
+**SPACE / DRAG** chip) carries the 60-second token under the glossy
+title and the one giant gold hook line (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**) —
+title / hook / PLAY is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
