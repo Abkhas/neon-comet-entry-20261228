@@ -12,22 +12,23 @@ edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
 cracked, smoking and glowing — the gold `19/24` counter on the HUD sign
-(three giant numbers only: the 60-second clock, score and buildings
-standing) is your health bar. Survive all **6 named waves** (FIRST
+(three giant numbers: the 60-second clock, score and buildings
+standing, over an icon row of 6 wave pips, your ✦ spark bank and ×combo
+multiplier) is your health bar. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
 plus 2 regulars in wave 6, under a giant red **WAVE 6 — MOTHER COMET**
 banner, hazard-ringed comets and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings,
-rebuilt with green repair plates — the end panel's single count pill
-reads e.g. `17 OF 24 STANDING` after two patch buys),
+rebuilt with green repair plates — the end panel's giant headline reads
+e.g. `17 OF 24 BUILDINGS SAVED!` after two patch buys),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
-on a solid game-over panel with your score, a persistent **best score**,
-the buildings left standing, and one-tap restart.
+on a solid game-over panel whose headline is the buildings count itself,
+with giant score and persistent **best score** digits and one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses. **◀ ▶** / A·D / drag
 slides the cat; edge headbutts aim the rebound.
 
