@@ -111,7 +111,11 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     const ear = ctx.createLinearGradient(0, top - 78, 0, top + 34);
     ear.addColorStop(0, '#c44dff'); ear.addColorStop(1, '#7b2ff7');
     ctx.fillStyle = ear; ctx.fill();
-    ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 10; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 24; ctx.stroke();
+    // Polish26 (gate29 snow "face is blobby"): thick DARK ink
+    // outline first, cyan rim inside it, glow blur cut — a crisp
+    // cartoon silhouette at 384 instead of a soft neon blob.
+    ctx.strokeStyle = '#160338'; ctx.lineWidth = 13; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8; ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, earTipY + 30); ctx.lineTo(s * hw * 0.47, top + 4);
     ctx.closePath(); ctx.fillStyle = '#ff7ad9'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
@@ -125,7 +129,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   g.addColorStop(0, '#c44dff'); g.addColorStop(0.38, '#8b2be2'); g.addColorStop(1, '#5518a8');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.ellipse(0, cy, hw, ry - squash * 8, 0, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 10; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 26; ctx.stroke();
+  ctx.strokeStyle = '#160338'; ctx.lineWidth = 14; ctx.stroke();
+  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8; ctx.stroke();
   ctx.shadowBlur = 0;
   // Painted rim light: a hot pink edge down the comet-facing right side
   // of the head + ear, so the silhouette separates from the dark towers.
@@ -159,10 +164,13 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.fillStyle = muzzleShade;
   ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.fill();
   ctx.restore();
+  // Inked muzzle edge: face planes separate at thumb size.
+  ctx.strokeStyle = 'rgba(22,3,56,.85)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.stroke();
   // Cheek fur tufts: three painted points each side break the ellipse
   // silhouette so the head reads as fur, not a balloon.
   ctx.fillStyle = '#7b2ff7'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
-  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 6;
   for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
     const ty = cy + 6 + i * 30;
     ctx.beginPath();
@@ -194,11 +202,11 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   // arcs, inked upper lids and outer lashes. Still looking up at
   // the comet — the decision reads in the face.
   const look = Math.sin(t * 1.3) * 4;
-  const fs = Math.min(1.45, Math.max(0.9, Math.sqrt(hw / 126)));
+  const fs = Math.min(1.62, Math.max(1.0, Math.sqrt(hw / 108))); // polish26: features bigger vs head (blobby fix)
   for (const s of [-1, 1]) {
     const ex = s * hw * 0.42 + look, ey = cy - 6;
     // Raised brow arc above each eye.
-    ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 8 * fs; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#160338'; ctx.lineWidth = 10 * fs; ctx.lineCap = 'round';
     ctx.beginPath();
     if (pose === 'brace') { // determined: inner ends dropped toward the nose
       ctx.moveTo(ex - s * 28 * fs, ey - 34 * fs);
@@ -209,23 +217,25 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
       ctx.quadraticCurveTo(ex, ey - 58 * fs - browLift, ex + s * 26 * fs, ey - 44 * fs - browLift);
     }
     ctx.stroke();
-    ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
-    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * fs, blink ? 4 : 31 * fs, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.ellipse(ex, ey, 27 * fs, blink ? 4 : 36 * fs, 0, 0, 7); ctx.fill();
     ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#160338'; ctx.lineWidth = 5 * fs;
+    ctx.beginPath(); ctx.ellipse(ex, ey, 27 * fs, blink ? 4 : 36 * fs, 0, 0, 7); ctx.stroke();
     if (!blink) {
       ctx.fillStyle = '#0b6fa8'; // deep iris, not blank glow
-      ctx.beginPath(); ctx.ellipse(ex, ey - 5 * fs, 14 * fs, 22 * fs, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 5 * fs, 17 * fs, 26 * fs, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#37c8e8';
-      ctx.beginPath(); ctx.ellipse(ex, ey - 12 * fs, 10 * fs, 13 * fs, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 13 * fs, 12 * fs, 15 * fs, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#0a0220'; // big dark pupil
-      ctx.beginPath(); ctx.ellipse(ex, ey - 8 * fs, 7.5 * fs, 17 * fs, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 8 * fs, 9 * fs, 20 * fs, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(ex - 5 * fs, ey - 20 * fs, 5 * fs, 0, 7); ctx.fill();
       ctx.beginPath(); ctx.arc(ex + 6 * fs, ey + 2 * fs, 2.6 * fs, 0, 7); ctx.fill();
     }
     // Inked upper lid + two outer lashes.
     ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 5 * fs; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * fs, 31 * fs, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ex, ey, 27 * fs, 36 * fs, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
     for (const la of [0.5, 0.95]) {
       ctx.beginPath();
       ctx.moveTo(ex + s * 21 * fs, ey - 18 * fs + la * 10 * fs);
@@ -244,10 +254,13 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   }
   // Nose + mouth inked dark on the cream muzzle, scaled with the
   // face (polish17) + one little fang for character.
-  ctx.fillStyle = '#ff2f96'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 10;
-  ctx.beginPath(); ctx.moveTo(-14 * fs, cy + 30 * fs); ctx.lineTo(14 * fs, cy + 30 * fs);
-  ctx.lineTo(0, cy + 47 * fs); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ff2f96'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 8;
+  ctx.beginPath(); ctx.moveTo(-17 * fs, cy + 28 * fs); ctx.lineTo(17 * fs, cy + 28 * fs);
+  ctx.lineTo(0, cy + 48 * fs); ctx.closePath(); ctx.fill();
   ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#160338'; ctx.lineWidth = 4 * fs; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-17 * fs, cy + 28 * fs); ctx.lineTo(17 * fs, cy + 28 * fs);
+  ctx.lineTo(0, cy + 48 * fs); ctx.closePath(); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,.85)';
   ctx.beginPath(); ctx.ellipse(-5 * fs, cy + 35 * fs, 4 * fs, 2.4 * fs, -0.5, 0, 7); ctx.fill();
   ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 5.5 * fs; ctx.lineCap = 'round';
@@ -274,12 +287,14 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     ctx.beginPath(); ctx.moveTo(17 * fs, cy + 56 * fs); ctx.lineTo(26 * fs, cy + 56 * fs);
     ctx.lineTo(21 * fs, cy + 69 * fs); ctx.closePath(); ctx.fill();
   }
-  ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 4;
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    ctx.moveTo(s * 38, cy + 32 + i * 10);
-    ctx.quadraticCurveTo(s * hw * 0.82, cy + 20 + i * 15, s * hw * 1.14, cy + 10 + i * 18);
-    ctx.stroke();
+  for (const [wdt, col] of [[6.5, 'rgba(22,3,56,.85)'], [4, 'rgba(255,255,255,.98)']]) {
+    ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.lineCap = 'round';
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(s * 38, cy + 32 + i * 10);
+      ctx.quadraticCurveTo(s * hw * 0.82, cy + 20 + i * 15, s * hw * 1.14, cy + 10 + i * 18);
+      ctx.stroke();
+    }
   }
   // Collar band + bell.
   ctx.strokeStyle = '#ff2f96'; ctx.lineWidth = 12; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12;
@@ -301,10 +316,10 @@ export function drawComet(ctx, c, t) {
   // halves with a clean curved gap — no crack, no lightning.
   // Boss burns deeper red-orange; regulars orange-gold.
   const P = c.boss
-    ? { glow:'#ff5a2a', shell:['#ffffff','#ffd76a','#ff7a2a','#e83a1a'],
+    ? { glow:'#ff5a2a', shell:['#fff3cf','#ff9a2a','#f04e12','#c22e08'],
         flame:i=>`rgba(255,${150-i*24},50,${0.8-i*0.14})`, flameEnd:'rgba(232,58,26,0)',
         streakA:'#ffffff', streakB:'rgba(255,150,70,.85)', trail:'#fff3cf' }
-    : { glow:'#ffb02a', shell:['#ffffff','#ffe45e','#ff9a2a','#f06414'],
+    : { glow:'#ffb02a', shell:['#fff3cf','#ffb02a','#ff7a1a','#d63c0a'],
         flame:i=>`rgba(255,${190-i*28},60,${0.8-i*0.14})`, flameEnd:'rgba(255,110,26,0)',
         streakA:'#ffffff', streakB:'rgba(255,190,80,.85)', trail:'#fff3cf' };
   const INK = '#2a0518';
@@ -349,10 +364,19 @@ export function drawComet(ctx, c, t) {
     g.addColorStop(0.62, P.shell[2]); g.addColorStop(1, P.shell[3]);
     ctx.fillStyle = g; ctx.shadowColor = P.glow; ctx.shadowBlur = 26;
     halfPath(0, 0, r, sd); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(5, r * 0.09); ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(6, r * 0.11); ctx.lineJoin = 'round';
     halfPath(0, 0, r, sd); ctx.stroke();
-    // White-hot core, offset up/outward — separates the warm
-    // comet from the pink cat without reading as an eye.
+    // Polish26 (gate29 snow "comet reads like a yellow onion"):
+    // NO concentric white core / onion rings. Asymmetric rocky
+    // craters + one small offset hot spot = a burning rock.
+    ctx.save(); halfPath(0, 0, r, sd); ctx.clip();
+    for (const [ox, oy, orr] of [[0.55, -0.30, 0.13], [0.28, 0.38, 0.10], [0.72, 0.22, 0.07], [0.40, -0.62, 0.06]]) {
+      ctx.fillStyle = 'rgba(120,32,2,.5)';
+      ctx.beginPath(); ctx.ellipse(sd * r * ox, r * oy, r * orr, r * orr * 0.78, sd * 0.6, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.beginPath(); ctx.ellipse(sd * r * 0.34, -r * 0.52, r * 0.17, r * 0.11, sd * -0.5, 0, 7); ctx.fill();
+    ctx.restore();
     ctx.restore();
   };
   // Flying split halves arcing up-left / up-right from the impact.
@@ -438,23 +462,25 @@ export function drawComet(ctx, c, t) {
     // Two smooth halves parting on the crown: ball silhouette
     // kept, clean curved gap between them, ONE white core cut
     // by the gap, flame glow inside the split.
-    const gap = c.r * 0.13;
-    paintHalf(c.x - gap, c.y - c.r * 0.05, c.r, -1);
-    paintHalf(c.x + gap, c.y + c.r * 0.05, c.r, 1);
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(c.x, c.y - c.r * 0.18, c.r * 0.40, c.r * 0.34, -0.25, 0, 7);
-    ctx.fill();
-    // Smooth dark split band over the core, flame-lit centre.
+    // Polish26 de-onion: halves part WIDER with live flame
+    // tongues licking up out of the gap — a splitting fireball,
+    // not concentric onion layers (white core + S-band deleted).
+    const gap = c.r * 0.20;
+    paintHalf(c.x - gap, c.y - c.r * 0.08, c.r, -1);
+    paintHalf(c.x + gap, c.y + c.r * 0.08, c.r, 1);
     ctx.lineCap = 'round';
-    for (const [wdt, col] of [[c.r * 0.30, INK], [c.r * 0.13, '#ff8a2a'], [c.r * 0.055, '#fff3cf']]) {
-      ctx.strokeStyle = col; ctx.lineWidth = Math.max(3, wdt);
+    for (let i = 0; i < 5; i++) {
+      const fy = c.y - c.r * 0.72 + i * c.r * 0.36;
+      const sway = Math.sin(t * 18 + i * 2.1) * c.r * 0.10;
+      ctx.strokeStyle = i % 2 ? '#ff8a2a' : '#fff3cf';
+      ctx.lineWidth = c.r * (0.13 - Math.abs(i - 2) * 0.02);
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
       ctx.beginPath();
-      ctx.moveTo(c.x - c.r * 0.05, c.y - c.r * 0.98);
-      ctx.bezierCurveTo(c.x + c.r * 0.34, c.y - c.r * 0.4,
-        c.x - c.r * 0.34, c.y + c.r * 0.4, c.x + c.r * 0.05, c.y + c.r * 0.98);
+      ctx.moveTo(c.x + sway * 0.4, fy + c.r * 0.22);
+      ctx.quadraticCurveTo(c.x + sway, fy, c.x + sway * 1.6, fy - c.r * 0.30);
       ctx.stroke();
     }
+    ctx.shadowBlur = 0;
   } else {
     const core = ctx.createRadialGradient(c.x - c.r * 0.25, c.y - c.r * 0.3, 2, c.x, c.y, c.r * 1.02);
     core.addColorStop(0, P.shell[0]); core.addColorStop(0.38, P.shell[1]);
@@ -463,9 +489,16 @@ export function drawComet(ctx, c, t) {
     ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     ctx.strokeStyle = INK; ctx.lineWidth = outlineW;
     ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.stroke();
-    // Big white core.
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.ellipse(c.x - c.r * 0.16, c.y - c.r * 0.2, c.r * 0.34, c.r * 0.29, -0.4, 0, 7); ctx.fill();
+    // Polish26 de-onion (regulars/boss too): asymmetric craters +
+    // one small offset hot spot, no concentric white core.
+    ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.clip();
+    for (const [ox, oy, orr] of [[-0.45, 0.34, 0.13], [0.40, 0.45, 0.10], [0.55, -0.26, 0.08], [-0.10, -0.58, 0.06]]) {
+      ctx.fillStyle = 'rgba(120,32,2,.5)';
+      ctx.beginPath(); ctx.ellipse(c.x + c.r * ox, c.y + c.r * oy, c.r * orr, c.r * orr * 0.78, 0.6, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.beginPath(); ctx.ellipse(c.x - c.r * 0.34, c.y - c.r * 0.42, c.r * 0.19, c.r * 0.12, -0.5, 0, 7); ctx.fill();
+    ctx.restore();
   }
   // Hazard ring on flagged late-wave comets (boss + regulars).
   if (c.hazard) {
