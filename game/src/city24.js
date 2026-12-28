@@ -77,7 +77,10 @@ function windows(ctx, b, t, back) {
   }
 }
 
-export function drawCity(ctx, city, t) {
+export function drawCity(ctx, city, t, cover = false) {
+  // Polish32 (gate40 flat purple-on-purple): on the cover the city
+  // is a deep BLUE plane (facades/roofs/props) under the magenta
+  // cat — hue + value separation. Play/end palette byte-identical.
   for (const back of [true, false]) {
     for (const b of city.filter(x => (x.row === 0) === back)) {
       const base = 606;
@@ -183,7 +186,9 @@ export function drawCity(ctx, city, t) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
+      if (cover && back) { g.addColorStop(0, '#1c3a78'); g.addColorStop(0.55, '#12265c'); g.addColorStop(1, '#081638'); }
+      else if (cover) { g.addColorStop(0, '#26509c'); g.addColorStop(0.55, '#17356e'); g.addColorStop(1, '#0a1c44'); }
+      else if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
       else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
       ctx.fillRect(b.x, b.top, b.w, base - b.top);
@@ -195,7 +200,7 @@ export function drawCity(ctx, city, t) {
       ctx.fillRect(b.x, b.top, 5, base - b.top);
       // Polish17 facade richness: per-building hue wash, panel
       // seams and floor lines so no facade is one flat fill.
-      ctx.fillStyle = `hsla(${b.hue} 90% 60% / ${back ? 0.07 : 0.11})`;
+      ctx.fillStyle = cover ? `hsla(205 90% 60% / ${back ? 0.05 : 0.08})` : `hsla(${b.hue} 90% 60% / ${back ? 0.07 : 0.11})`;
       ctx.fillRect(b.x, b.top, b.w, Math.min(150, base - b.top));
       ctx.strokeStyle = 'rgba(6,0,28,.4)'; ctx.lineWidth = 2;
       for (const fx of [1 / 3, 2 / 3]) {
@@ -225,7 +230,7 @@ export function drawCity(ctx, city, t) {
       ctx.fillStyle = 'rgba(2,0,18,.38)'; // cornice shadow
       ctx.fillRect(b.x, b.top + 5, b.w, 9);
       // Roof slab: top face catching sky light, offset toward viewer.
-      ctx.fillStyle = back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
+      ctx.fillStyle = cover ? 'rgba(90,180,255,.45)' : back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
       ctx.beginPath();
       ctx.moveTo(b.x - 2, b.top); ctx.lineTo(b.x + 7, b.top - 9);
       ctx.lineTo(b.x + b.w + 2, b.top - 9); ctx.lineTo(b.x + b.w + 2, b.top);

@@ -159,7 +159,7 @@ export class HeadbuttComet60 {
         { x: 565, y: 140, vx: 180, vy: -520, r: 100, trailFloor: 240, showArc: true, split: true },
         { x: 902, y: 382, vx: 24, vy: 400, r: 64, targetRoof: true, arcFloor: 532, streak: true, hazard: true }];
       this.burst = { x: 545, y: 234, until: 1e9, big: true };
-      this.popups = [{ x: 828, y: 168, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 52, pill: true }];
+      this.popups = [{ x: 844, y: 178, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 58, pill: true }]; // polish32: bigger state pill, clear of buttons/comets
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
@@ -215,7 +215,7 @@ export class HeadbuttComet60 {
       // one giant red -1 numeral pinned to the mid-collapse tower
       // (no backing pill to misread as a badge, no other popup in
       // frame; the WAVE banner is the frame's only pill).
-      this.popups = [{ x: 340, y: 438, text: '-1', color: '#ff5d7a', until: 1e9, size: 112 }]; // clear of the sign (ends x298) and the cat tail (x568)
+      this.popups = [{ x: 344, y: 442, text: '-1', color: '#ff5d7a', until: 1e9, size: 128 }]; // polish32 bigger; clear of sign (ends x332) and cat tail (x568)
       this.sparks = []; // polish18: three comets are orbs enough
       // Polish16 (gate19 fix 3): boss frame burns — hard-coded embers
       // showering off the MOTHER COMET contact + the collapsing tower,
@@ -430,7 +430,7 @@ export class HeadbuttComet60 {
           const popCx = Math.max(510, Math.min(800, c.x + 320 < 960 ? c.x + 320 : c.x - 320));
           this.popups.push({ x: popCx, y: HEAD_TOP - 122,
             text: `PERFECT!\n+${pts}`, color: '#ffe45e',
-            until: this.t + 0.9, size: 56, pill: true });
+            until: this.t + 0.9, size: 62, pill: true }); // polish32 bigger state pill in real play too
         } else {
           this.popups.push({ x: Math.max(16, Math.min(W - 90, c.x + 175)), y: HEAD_TOP - 96,
             text: `+${pts}`, color: '#aefcff', until: this.t + 0.9, size: 26, pill: false });
@@ -558,8 +558,13 @@ export class HeadbuttComet60 {
     // and end keep the deeper night so hazard comets stay the focal light.
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (this.mode === 'title') {
-      sky.addColorStop(0, '#1e0c5e'); sky.addColorStop(0.45, '#3d1890');
-      sky.addColorStop(0.78, '#6d1e9e'); sky.addColorStop(1, '#9c1e78');
+      // Polish32 (gate40: flat purple-on-purple cover): the cover
+      // sky leaves the cat's hue family entirely — deep navy-teal
+      // planes behind a bright magenta cat + warm comet, magenta
+      // kept only as a thin horizon band. Play/end sky unchanged.
+      sky.addColorStop(0, '#010a2e'); sky.addColorStop(0.42, '#06305e');
+      sky.addColorStop(0.74, '#0a4a6e'); sky.addColorStop(0.92, '#5e1a6e');
+      sky.addColorStop(1, '#9c1e78');
     } else {
       // Polish11 (gate14 fix 1): play/late/end sky lifted so the small
       // row thumbs read bright; still one night, comet stays focal.
@@ -589,7 +594,8 @@ export class HeadbuttComet60 {
       ctx.fillStyle = '#0d0636'; ctx.beginPath(); ctx.arc(moonX + 11, 52, 18, 0, 7); ctx.fill();
     }
     const horizon = ctx.createRadialGradient(512, 610, 60, 512, 610, 720);
-    horizon.addColorStop(0, 'rgba(255,80,190,.34)'); horizon.addColorStop(1, 'rgba(255,80,190,0)');
+    if (this.mode === 'title') { horizon.addColorStop(0, 'rgba(0,210,235,.30)'); horizon.addColorStop(1, 'rgba(0,210,235,0)'); }
+    else { horizon.addColorStop(0, 'rgba(255,80,190,.34)'); horizon.addColorStop(1, 'rgba(255,80,190,0)'); }
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // Boss-wave alert wash (polish12): wave 6 sky burns red at the top
     // so the late thumb's mood differs from wave 5's gold success at a
@@ -614,7 +620,7 @@ export class HeadbuttComet60 {
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = 'rgba(58,38,130,.55)';
+      ctx.fillStyle = this.mode === 'title' ? 'rgba(8,34,84,.78)' : 'rgba(58,38,130,.55)'; // polish32: cover far plane is blue-dark, not purple
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16); // setback crown
       // Polish17: tiny lit windows in the far layer too, so the
@@ -626,7 +632,7 @@ export class HeadbuttComet60 {
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = 'rgba(120,90,220,.16)'; ctx.fillRect(0, 300, W, 306);
+    ctx.fillStyle = this.mode === 'title' ? 'rgba(0,120,170,.14)' : 'rgba(120,90,220,.16)'; ctx.fillRect(0, 300, W, 306); // polish32 teal haze on cover
     // Drifting cloud bands + two slow searchlight beams sweeping the sky.
     ctx.fillStyle = 'rgba(150,130,255,.10)';
     for (let i = 0; i < 5; i++) {
@@ -645,7 +651,7 @@ export class HeadbuttComet60 {
       ctx.lineTo(bx + Math.cos(a + 0.055) * 580, 560 + Math.sin(a + 0.055) * 580);
       ctx.closePath(); ctx.fill();
     }
-    drawCity(ctx, this.city, t);
+    drawCity(ctx, this.city, t, this.mode === 'title'); // polish32 cover city = blue plane
     // Foreground rooftops cropped by the frame corners (parapet, water
     // tower, antenna): the nearest depth layer, in front of the 24.
     ctx.fillStyle = '#0a0424';
@@ -682,6 +688,24 @@ export class HeadbuttComet60 {
       spot(this.catX, 420, 300, 'rgba(255,170,90,.20)');
       for (const th of this.threatened()) spot(th.impactX, th.impactY, 170, 'rgba(255,90,90,.22)');
       this.drawTargetHighlights(ctx, t);
+    }
+    if (this.mode === 'title') {
+      // Polish32 depth planes (gate40): the whole city drops one
+      // value plane under a deep blue-teal wash (windows/roof neon
+      // still read, facades stop competing with the cat's violet),
+      // then a teal backlight stage glows behind cat+comet so the
+      // bright magenta silhouette separates by hue AND value.
+      // Cat/comet/title/PLAY are drawn after/above, untouched.
+      const wash = ctx.createLinearGradient(0, 240, 0, H);
+      wash.addColorStop(0, 'rgba(2,16,52,.18)');
+      wash.addColorStop(0.55, 'rgba(2,20,58,.58)');
+      wash.addColorStop(1, 'rgba(1,8,38,.74)');
+      ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
+      const stage = ctx.createRadialGradient(745, 430, 60, 745, 430, 380);
+      stage.addColorStop(0, 'rgba(0,225,255,.34)');
+      stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
+      stage.addColorStop(1, 'rgba(0,170,230,0)');
+      ctx.fillStyle = stage; ctx.fillRect(340, 40, W - 340, H - 40);
     }
     // Confetti over a saved city (deterministic fall, won end screen only).
     if (this.mode === 'over' && this.won) {
@@ -824,6 +848,12 @@ export class HeadbuttComet60 {
       ctx.strokeStyle = 'rgba(255,190,110,.55)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.ellipse(745, 449, 218, 125, 0, -0.95, -0.25); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // Polish32: bright cyan-white crown rim against the teal
+      // stage — silhouette edge survives the 384 thumb.
+      ctx.strokeStyle = 'rgba(190,252,255,.75)'; ctx.lineWidth = 4;
+      ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.ellipse(745, 449, 219, 126, 0, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
       ctx.shadowBlur = 0;
     }
     // Impact burst OVER the crown (under the comet core): the shockwave
@@ -984,48 +1014,61 @@ export class HeadbuttComet60 {
       // the credited read), with the polish21 timer pill above
       // it (solid white, black digits, red low — gate26: timer
       // faulted absent zero times). No COMBO, no house icons.
+      // Polish32 (gate40: tiny/cluttered gameplay thumbs vs ahmad/
+      // brew bigger labelled state): SAME sign, same four blocks,
+      // same values/coherence — panel grows DOWN (324->368 tall,
+      // ends y498, clear of tail/-1/ledge) and every state label
+      // and number grows 10-20%. No new row, no new stat.
       ctx.shadowColor = low ? '#ff2f6d' : '#ffffff'; ctx.shadowBlur = 22;
-      this.pill(ctx, 16, 10, 316, 104, low ? '#ff2f6d' : '#ffffff');
+      this.pill(ctx, 16, 8, 316, 114, low ? '#ff2f6d' : '#ffffff');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = low ? '#ffffff' : '#0a0430'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.roundRect(16, 10, 316, 104, 52); ctx.stroke();
-      ctx.strokeStyle = low ? '#ffffff' : '#0a0430'; ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.arc(70, 56, 27, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(16, 8, 316, 114, 57); ctx.stroke();
+      ctx.strokeStyle = low ? '#ffffff' : '#0a0430'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(70, 58, 30, 0, 7); ctx.stroke();
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(70, 56); ctx.lineTo(70, 37);
-      ctx.moveTo(70, 56); ctx.lineTo(85, 56); ctx.stroke();
-      this.text(ctx, `${remain.toFixed(0)}s`, 208, 54, 88,
+      ctx.moveTo(70, 58); ctx.lineTo(70, 37);
+      ctx.moveTo(70, 58); ctx.lineTo(87, 58); ctx.stroke();
+      this.text(ctx, `${remain.toFixed(0)}s`, 212, 56, 96,
         low ? '#ffffff' : '#0a0430', 'center', 0, true, 3, 40);
       ctx.fillStyle = low ? 'rgba(255,255,255,.35)' : 'rgba(10,4,48,.25)';
-      ctx.fillRect(56, 96, 236, 9);
+      ctx.fillRect(54, 104, 240, 10);
       ctx.fillStyle = low ? '#ffffff' : '#ff2f96';
-      ctx.fillRect(56, 96, 236 * remain / RUN_SECONDS, 9);
-      this.panel(ctx, 16, 124, 316, 324, 'rgba(3,0,18,.97)');
+      ctx.fillRect(54, 104, 240 * remain / RUN_SECONDS, 10);
+      this.panel(ctx, 16, 130, 316, 368, 'rgba(3,0,18,.97)');
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.65)';
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(16, 124, 316, 324, 20); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(16, 130, 316, 368, 20); ctx.stroke();
       const sx = 174;
       // Polish25 WAVE glyph fix (gate28: 5/6 garbled 5/5, 5/8,
       // 6/8): slash deleted — WAVE 5 OF 6, auto-fit to the sign.
       {
         const waveStr = `WAVE ${wave} OF 6`;
-        let waveSize = 56;
+        let waveSize = 60;
         ctx.font = `900 ${waveSize}px Arial, sans-serif`;
         while (ctx.measureText(waveStr).width > 288 && waveSize > 40) {
           waveSize -= 2; ctx.font = `900 ${waveSize}px Arial, sans-serif`;
         }
-        this.text(ctx, waveStr, sx, 162, waveSize,
+        this.text(ctx, waveStr, sx, 170, waveSize,
           boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 1);
       }
-      this.text(ctx, WAVE_NAMES[wave - 1], sx, 204, boss ? 36 : 40,
-        boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
+      {
+        const nameStr = WAVE_NAMES[wave - 1];
+        let nameSize = boss ? 44 : 46;
+        ctx.font = `900 ${nameSize}px Arial, sans-serif`;
+        while (ctx.measureText(nameStr).width + nameStr.length > 288 && nameSize > 32) {
+          nameSize -= 2; ctx.font = `900 ${nameSize}px Arial, sans-serif`;
+        }
+        this.text(ctx, nameStr, sx, 216, nameSize,
+          boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
+      }
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 228); ctx.lineTo(304, 228); ctx.stroke();
-      this.text(ctx, 'SCORE', sx, 254, 42, '#9fd8ff', 'center', 4, true, 8);
-      this.text(ctx, `${this.score}`, sx, 304, 78, '#ffffff', 'center', 6, true, 2);
-      this.text(ctx, 'BUILDINGS', sx, 356, 40, '#ffd76a', 'center', 4, true, 4);
-      this.text(ctx, `${standing}/24`, sx, 406, 72,
+      ctx.beginPath(); ctx.moveTo(44, 242); ctx.lineTo(304, 242); ctx.stroke();
+      this.text(ctx, 'SCORE', sx, 270, 50, '#9fd8ff', 'center', 4, true, 6);
+      this.text(ctx, `${this.score}`, sx, 326, 90, '#ffffff', 'center', 6, true, 2);
+      this.text(ctx, 'BUILDINGS', sx, 382, 48, '#ffd76a', 'center', 4, true, 2);
+      this.text(ctx, `${standing}/24`, sx, 444, 84,
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 8, true, 6);
     }
     // Polish19 (gate22 fix 1): the old WAVE 6 top banner is gone

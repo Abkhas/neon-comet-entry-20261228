@@ -18,7 +18,8 @@ rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
 cracked, smoking and glowing. The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
-run in giant labeled blocks — **WAVE 5 OF 6 ROOF RAIN**, **SCORE 940** and
+run in giant labeled blocks (every state label and number enlarged,
+PERFECT pill and red -1 bigger still) — **WAVE 5 OF 6 ROOF RAIN**, **SCORE 940** and
 **BUILDINGS 19/24** — nothing else competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
 MOTHER COMET burns deeper red), giant in frame with thick trajectory
@@ -53,7 +54,9 @@ rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
 
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
-(12 hazy back towers + 12 lit front rooftops) under one WebGL fragment
+(12 hazy back towers + 12 lit front rooftops; on the cover the city
+sits on a deep blue plane under a navy-teal sky so the bright magenta
+cat and warm comet separate by hue and value, not purple-on-purple) under one WebGL fragment
 post-pass (split-tone, vignette, comet godrays) with the HUD above the pass
 and a pure-2D fallback. Fully offline, no external assets.
 
