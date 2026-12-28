@@ -46,17 +46,17 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant spelled-out **`★ TWELVE PERFECTS ★`** line (value in words, no digit pair to misread), your persistent **★ BEST 2,000**
-score giant on a glossy gold pill (★ NEW BEST when you beat it), one centred
-stat chip (**★★☆ RANK B**), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**SCORE**, a giant spelled-out **`TWELVE PERFECTS`** line (value in words, no digit pair to misread), your persistent **★ BEST 2,000**
+score giant on a glossy gold pill (★ NEW BEST when you beat it), two stat
+chips (**★★☆ RANK B** and **SIX WAVES**), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
 gold **▶ PLAY 60s** button (controls demoted small inside it: **SPACE / DRAG**) carries the 60-second token under the glossy
-title — title / PLAY / one plain loop line is the whole cover stack, the loop line under it
-(**SLIDE → HEADBUTT → SAVE ROOFS** — the whole loop in one glance,
-no strip or segments), the giant cat leaping into the headbutt at full size, the
-glossy cratered comet splitting diagonally with molten cut faces as it
+title and the gold hook line (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**) —
+title / hook / PLAY / one plain loop line (**SLIDE → HEADBUTT → SAVE ROOFS**)
+is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
+glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
 
