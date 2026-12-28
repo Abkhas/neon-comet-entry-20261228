@@ -376,7 +376,35 @@ export function drawComet(ctx, c, t) {
     }
     ctx.fillStyle = 'rgba(255,255,255,.95)';
     ctx.beginPath(); ctx.ellipse(sd * r * 0.34, -r * 0.52, r * 0.17, r * 0.11, sd * -0.5, 0, 7); ctx.fill();
+    if (c.coverGloss) {
+      // Polish31 (cover only): molten cut face glowing along the
+      // inner edge + sphere terminator shading + a big soft
+      // specular — a finished 3D fireball half, not a flat disc.
+      // Play/late/end comets (no flag) paint byte-identically.
+      const molten = ctx.createLinearGradient(sd < 0 ? -r * 0.34 : r * 0.34, 0, 0, 0);
+      molten.addColorStop(0, 'rgba(255,140,30,0)');
+      molten.addColorStop(0.72, 'rgba(255,190,60,.85)');
+      molten.addColorStop(1, 'rgba(255,252,230,.88)');
+      ctx.fillStyle = molten;
+      ctx.fillRect(sd < 0 ? -r * 0.34 : 0, -r, r * 0.34, r * 2);
+      const term = ctx.createLinearGradient(0, -r * 0.2, sd * r * 0.5, r);
+      term.addColorStop(0, 'rgba(90,10,0,0)');
+      term.addColorStop(1, 'rgba(90,10,0,.42)');
+      ctx.fillStyle = term; ctx.fillRect(-r, -r, r * 2, r * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.beginPath(); ctx.ellipse(sd * r * 0.42, -r * 0.58, r * 0.30, r * 0.15, sd * -0.55, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.beginPath(); ctx.ellipse(sd * r * 0.36, -r * 0.60, r * 0.13, r * 0.07, sd * -0.55, 0, 7); ctx.fill();
+    }
     ctx.restore();
+    if (c.coverGloss) { // hot rim light on the outer arc
+      ctx.strokeStyle = 'rgba(255,220,150,.9)'; ctx.lineWidth = Math.max(3, r * 0.045);
+      ctx.lineCap = 'round'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(0, 0, r - ctx.lineWidth, sd < 0 ? Math.PI * 0.72 : -Math.PI * 0.28,
+        sd < 0 ? Math.PI * 1.28 : Math.PI * 0.28);
+      ctx.stroke(); ctx.shadowBlur = 0;
+    }
     ctx.restore();
   };
   // Flying split halves arcing up-left / up-right from the impact.
@@ -439,8 +467,8 @@ export function drawComet(ctx, c, t) {
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, r, 0, 7); ctx.fill();
   }
   // Fat dotted trail over the flame, dark under-stroke.
-  ctx.lineCap = 'round'; ctx.setLineDash([1, 22]);
-  const trailW = Math.max(15, c.r * 0.38) * (c.hazard ? 1.35 : 1);
+  ctx.lineCap = 'round'; ctx.setLineDash([1, c.coverGloss ? 34 : 22]);
+  const trailW = Math.max(15, c.r * (c.coverGloss ? 0.20 : 0.38)) * (c.hazard ? 1.35 : 1); // polish31: cover trail is a dotted rebound path, not a stick
   for (const [wdt, col] of [[trailW + 9, 'rgba(42,5,24,.6)'], [trailW, P.trail]]) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
     ctx.shadowColor = P.glow; ctx.shadowBlur = 10;
@@ -466,6 +494,12 @@ export function drawComet(ctx, c, t) {
     // tongues licking up out of the gap — a splitting fireball,
     // not concentric onion layers (white core + S-band deleted).
     const gap = c.r * 0.20;
+    // Polish31: cover split axis tilts diagonal along the rebound
+    // (halves part NW/SE, gap running NE) so it reads as a fireball
+    // bursting apart in motion, not two vertical halves parked
+    // over the cat's face. Other comets keep the upright split.
+    ctx.save();
+    if (c.coverGloss) { ctx.translate(c.x, c.y); ctx.rotate(-0.42); ctx.translate(-c.x, -c.y); }
     paintHalf(c.x - gap, c.y - c.r * 0.08, c.r, -1);
     paintHalf(c.x + gap, c.y + c.r * 0.08, c.r, 1);
     ctx.lineCap = 'round';
@@ -481,6 +515,7 @@ export function drawComet(ctx, c, t) {
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
+    ctx.restore();
   } else {
     const core = ctx.createRadialGradient(c.x - c.r * 0.25, c.y - c.r * 0.3, 2, c.x, c.y, c.r * 1.02);
     core.addColorStop(0, P.shell[0]); core.addColorStop(0.38, P.shell[1]);

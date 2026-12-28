@@ -47,12 +47,19 @@ export class HeadbuttComet60 {
     // frame bottom (flat base y624, paws y582, ears y320 clear of
     // the CTA), whiskers end at x486, clear of the MOVE/DRAG pill
     // (ends x368).
+    // Polish31 (gate39 kiencx: "comet sits awkwardly over the cat's
+    // face", cover "flatter and less memorable" vs glossy 3D): the
+    // split comet has REBOUNDED clear up-right of the crown (862,198
+    // r76, bottom y274 vs forehead y318+, both ears + whole face
+    // unobstructed), its dotted flame trail running back down-left
+    // to the crown burst at (788,344) so the headbutt still reads in
+    // one glance; coverGloss = diagonal molten split + sphere gloss.
     // Polish24 (gate27): cover = ACTION, not a static poster. The cat
     // LEAPS (paws tucked, tail streaming, open mouth) at display 228,
     // airborne dy -48, and the warm comet rebounds up-right OFF the
     // crown (x810, clear of the title/rule/CTA stack ending x<=615) —
     // no title-comet collision, comet not sitting on the face.
-    this.comets = [{ x: 830, y: 268, vx: 260, vy: -420, r: 88, trailFloor: 380, noArc: true, split: true }];
+    this.comets = [{ x: 850, y: 192, vx: 390, vy: -310, r: 78, trailFloor: 380, noArc: true, split: true, coverGloss: true }];
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
     this.burst = { x: 788, y: 344, until: 1e9, big: true };
     this.spawnSparks(1);
@@ -86,7 +93,7 @@ export class HeadbuttComet60 {
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
       this.catX = 745; this.squash = 0.2; // polish26: p24 leap giant restored exactly
-      this.comets = [{ x: 830, y: 268, vx: 260, vy: -420, r: 88, trailFloor: 380, noArc: true, split: true }];
+      this.comets = [{ x: 850, y: 192, vx: 390, vy: -310, r: 78, trailFloor: 380, noArc: true, split: true, coverGloss: true }];
       this.burst = { x: 788, y: 344, until: 1e9, big: true };
       this.popups = [];
       // The cracked tower the arc threatens: a tall back-row tower at
@@ -704,6 +711,18 @@ export class HeadbuttComet60 {
       halo.addColorStop(0, 'rgba(255,150,70,.32)'); halo.addColorStop(0.55, 'rgba(255,60,170,.14)');
       halo.addColorStop(1, 'rgba(255,60,170,0)');
       ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
+      // Polish31 finished depth: one warm key light centred on the
+      // rebounded comet + a soft corner vignette, so sky/city/cat/
+      // comet sit in graded planes (not a flat purple wash). Title
+      // only; play/end lighting byte-identical.
+      const key = ctx.createRadialGradient(850, 192, 20, 850, 192, 430);
+      key.addColorStop(0, 'rgba(255,190,90,.42)');
+      key.addColorStop(0.45, 'rgba(255,110,60,.16)');
+      key.addColorStop(1, 'rgba(255,110,60,0)');
+      ctx.fillStyle = key; ctx.fillRect(430, 0, W - 430, 640);
+      const vig = ctx.createRadialGradient(512, 300, 340, 512, 320, 820);
+      vig.addColorStop(0, 'rgba(2,0,18,0)'); vig.addColorStop(1, 'rgba(2,0,18,.42)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
     }
     // Comet light pools on the rooftops: each comet throws a warm pool
     // onto the street below it, tying the focal light into the city.
@@ -780,11 +799,37 @@ export class HeadbuttComet60 {
         : this.shot === 'late' ? -32 // polish28: p26 brace grounded, base y588 on the y600 ledge
         : staged ? -32 : 0,
       pose);
-    if (this.mode === 'title') ctx.restore();
+    if (this.mode === 'title') {
+      ctx.restore();
+      // Polish31 cat gloss (title only): a clipped specular sweep
+      // across the forehead/left cheek + warm comet rim down the
+      // right edge + soft chin shade — a lit, finished character
+      // surface matching the comet's sphere gloss, face untouched
+      // (eyes/muzzle/whiskers drawn under, alphas kept low).
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(745, 449, 220, 127, 0, 0, 7); ctx.clip();
+      const sweep = ctx.createLinearGradient(540, 318, 820, 520);
+      sweep.addColorStop(0, 'rgba(255,255,255,.16)');
+      sweep.addColorStop(0.38, 'rgba(255,220,245,.05)');
+      sweep.addColorStop(0.62, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sweep; ctx.fillRect(520, 318, 450, 262);
+      ctx.fillStyle = 'rgba(255,255,255,.20)';
+      ctx.beginPath(); ctx.ellipse(648, 366, 80, 20, -0.42, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      ctx.beginPath(); ctx.ellipse(612, 478, 54, 18, -0.5, 0, 7); ctx.fill();
+      const chin = ctx.createLinearGradient(0, 500, 0, 580);
+      chin.addColorStop(0, 'rgba(20,2,60,0)'); chin.addColorStop(1, 'rgba(20,2,60,.34)');
+      ctx.fillStyle = chin; ctx.fillRect(520, 500, 450, 82);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,190,110,.55)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(745, 449, 218, 125, 0, -0.95, -0.25); ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
     // Impact burst OVER the crown (under the comet core): the shockwave
     // ring + rays at the contact point stay visible in the still, so the
     // headbutt moment reads instead of hiding behind the head.
-    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big);
+    if (this.mode !== 'title' && this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big); // polish31: no burst ring over the cover face — dotted trail to the crown ring carries the contact
     for (const c of this.comets) {
       if (c.arcFloor === undefined) c.targetRoof = Math.abs(c.x - this.catX) > this.headHalf + 56;
       drawComet(ctx, c, t);
@@ -893,14 +938,22 @@ export class HeadbuttComet60 {
       // gloss stack is the cover brew/snow flipped away from).
       const titleLine = (str, y, top, base, shadow) => {
         ctx.font = `900 94px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = shadow; ctx.fillText(str, 42, y + 7);
+        // Polish31: stepped 3D extrusion (4 offset layers) under
+        // the gloss face — finished signage depth vs kiencx's 3D
+        // title, same 94px size/position/stack.
+        for (const [ox, oy, col] of [[10, 12, 'rgba(2,0,18,.55)'], [8, 10, shadow], [6, 7, shadow], [4, 5, shadow]]) {
+          ctx.fillStyle = col; ctx.fillText(str, 36 + ox, y + oy);
+        }
         ctx.lineWidth = 15; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y); // polish29: bolder ink edge, same 94px gloss stack
         const tg = ctx.createLinearGradient(0, y - 46, 0, y + 46);
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
         ctx.shadowColor = base; ctx.shadowBlur = 20;
         ctx.fillStyle = tg; ctx.fillText(str, 36, y); ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,255,255,.75)'; // gloss band on letter tops
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; // gloss band on letter tops
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 48, 620, 20); ctx.clip();
+        ctx.fillText(str, 36, y); ctx.restore();
+        ctx.fillStyle = 'rgba(255,255,255,.38)'; // softer second sheen below the band
+        ctx.save(); ctx.beginPath(); ctx.rect(30, y - 28, 620, 12); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
       };
       titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
@@ -1031,8 +1084,21 @@ export class HeadbuttComet60 {
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(36, 238, 500, 76, 38); ctx.stroke();
       ctx.save(); ctx.beginPath(); ctx.roundRect(36, 238, 500, 76, 38); ctx.clip();
-      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(36, 238, 500, 34); ctx.restore();
-      this.text(ctx, '▶ PLAY — SPACE / DRAG', 286, 277, 35, '#2a1500', 'center', 0, true, 0, 40);
+      // Polish31 bevel: bright top gloss, warm mid, dark bottom
+      // edge — a moulded glossy button, same size/position/text.
+      const bev = ctx.createLinearGradient(0, 238, 0, 314);
+      bev.addColorStop(0, 'rgba(255,255,255,.55)');
+      bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
+      bev.addColorStop(0.82, 'rgba(160,80,0,.18)');
+      bev.addColorStop(1, 'rgba(120,50,0,.48)');
+      ctx.fillStyle = bev; ctx.fillRect(36, 238, 500, 76);
+      ctx.fillStyle = 'rgba(255,255,255,.40)';
+      ctx.beginPath(); ctx.ellipse(150, 256, 90, 8, -0.04, 0, 7); ctx.fill();
+      ctx.restore();
+      // Polish31 (gate38: explicit 60s token missing in 6 calls after
+      // the strip removal): ONE 60s token inside the existing PLAY
+      // rank — no strip, no bar, no new rank on the cover.
+      this.text(ctx, '▶ PLAY 60s — SPACE / DRAG', 294, 277, 35, '#2a1500', 'center', 0, true, 0, 40);
       // Polish30: variety strip removed (gate35) — gold PLAY is the cover's last rank.
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
@@ -1113,7 +1179,23 @@ export class HeadbuttComet60 {
       // entirely — "★ PERFECT STREAK ★" words+stars only, no number
       // to misread. Stars/rank own small line below, also number-free.
       const earned = this.stars(), [grade] = this.rank();
-      this.text(ctx, '★ PERFECT STREAK ★', cx, 400, 48, '#ffe45e', 'center', 5, true, 2, 20);
+      // Polish31 (gate38: "PERFECT STREAK" with no value made the
+      // judge invent streak counts): the value returns SPELLED OUT
+      // — "★ TWELVE PERFECTS ★" has no digit pair to garble at 384
+      // and no missing stat to invent. Counts over thirty (real
+      // full-size screen only) fall back to digits, auto-fit.
+      const WORDS = ['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN',
+        'ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN',
+        'TWENTY','TWENTY-ONE','TWENTY-TWO','TWENTY-THREE','TWENTY-FOUR','TWENTY-FIVE','TWENTY-SIX',
+        'TWENTY-SEVEN','TWENTY-EIGHT','TWENTY-NINE','THIRTY'];
+      const perfStr = this.perfects <= 30
+        ? `★ ${WORDS[this.perfects]} PERFECTS ★` : `★ ${this.perfects} PERFECTS ★`;
+      let perfSize = 48;
+      ctx.font = `900 ${perfSize}px Arial, sans-serif`;
+      while (ctx.measureText(perfStr).width + perfStr.length * 2 > 512 && perfSize > 30) {
+        perfSize -= 2; ctx.font = `900 ${perfSize}px Arial, sans-serif`;
+      }
+      this.text(ctx, perfStr, cx, 400, perfSize, '#ffe45e', 'center', 5, true, 2, 20);
       this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
         cx, 442, 34, '#ffd76a', 'center', 4, true, 2);
       // Giant restart pill — the cover CTA's class, unmissable.
