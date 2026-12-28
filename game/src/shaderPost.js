@@ -21,7 +21,10 @@ void main(){
   c += vec3(1.0, 0.55, 0.18) * (glow + rays);
   // Polish11 (gate14 fix 1): exposure lift + gentler vignette so the
   // play/late/end thumbs read bright, not cramped-dark, at 256px.
-  c = c * 1.14 + vec3(0.035, 0.03, 0.045);
+  // Polish14 (gate17 fixes 1+3): saturation + exposure push so play/
+  // late thumbs and the cover title/cat read glossy, not soft.
+  c = mix(vec3(lum), c, 1.14);
+  c = c * 1.16 + vec3(0.035, 0.03, 0.045);
   float vig = smoothstep(1.25, 0.42, length((uv - 0.5) * vec2(1.25, 1.5)));
   c *= mix(0.80, 1.0, vig);
   gl_FragColor = vec4(c, 1.0);

@@ -10,7 +10,8 @@ gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
 (giant gold pill + rebound trajectory arc at the contact point);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
-buildings**, left standing cracked, smoking and glowing — the `19/24 BUILDINGS
+buildings** (giant red `-1 BUILDING` pill on the tower caught mid-collapse),
+left standing cracked, smoking and glowing — the `19/24 BUILDINGS
 STANDING` counter on the centre-band HUD sign (three giant numbers: the
 60-second clock, score and buildings, plus a small WAVE n/6 label) is
 your health bar. Survive all **6 named waves** (FIRST
@@ -21,7 +22,7 @@ banner, hazard-ringed comets and buildings caught mid-collapse) with buildings s
 
 Spend banked sparks mid-run: **[1] PATCH ROOF 120** (+3 buildings,
 rebuilt with green repair plates — the end card reconciles the count,
-e.g. `17 OF 24 STANDING (11+6 PATCHED)` after two patch buys),
+e.g. `17 OF 24 STANDING` plus a separate `+6 PATCHED` chip after two patch buys),
 **[2] WIDER HEAD 200**, **[3] SLOW COMET 80** (8 seconds).
 Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
