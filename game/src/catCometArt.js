@@ -26,7 +26,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.translate(x, dy);
   // Whole-cat lean per pose, pivoting at the rooftop base so the
   // crown stays under the comet contact point.
-  const lean = pose === 'leap' ? -0.055 : pose === 'brace' ? 0.04 : pose === 'celebrate' ? -0.03 : 0;
+  const lean = pose === 'leap' ? -0.085 : pose === 'brace' ? 0.04 : pose === 'celebrate' ? -0.03 : 0;
   if (lean) { ctx.translate(0, 600); ctx.rotate(lean); ctx.translate(0, -600); }
   // Contact shadow / rooftop pool of light under the cat.
   const pool = ctx.createRadialGradient(0, 612, 10, 0, 612, hw * 1.7);
@@ -88,8 +88,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     // raised high beside the head, waving; left paw planted.
     const raised = pose === 'celebrate' && s === 1;
     const px = raised ? hw * 1.12 : pose === 'brace' ? s * hw * 0.88
-      : pose === 'leap' ? s * hw * 0.5 : s * hw * 0.66;
-    const py = raised ? cy - 72 : pose === 'brace' ? 594 : pose === 'leap' ? 548 : 586;
+      : pose === 'leap' ? s * hw * 0.8 : s * hw * 0.66;
+    const py = raised ? cy - 72 : pose === 'brace' ? 594 : pose === 'leap' ? 578 : 586;
     ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
     ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
     ctx.beginPath(); ctx.ellipse(px, py, raised ? 34 : 48, raised ? 44 : 23, raised ? 0.5 : 0, 0, 7); ctx.fill(); ctx.stroke();

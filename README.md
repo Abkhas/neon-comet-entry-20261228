@@ -39,12 +39,12 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a lit dawn game-over panel (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE** and **PERFECTS** lines, a round **BEST 2000** in
+**SCORE** and **PERFECTS** lines, your persistent **BEST** score in
 its own box, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
-same by tap. **◀ ▶** / A·D / drag slides the cat — one large
-**MOVE / DRAG** legend on the cover, clear of its whiskers; edge
+same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single
+**SPACE / DRAG — 60s** pill carries start + move; edge
 headbutts aim the rebound and visibly split the comet on the crown ring.
 
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
