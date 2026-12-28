@@ -159,7 +159,7 @@ export class HeadbuttComet60 {
         { x: 565, y: 140, vx: 180, vy: -520, r: 100, trailFloor: 240, showArc: true, split: true },
         { x: 902, y: 382, vx: 24, vy: 400, r: 64, targetRoof: true, arcFloor: 532, streak: true, hazard: true }];
       this.burst = { x: 545, y: 234, until: 1e9, big: true };
-      this.popups = [{ x: 838, y: 192, text: 'PERFECT!\n+25\nCOMBO \u00d76', color: '#ffe45e', until: 1e9, size: 56, pill: true }]; // polish33: reward depth — real combo state (combo=6) inside the PERFECT pill
+      this.popups = [{ x: 838, y: 192, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 62, pill: true }]; // polish34: two lines only, bigger (gate43/44 text-heavy; combo state stays in real play scoring, not the pill)
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
@@ -429,7 +429,7 @@ export class HeadbuttComet60 {
         if (perfect) {
           const popCx = Math.max(510, Math.min(800, c.x + 320 < 960 ? c.x + 320 : c.x - 320));
           this.popups.push({ x: popCx, y: HEAD_TOP - 122,
-            text: this.combo >= 2 ? `PERFECT!\n+${pts}\nCOMBO \u00d7${this.combo}` : `PERFECT!\n+${pts}`,
+            text: `PERFECT!\n+${pts}`, // polish34: two-line pill, same staged/real
             color: '#ffe45e', until: this.t + 0.9, size: 58, pill: true }); // polish33: combo streak shown in the reward pill
         } else {
           this.popups.push({ x: Math.max(16, Math.min(W - 90, c.x + 175)), y: HEAD_TOP - 96,
@@ -956,10 +956,10 @@ export class HeadbuttComet60 {
       // bar + variety strip REMOVED — title / plain hook line / gold
       // PLAY only, scrim back to 330 tall. Cat/comet art unchanged.
       const scrim = ctx.createLinearGradient(0, 0, 700, 0);
-      scrim.addColorStop(0, 'rgba(2,0,18,.90)');
+      scrim.addColorStop(0, 'rgba(2,0,18,.95)');
       scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 388); // polish33: scrim extends under the one-line loop, still clear of the cat's face
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 392); // polish34: scrim under title/CTA/loop only, clear of the cat's face
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
@@ -974,12 +974,12 @@ export class HeadbuttComet60 {
         for (const [ox, oy, col] of [[10, 12, 'rgba(2,0,18,.55)'], [8, 10, shadow], [6, 7, shadow], [4, 5, shadow]]) {
           ctx.fillStyle = col; ctx.fillText(str, 36 + ox, y + oy);
         }
-        ctx.lineWidth = 15; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y); // polish29: bolder ink edge, same 94px gloss stack
+        ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y); // polish34: softer ink (was 15), same 94px gloss stack
         const tg = ctx.createLinearGradient(0, y - 46, 0, y + 46);
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
-        ctx.shadowColor = base; ctx.shadowBlur = 20;
+        ctx.shadowColor = base; ctx.shadowBlur = 12; // polish34: softer glow, crisper letters
         ctx.fillStyle = tg; ctx.fillText(str, 36, y); ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; // gloss band on letter tops
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; // polish34 softer gloss band on letter tops
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 48, 620, 20); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
         ctx.fillStyle = 'rgba(255,255,255,.38)'; // softer second sheen below the band
@@ -988,9 +988,11 @@ export class HeadbuttComet60 {
       };
       titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
       titleLine('THE COMET', 142, '#ff8ae8', '#ff2f96', '#0a4a7a');
-      // ONE rule line on the whole cover: what a miss costs, plain words.
-      // Polish30: plain gold hook line, no bar (gate35 dense stack).
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 205, 28, '#ffe45e', 'left', 8, true, 0);
+      // Polish34 (gate43/44 brew/kiencx: cover hierarchy + text-heavy,
+      // brew .25 / kiencx .30): the EVERY-MISS hook line is DELETED from
+      // the cover — title / giant PLAY / one loop line is the whole stack.
+      // Miss cost still reads in play (-1 ROOF, BUILDINGS count + roof
+      // bar), on the end card, and in help. Navy cover kept.
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -1048,8 +1050,11 @@ export class HeadbuttComet60 {
       // wave reached, the last pip ringed red as the boss ahead;
       // wave 6 fills all six red. Total + progression read as a
       // picture, no 6-glyph pair anywhere in the sign.
-      this.text(ctx, `WAVE ${wave}`, sx, 168, 68,
-        boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 2);
+      // Polish34 (gate43/44 WAVE-8 misread persists): wave number
+      // SPELLED OUT — no digit glyph at all (the TWELVE PERFECTS
+      // pattern), pips below still show total/progression.
+      this.text(ctx, `WAVE ${['ONE','TWO','THREE','FOUR','FIVE','SIX'][wave - 1]}`, sx, 168, 52, // polish34 eye: 60 overflowed the sign panel
+        boss ? '#ff5d7a' : '#aefcff', 'center', 8, true, 1);
       for (let i = 0; i < WAVES; i++) {
         const px2 = sx - 95 + i * 38, last = i === WAVES - 1;
         ctx.beginPath(); ctx.arc(px2, 208, last ? 14 : 12, 0, 7);
@@ -1066,7 +1071,7 @@ export class HeadbuttComet60 {
       }
       {
         const nameStr = WAVE_NAMES[wave - 1];
-        let nameSize = boss ? 42 : 44;
+        let nameSize = boss ? 38 : 40; // polish34: flavour name demoted under WAVE
         ctx.font = `900 ${nameSize}px Arial, sans-serif`;
         while (ctx.measureText(nameStr).width + nameStr.length > 288 && nameSize > 32) {
           nameSize -= 2; ctx.font = `900 ${nameSize}px Arial, sans-serif`;
@@ -1076,10 +1081,10 @@ export class HeadbuttComet60 {
       }
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(44, 270); ctx.lineTo(304, 270); ctx.stroke();
-      this.text(ctx, 'SCORE', sx, 296, 46, '#9fd8ff', 'center', 4, true, 6);
-      this.text(ctx, `${this.score}`, sx, 348, 84, '#ffffff', 'center', 6, true, 2);
-      this.text(ctx, 'BUILDINGS', sx, 400, 46, '#ffd76a', 'center', 4, true, 2);
-      this.text(ctx, `${standing}/24`, sx, 452, 78,
+      this.text(ctx, 'SCORE', sx, 290, 34, '#9fd8ff', 'center', 4, true, 8); // polish34 label demoted
+      this.text(ctx, this.score.toLocaleString('en-US'), sx, 344, 96, '#ffffff', 'center', 6, true, 2); // polish34 score-scale: 84->96 + comma (940 -> 1,320 reads as scale)
+      this.text(ctx, 'BUILDINGS', sx, 402, 34, '#ffd76a', 'center', 4, true, 6); // polish34 label demoted
+      this.text(ctx, `${standing}/24`, sx, 452, 88, // polish34 number up
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 8, true, 6);
       // Polish33 lives picture (gate42 ahmad hearts / brew danger-
       // lives read): 24 roof segments under the count, lit gold =
@@ -1144,33 +1149,36 @@ export class HeadbuttComet60 {
       // ungarbleable class) and the PLAY verb first — 500×76 at
       // (36,238), clear of the cat's ear tip. Polish30 keeps it
       // as the simplified stack's last rank (strip removed).
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 24;
-      this.pill(ctx, 36, 238, 500, 76, '#ffc21f');
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
+      this.pill(ctx, 36, 214, 500, 104, '#ffc21f'); // polish34: CTA is the cover's second rank, taller
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(36, 238, 500, 76, 38); ctx.stroke();
-      ctx.save(); ctx.beginPath(); ctx.roundRect(36, 238, 500, 76, 38); ctx.clip();
+      ctx.beginPath(); ctx.roundRect(36, 214, 500, 104, 52); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(36, 214, 500, 104, 52); ctx.clip();
       // Polish31 bevel: bright top gloss, warm mid, dark bottom
       // edge — a moulded glossy button, same size/position/text.
-      const bev = ctx.createLinearGradient(0, 238, 0, 314);
+      const bev = ctx.createLinearGradient(0, 214, 0, 318);
       bev.addColorStop(0, 'rgba(255,255,255,.55)');
       bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
       bev.addColorStop(0.82, 'rgba(160,80,0,.18)');
       bev.addColorStop(1, 'rgba(120,50,0,.48)');
-      ctx.fillStyle = bev; ctx.fillRect(36, 238, 500, 76);
+      ctx.fillStyle = bev; ctx.fillRect(36, 214, 500, 104);
       ctx.fillStyle = 'rgba(255,255,255,.40)';
-      ctx.beginPath(); ctx.ellipse(150, 256, 90, 8, -0.04, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(150, 234, 90, 8, -0.04, 0, 7); ctx.fill();
       ctx.restore();
       // Polish31 (gate38: explicit 60s token missing in 6 calls after
       // the strip removal): ONE 60s token inside the existing PLAY
       // rank — no strip, no bar, no new rank on the cover.
-      this.text(ctx, '▶ PLAY 60s — SPACE / DRAG', 294, 277, 35, '#2a1500', 'center', 0, true, 0, 40);
+      // Polish34 hierarchy: PLAY 60s giant, controls demoted small
+      // under it inside the same pill — one glance, ranked.
+      this.text(ctx, '▶ PLAY 60s', 286, 252, 58, '#2a1500', 'center', 0, true, 1, 40);
+      this.text(ctx, 'SPACE / DRAG', 286, 296, 25, '#5a3200', 'center', 0, true, 7, 40);
       // Polish33 (gate42 brew/ahmad/kiencx: rival covers state the
       // whole loop in one line — hold/release, steal/hide, dodge/eat;
       // ours only stated the cost): ONE plain loop line under the
       // CTA, no strip/bar/segments — player verb -> goal, while the
       // gold hook above keeps the miss cost. Navy cover unchanged.
-      this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 36, 352, 29, '#aefcff', 'left', 8, true, 1);
+      this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 36, 356, 34, '#aefcff', 'left', 6, true, 1); // polish34: loop kept, now the cover's ONLY sub-line, bigger
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
@@ -1229,7 +1237,7 @@ export class HeadbuttComet60 {
       // ungarbleable — dark digits on a glossy gold pill, comma
       // thousands (BEST 2,000), staged and real screen identical.
       const fmt = n => n.toLocaleString('en-US');
-      this.text(ctx, `SCORE ${fmt(this.score)}`, cx, 244, 68, '#ffffff', 'center', 6, true, 3);
+      this.text(ctx, `SCORE ${fmt(this.score)}`, cx, 244, 76, '#ffffff', 'center', 6, true, 3); // polish34 score-scale up vs BEST pill
       const bestVal = Math.max(this.best, this.score);
       const bestLabel = this.score >= this.best && this.score > 0 ? '★ NEW BEST' : '★ BEST';
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
@@ -1272,14 +1280,12 @@ export class HeadbuttComet60 {
       // TWO stat chips — stars + RANK grade, and the run's best
       // COMBO streak (real bestCombo; staged \u00d79 traces to the
       // late shot's streak) — same row, bigger, no new panel.
-      for (const [chipX, chipText, chipCol, chipSize] of [
-        [44, `${'\u2605'.repeat(earned)}${'\u2606'.repeat(3 - earned)} RANK ${grade}`, '#ffd76a', 33],
-        [316, `COMBO \u00d7${this.bestCombo}`, '#aefcff', 38]]) {
-        ctx.fillStyle = 'rgba(3,0,18,.72)';
-        ctx.beginPath(); ctx.roundRect(chipX, 414, 256, 48, 24); ctx.fill();
-        ctx.strokeStyle = chipCol; ctx.lineWidth = 3; ctx.stroke();
-        this.text(ctx, chipText, chipX + 128, 439, chipSize, chipCol, 'center', 6, true, 1);
-      }
+      // Polish34 (text-heavy end): COMBO chip deleted, RANK chip
+      // alone centred and bigger — one stat, ranked.
+      ctx.fillStyle = 'rgba(3,0,18,.72)';
+      ctx.beginPath(); ctx.roundRect(cx - 170, 414, 340, 52, 26); ctx.fill();
+      ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 3; ctx.stroke();
+      this.text(ctx, `${'\u2605'.repeat(earned)}${'\u2606'.repeat(3 - earned)} RANK ${grade}`, cx, 441, 38, '#ffd76a', 'center', 6, true, 2);
       // Giant restart pill — the cover CTA's class, unmissable.
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
       this.pill(ctx, cx - 230, 470, 460, 76, 'rgba(255,36,146,1)');
