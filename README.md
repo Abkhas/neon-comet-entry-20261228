@@ -8,18 +8,19 @@ Slide a giant neon cat along the rooftops with **◀ ▶** (or drag) and headbut
 the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
 (stacked giant **PERFECT! / +25** pill + rebound trajectory arc at the
-contact point, the comet visibly splitting on the crown with both halves
-flying apart; the cat leaps into the headbutt, braces low and gritted
+contact point, the giant warm comet visibly splitting into two smooth halves
+on the crown, both halves flying apart; the cat leaps into the headbutt, braces low and gritted
 under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
 cracked, smoking and glowing. The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
-run in three giant labeled blocks — **WAVE 5/6**, **SCORE 940** and
-**BUILDINGS 19/24** — nothing else competing with the action. Regular
-comets are **ice white-cyan** against the warm pink cat (only the boss
-MOTHER COMET burns orange), so the hazard reads instantly.
+run in giant labeled blocks — **WAVE 5/6 ROOF RAIN**, **SCORE 940** and
+**BUILDINGS 19/24** — nothing else competing with the action. Comets are
+**warm orange-gold with a thick dark outline and a white core** (the boss
+MOTHER COMET burns deeper red), giant in frame with thick trajectory
+arcs, so the hazard separates from the pink cat and reads instantly.
 In play the city dims behind spotlights on the cat and on the building
 each falling comet threatens (flashing outline, chevrons, dotted
 trajectory arc into an impact star), so player → comet → building

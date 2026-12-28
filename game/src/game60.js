@@ -47,9 +47,9 @@ export class HeadbuttComet60 {
     // frame bottom (flat base y624, paws y582, ears y320 clear of
     // the CTA), whiskers end at x486, clear of the MOVE/DRAG pill
     // (ends x368).
-    this.comets = [{ x: 798, y: 322, vx: 230, vy: -380, r: 98, trailFloor: 420, noArc: true, split: true }];
+    this.comets = [{ x: 792, y: 336, vx: 230, vy: -380, r: 84, trailFloor: 420, noArc: true, split: true }];
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 752, y: 400, until: 1e9, big: true };
+    this.burst = { x: 748, y: 406, until: 1e9, big: true };
     this.spawnSparks(1);
     this.message = ''; this.messageUntil = 0;
   }
@@ -81,8 +81,8 @@ export class HeadbuttComet60 {
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
       this.catX = 720; this.squash = 0.85;
-      this.comets = [{ x: 798, y: 322, vx: 230, vy: -380, r: 98, trailFloor: 420, noArc: true, split: true }];
-      this.burst = { x: 752, y: 400, until: 1e9, big: true };
+      this.comets = [{ x: 792, y: 336, vx: 230, vy: -380, r: 84, trailFloor: 420, noArc: true, split: true }];
+      this.burst = { x: 748, y: 406, until: 1e9, big: true };
       this.popups = [];
       // The cracked tower the arc threatens: a tall back-row tower at
       // the right edge, already smashed once (crack + smoke + embers),
@@ -119,20 +119,23 @@ export class HeadbuttComet60 {
       // second comet streaking down at the right edge. Zero
       // collisions at 384; pose/height/position all differ from
       // late's low braced cat at x745.
-      this.catX = 505; this.combo = 6; this.lastWave = 5; this.squash = 0.15;
+      this.catX = 525; this.combo = 6; this.lastWave = 5; this.squash = 0.15;
       this.message = ''; this.messageUntil = 0; // PERFECT pill is the play thumb's only label
       for (const sx of [60, 185, 300, 745, 865]) smashNearest(this.city, sx);
+      // Polish23 (gate26): hazard GIANT in the thumb — main comet
+      // r92 splitting on the crown, second comet r56 falling at
+      // the right with a thick arc onto its outlined building.
       this.comets = [
-        { x: 525, y: 160, vx: 180, vy: -520, r: 70, trailFloor: 224, showArc: true, split: true, halves: 78 },
-        { x: 930, y: 352, vx: 30, vy: 400, r: 40, targetRoof: true, arcFloor: 524, streak: true }];
-      this.burst = { x: 505, y: 220, until: 1e9, big: true };
-      this.popups = [{ x: 822, y: 170, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 52, pill: true }];
+        { x: 545, y: 152, vx: 180, vy: -520, r: 92, trailFloor: 224, showArc: true, split: true },
+        { x: 902, y: 382, vx: 24, vy: 400, r: 56, targetRoof: true, arcFloor: 532, streak: true, hazard: true }];
+      this.burst = { x: 525, y: 220, until: 1e9, big: true };
+      this.popups = [{ x: 828, y: 168, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 52, pill: true }];
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
       for (let i = 0; i < 18; i++) {
         const a = -2.6 + i * 0.31, d = 84 + (i % 4) * 24;
-        this.particles.push({ x: 505 + Math.cos(a) * d, y: 216 + Math.sin(a) * d * 0.55,
+        this.particles.push({ x: 525 + Math.cos(a) * d, y: 216 + Math.sin(a) * d * 0.55,
           vx: 0, vy: 0, life: 0.55, color: i % 3 ? '#ffe45e' : '#ffffff', r: 3 + (i % 3) });
       }
     } else if (kind === 'late') {
@@ -165,12 +168,13 @@ export class HeadbuttComet60 {
       const falling = this.city.filter(b => !b.standing)
         .sort((a, b) => Math.abs(a.x + a.w / 2 - 448) - Math.abs(b.x + b.w / 2 - 448))[0];
       if (falling) falling.collapsing = 0.55;
+      // Polish23 (gate26): hazard GIANT — boss r96 splitting on
+      // the crown, both regulars r58/r56 streaking in with thick
+      // arcs onto outlined buildings.
       this.comets = [
-        { x: 755, y: 215, vx: 150, vy: -500, r: 90, trailFloor: 288, hazard: true, boss: true, showArc: true, split: true, halves: 98 },
-        { x: 452, y: 208, vx: 20, vy: 420, r: 44, hazard: true, targetRoof: true, arcFloor: 348, streak: true },
-        // Right regular clear of the cat's whiskers (end x891,
-        // y390+) and the frame edge: ring spans x888-1002.
-        { x: 945, y: 308, vx: -55, vy: 430, r: 40, hazard: true, targetRoof: true, arcFloor: 452, streak: true }];
+        { x: 755, y: 208, vx: 150, vy: -500, r: 96, trailFloor: 288, hazard: true, boss: true, showArc: true, split: true },
+        { x: 458, y: 212, vx: 20, vy: 420, r: 58, hazard: true, targetRoof: true, arcFloor: 356, streak: true },
+        { x: 928, y: 326, vx: -55, vy: 430, r: 56, hazard: true, targetRoof: true, arcFloor: 470, streak: true }];
       this.burst = { x: 745, y: 286, until: 1e9, big: true };
       // Polish15 (gate18 fix 5): failure visual BIGGER, not a pill —
       // one giant red -1 numeral pinned to the mid-collapse tower
@@ -219,7 +223,7 @@ export class HeadbuttComet60 {
       // with halves flying. Panel ends x536; cat tail starts
       // x612, whiskers x645 — zero overlap.
       this.catX = 805; this.squash = 0.7;
-      this.comets = [{ x: 805, y: 212, vx: 120, vy: -80, r: 54, trailFloor: 264, noArc: true, split: true, halves: 72 }];
+      this.comets = [{ x: 805, y: 212, vx: 120, vy: -80, r: 54, trailFloor: 264, noArc: true, split: true }];
       this.sparks = []; this.popups = [];
       this.burst = { x: 805, y: 260, until: 1e9, big: true };
       this.won = true;
@@ -659,10 +663,8 @@ export class HeadbuttComet60 {
     // Cover halo: one warm glow behind cat + comet so the single subject
     // lifts off the towers instead of reading flat (gate11 cover punch).
     if (this.mode === 'title') {
-      // Polish22 (gate25 kiarash/ahmad): clean-cover discipline —
-      // the city dims behind ONE focal (giant cat + ice comet in
-      // crown contact); title/rule/CTA are the only text blocks.
-      ctx.fillStyle = 'rgba(10,2,40,.30)'; ctx.fillRect(0, 0, W, H);
+      // Polish23 (gate26): polish19 cover punch restored — full-
+      // bright city behind the one focal, no dim wash.
       // Polish15 (gate18 fix 1): crown halo shrunk/dimmed so the
       // comet glow stops blowing out the cat's face at thumb size;
       // polish13's calmer cover balance restored.
@@ -708,7 +710,7 @@ export class HeadbuttComet60 {
       ctx.beginPath(); ctx.ellipse(this.catX, 606, 120, 16, 0, 0, 7); ctx.fill();
     }
     drawCat(ctx, this.catX,
-      this.mode === 'title' ? 214 : this.mode === 'over' ? 140 : staged ? 128 : this.headHalf, t,
+      this.mode === 'title' ? 205 : this.mode === 'over' ? 140 : staged ? 128 : this.headHalf, t,
       this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0,
       this.mode === 'title' ? 64 : 0,
       this.mode === 'title' ? -4
@@ -845,7 +847,7 @@ export class HeadbuttComet60 {
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
       const titleLine = (str, y, top, base, shadow) => {
-        ctx.font = `900 102px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `900 94px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         ctx.fillStyle = shadow; ctx.fillText(str, 42, y + 7);
         ctx.lineWidth = 13; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y);
         const tg = ctx.createLinearGradient(0, y - 46, 0, y + 46);
@@ -856,10 +858,10 @@ export class HeadbuttComet60 {
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 48, 620, 20); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
       };
-      titleLine('HEADBUTT', 54, '#4df7ff', '#0090ff', '#7a0a6e');
-      titleLine('THE COMET', 150, '#ff8ae8', '#ff2f96', '#0a4a7a');
+      titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
+      titleLine('THE COMET', 142, '#ff8ae8', '#ff2f96', '#0a4a7a');
       // ONE rule line on the whole cover: what a miss costs, plain words.
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 216, 32, '#ffe45e', 'left', 8, true);
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 204, 30, '#ffe45e', 'left', 8, true);
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -877,46 +879,44 @@ export class HeadbuttComet60 {
       // x16-268 y14-110 clears the moon (x372) and buttons.
       const boss = wave === BOSS_WAVE;
       const low = remain <= 10;
-      // Polish22 (gate25 audit): timer missed twice as entry B,
-      // COMBO x9 never read, house icons named 0/16 — so the
-      // timer becomes a SOLID WHITE pill (red when low) with
-      // black 92px digits, and the sign drops COMBO + house
-      // icons for THREE giant labeled blocks only (the polish19
-      // labeled read ahmad credited), every number bigger.
+      // Polish23 (gate26): polish19 labeled-sign proportions
+      // restored EXACTLY (sign w316; WAVE 58 + wave name 40/36,
+      // SCORE label 42 over 78, BUILDINGS label 40 over 72 —
+      // the credited read), with the polish21 timer pill above
+      // it (solid white, black digits, red low — gate26: timer
+      // faulted absent zero times). No COMBO, no house icons.
       ctx.shadowColor = low ? '#ff2f6d' : '#ffffff'; ctx.shadowBlur = 22;
-      this.pill(ctx, 16, 12, 292, 114, low ? '#ff2f6d' : '#ffffff');
+      this.pill(ctx, 16, 10, 316, 104, low ? '#ff2f6d' : '#ffffff');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = low ? '#ffffff' : '#0a0430'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.roundRect(16, 12, 292, 114, 57); ctx.stroke();
-      // Clock face icon so the number reads as TIME at a glance.
+      ctx.beginPath(); ctx.roundRect(16, 10, 316, 104, 52); ctx.stroke();
       ctx.strokeStyle = low ? '#ffffff' : '#0a0430'; ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.arc(66, 62, 28, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(70, 56, 27, 0, 7); ctx.stroke();
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(66, 62); ctx.lineTo(66, 42);
-      ctx.moveTo(66, 62); ctx.lineTo(82, 62); ctx.stroke();
-      this.text(ctx, `${remain.toFixed(0)}s`, 196, 60, 92,
+      ctx.moveTo(70, 56); ctx.lineTo(70, 37);
+      ctx.moveTo(70, 56); ctx.lineTo(85, 56); ctx.stroke();
+      this.text(ctx, `${remain.toFixed(0)}s`, 208, 54, 88,
         low ? '#ffffff' : '#0a0430', 'center', 0, true, 3, 40);
-      // 60-second drain bar inside the pill, under the number.
       ctx.fillStyle = low ? 'rgba(255,255,255,.35)' : 'rgba(10,4,48,.25)';
-      ctx.fillRect(56, 104, 212, 9);
+      ctx.fillRect(56, 96, 236, 9);
       ctx.fillStyle = low ? '#ffffff' : '#ff2f96';
-      ctx.fillRect(56, 104, 212 * remain / RUN_SECONDS, 9);
-      // Three-block sign: WAVE / SCORE / BUILDINGS, nothing else.
-      this.panel(ctx, 16, 138, 292, 344, 'rgba(3,0,18,.97)');
+      ctx.fillRect(56, 96, 236 * remain / RUN_SECONDS, 9);
+      this.panel(ctx, 16, 124, 316, 324, 'rgba(3,0,18,.97)');
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.65)';
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(16, 138, 292, 344, 20); ctx.stroke();
-      const sx = 162;
-      this.text(ctx, `WAVE ${wave}/6`, sx, 180, 52,
+      ctx.beginPath(); ctx.roundRect(16, 124, 316, 324, 20); ctx.stroke();
+      const sx = 174;
+      this.text(ctx, `WAVE ${wave}/6`, sx, 162, 58,
         boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 2);
+      this.text(ctx, WAVE_NAMES[wave - 1], sx, 204, boss ? 36 : 40,
+        boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 212); ctx.lineTo(280, 212); ctx.stroke();
-      this.text(ctx, 'SCORE', sx, 234, 32, '#9fd8ff', 'center', 4, true, 8);
-      this.text(ctx, `${this.score}`, sx, 290, 94, '#ffffff', 'center', 6, true, 4);
-      ctx.beginPath(); ctx.moveTo(44, 336); ctx.lineTo(280, 336); ctx.stroke();
-      this.text(ctx, 'BUILDINGS', sx, 360, 32, '#9fd8ff', 'center', 4, true, 6);
-      this.text(ctx, `${standing}/24`, sx, 424, 88,
+      ctx.beginPath(); ctx.moveTo(44, 228); ctx.lineTo(304, 228); ctx.stroke();
+      this.text(ctx, 'SCORE', sx, 254, 42, '#9fd8ff', 'center', 4, true, 8);
+      this.text(ctx, `${this.score}`, sx, 304, 78, '#ffffff', 'center', 6, true, 2);
+      this.text(ctx, 'BUILDINGS', sx, 356, 40, '#ffd76a', 'center', 4, true, 4);
+      this.text(ctx, `${standing}/24`, sx, 406, 72,
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 8, true, 6);
     }
     // Polish19 (gate22 fix 1): the old WAVE 6 top banner is gone
@@ -967,11 +967,11 @@ export class HeadbuttComet60 {
       // (452×68, text 37, solid pink, white 4px rim + glow), raised
       // under the plain rule line so the stack breathes.
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 26;
-      this.pill(ctx, 36, 242, 468, 72, 'rgba(255,36,146,1)');
+      this.pill(ctx, 36, 232, 452, 68, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(36, 242, 468, 72, 36); ctx.stroke();
-      this.text(ctx, '▶ SPACE / TAP — 60s', 270, 279, 39, '#ffffff', 'center', 8);
+      ctx.beginPath(); ctx.roundRect(36, 232, 452, 68, 34); ctx.stroke();
+      this.text(ctx, '▶ SPACE / TAP — 60s', 262, 267, 37, '#ffffff', 'center', 8);
       // Polish18 (gate21 fix 1): ONE large control legend, bottom-
       // left, far from the CTA pill (ends y300) and the cat's ear
       // (tip x417) and whiskers (x377) — polish17's two-line strip
@@ -982,7 +982,13 @@ export class HeadbuttComet60 {
       ctx.shadowBlur = 0;
       ctx.strokeStyle = 'rgba(140,240,255,.8)'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(36, 474, 332, 64, 32); ctx.stroke();
-      this.text(ctx, '◀ ▶  MOVE / DRAG', 202, 507, 34, '#ffffff', 'center', 6, true);
+      for (const [kx, arrow] of [[50, '◀'], [98, '▶']]) {
+        ctx.fillStyle = 'rgba(20,8,60,.95)';
+        ctx.beginPath(); ctx.roundRect(kx, 486, 40, 40, 9); ctx.fill();
+        ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 2.5; ctx.stroke();
+        this.text(ctx, arrow, kx + 20, 507, 24, '#aefcff', 'center', 4, true);
+      }
+      this.text(ctx, 'MOVE / DRAG', 152, 507, 33, '#ffffff', 'left', 6, true);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {

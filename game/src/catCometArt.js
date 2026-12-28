@@ -293,206 +293,192 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
 }
 
 export function drawComet(ctx, c, t) {
-  // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
-  // Polish22 (gate25 kiarash verbatim: "the comet is the same
-  // yellow glow as the cat, so the hazard reads less instantly"):
-  // regular comets are ICE — white-cyan core, blue shell — against
-  // the warm pink/violet cat and gold target ring; only the boss
-  // MOTHER COMET keeps the orange/red fire palette.
-  const ice = !c.boss;
-  const P = ice
-    ? { streakA: '#ffffff', streakB: 'rgba(110,225,255,.8)', glow: '#37c8ff',
-        half: ['#ffffff', '#c8f6ff', '#37c8ff'], flame: i => `rgba(140,235,255,${0.75 - i * 0.13})`,
-        flameEnd: 'rgba(0,90,255,0)', trail: '#e8fbff',
-        core: ['#ffffff', '#c8f6ff', '#37c8ff', 'rgba(0,90,255,0)'] }
-    : { streakA: '#fff6cf', streakB: 'rgba(255,176,42,.75)', glow: '#ffb02a',
-        half: ['#ffffff', '#ffe45e', '#ff8a2a'], flame: i => `rgba(255,${190 - i * 28},60,${0.75 - i * 0.13})`,
-        flameEnd: 'rgba(255,60,120,0)', trail: '#ffe9a8',
-        core: ['#ffffff', '#ffe45e', '#ff8a2a', 'rgba(255,47,150,0)'] };
+  // Polish23 (gate26): the polish22 ICE comet + jagged split crack
+  // read as "a crude jagged lightning bolt ... unfinished art"
+  // (mei2) and the hazard was invisible in the thumbs. Revert to a
+  // WARM comet, separated from the pink/violet cat by a THICK DARK
+  // OUTLINE and a big WHITE CORE, and split it into two SMOOTH
+  // halves with a clean curved gap — no crack, no lightning.
+  // Boss burns deeper red-orange; regulars orange-gold.
+  const P = c.boss
+    ? { glow:'#ff5a2a', shell:['#ffffff','#ffd76a','#ff7a2a','#e83a1a'],
+        flame:i=>`rgba(255,${150-i*24},50,${0.8-i*0.14})`, flameEnd:'rgba(232,58,26,0)',
+        streakA:'#ffffff', streakB:'rgba(255,150,70,.85)', trail:'#fff3cf' }
+    : { glow:'#ffb02a', shell:['#ffffff','#ffe45e','#ff9a2a','#f06414'],
+        flame:i=>`rgba(255,${190-i*28},60,${0.8-i*0.14})`, flameEnd:'rgba(255,110,26,0)',
+        streakA:'#ffffff', streakB:'rgba(255,190,80,.85)', trail:'#fff3cf' };
+  const INK = '#2a0518';
+  const outlineW = Math.max(6, c.r * 0.10);
   ctx.save();
-  // Polish20 (gate23 fix 1): long motion streaks opposite the
-  // velocity on flagged comets — incoming hazards read as fast
-  // falling objects in a still, not parked orbs.
+  // Motion streaks opposite velocity on flagged comets.
   if (c.streak) {
     const a = Math.atan2(c.vy, c.vx), px = -Math.sin(a), py = Math.cos(a);
     ctx.lineCap = 'round';
     for (let i = -2; i <= 2; i++) {
-      const off = i * c.r * 0.42, len = (120 - Math.abs(i) * 26) * (c.r / 44);
-      const sx = c.x + px * off - Math.cos(a) * c.r * 0.7;
-      const sy = c.y + py * off - Math.sin(a) * c.r * 0.7;
+      const off = i * c.r * 0.42, len = (130 - Math.abs(i) * 26) * (c.r / 44);
+      const sx = c.x + px * off - Math.cos(a) * c.r * 0.75;
+      const sy = c.y + py * off - Math.sin(a) * c.r * 0.75;
       ctx.strokeStyle = i === 0 ? P.streakA : P.streakB;
-      ctx.lineWidth = i === 0 ? 7 : 5;
+      ctx.lineWidth = i === 0 ? 8 : 6;
       ctx.shadowColor = P.glow; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.moveTo(sx, sy);
       ctx.lineTo(sx - Math.cos(a) * len, sy - Math.sin(a) * len); ctx.stroke();
     }
     ctx.shadowBlur = 0;
   }
-  // Polish20: split halves flying apart from a headbutted comet —
-  // two jagged half-cores arcing up-left / up-right with streaks
-  // back to the impact, so the split is an event, not a crack.
+  // One smooth half-disc: sampled outer arc closed by a smooth
+  // curved inner edge (quadratic bulge). Used for the split core
+  // and for the flying halves — the split is two clean halves
+  // parting, never a jagged crack.
+  const halfPath = (cx, cy, r, sd) => {
+    ctx.beginPath();
+    for (let i = 0; i <= 20; i++) {
+      const a = -Math.PI / 2 + (i / 20) * Math.PI;
+      const hx = cx + sd * Math.cos(a) * r, hy = cy + Math.sin(a) * r;
+      i ? ctx.lineTo(hx, hy) : ctx.moveTo(hx, hy);
+    }
+    ctx.quadraticCurveTo(cx + sd * r * 0.30, cy, cx, cy - r);
+    ctx.closePath();
+  };
+  const paintHalf = (cx, cy, r, sd) => {
+    // Halves tilt apart as they part — a splitting fireball in
+    // motion, not a static coin with a slit.
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(sd * 0.08);
+    const g = ctx.createRadialGradient(-sd * r * 0.2, -r * 0.35, 2, 0, 0, r * 1.05);
+    g.addColorStop(0, P.shell[0]); g.addColorStop(0.3, P.shell[1]);
+    g.addColorStop(0.62, P.shell[2]); g.addColorStop(1, P.shell[3]);
+    ctx.fillStyle = g; ctx.shadowColor = P.glow; ctx.shadowBlur = 26;
+    halfPath(0, 0, r, sd); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(5, r * 0.09); ctx.lineJoin = 'round';
+    halfPath(0, 0, r, sd); ctx.stroke();
+    // White-hot core, offset up/outward — separates the warm
+    // comet from the pink cat without reading as an eye.
+    ctx.restore();
+  };
+  // Flying split halves arcing up-left / up-right from the impact.
   if (c.halves) {
     for (const sd of [-1, 1]) {
-      const hx = c.x + sd * c.halves, hy = c.y - c.r * 0.72;
-      const hr = c.r * (sd < 0 ? 0.54 : 0.48);
+      const hx = c.x + sd * c.halves, hy = c.y - c.r * 0.78;
+      const hr = c.r * (sd < 0 ? 0.56 : 0.50);
       ctx.lineCap = 'round';
       for (let i = 0; i < 3; i++) {
-        ctx.strokeStyle = P.trail; ctx.lineWidth = 5 - i;
+        ctx.strokeStyle = P.trail; ctx.lineWidth = 6 - i;
         ctx.shadowColor = P.glow; ctx.shadowBlur = 8;
         ctx.beginPath();
-        ctx.moveTo(hx - sd * hr * 0.4, hy + hr * 0.5 + i * 9);
-        ctx.lineTo(c.x + sd * c.r * 0.25, c.y - c.r * 0.1 + i * 9);
+        ctx.moveTo(hx - sd * hr * 0.4, hy + hr * 0.55 + i * 10);
+        ctx.quadraticCurveTo(c.x + sd * c.r * 0.55, c.y - c.r * 0.35 + i * 10,
+          c.x + sd * c.r * 0.2, c.y - c.r * 0.05 + i * 10);
         ctx.stroke();
       }
       ctx.shadowBlur = 0;
-      const hg = ctx.createRadialGradient(hx - 5, hy - 6, 2, hx, hy, hr + 10);
-      hg.addColorStop(0, P.half[0]); hg.addColorStop(0.4, P.half[1]);
-      hg.addColorStop(0.75, P.half[2]); hg.addColorStop(1, P.flameEnd);
-      ctx.fillStyle = hg; ctx.shadowColor = P.half[2]; ctx.shadowBlur = 30;
-      // True half-disc: sampled outer arc (away from the core)
-      // closed by a jagged broken chord facing the core.
-      ctx.beginPath();
-      for (let i = 0; i <= 12; i++) {
-        const a = -Math.PI / 2 + (i / 12) * Math.PI; // top -> bottom
-        const px2 = hx + sd * Math.cos(a) * hr, py2 = hy + Math.sin(a) * hr;
-        i ? ctx.lineTo(px2, py2) : ctx.moveTo(px2, py2);
-      }
-      ctx.lineTo(hx - sd * hr * 0.28, hy + hr * 0.45);
-      ctx.lineTo(hx + sd * hr * 0.12, hy);
-      ctx.lineTo(hx - sd * hr * 0.28, hy - hr * 0.45);
-      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(46,4,40,.92)'; ctx.lineWidth = Math.max(4, hr * 0.15);
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(hx, hy + hr);
-      ctx.lineTo(hx - sd * hr * 0.28, hy + hr * 0.45);
-      ctx.lineTo(hx + sd * hr * 0.12, hy);
-      ctx.lineTo(hx - sd * hr * 0.28, hy - hr * 0.45);
-      ctx.lineTo(hx, hy - hr);
-      ctx.stroke();
+      paintHalf(hx, hy, hr, sd);
     }
   }
-  // Dotted trail scales with the comet: the big cover comet leaves a
-  // fat dotted arc aimed back at the forehead it just bounced off.
-  // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
-  // where the comet is GOING (onto the centre marker, or onto a roof) is
-  // unmistakable in a still.
-  // Polish12 (gate15 fix 1): the arc shows BOTH ways — a falling comet's
-  // path onto its target building, and a just-headbutted comet's rebound
-  // arc away from the crown (vy<0 while still low, or flagged showArc) —
-  // so contact → trajectory reads in a still, not just the ball.
-  // Polish13 (gate16 fix 2): cover comet carries noArc — the dashed
-  // forward arc + arrowhead competed with title/CTA at 384px; the
-  // dotted trail INTO the crown ring still shows the contact verb.
+  // Predicted trajectory arc: THICK white dots on a dark
+  // under-stroke + big arrowhead (gate26: hazard/action chain
+  // must survive the 384 thumb). Falling comets arc onto the
+  // roof they threaten; headbutted comets show the rebound.
   if (!c.noArc && (c.vy > 0 || c.showArc || (c.vy < 0 && c.y > HEAD_TOP - 190))) {
-  // Polish21 (gate23c fix 4): the arc is the middle link of the
-  // cat -> comet -> building chain — fat white-cyan dots with a
-  // dark under-stroke so the path survives at 192, ending in a
-  // big arrowhead on the threatened roof (highlighted in
-  // game60.js drawTargetHighlights).
-  ctx.lineCap = 'round';
-  let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
-  for (const [wdt, col] of [[19, 'rgba(4,20,50,.65)'], [13, 'rgba(190,252,255,.98)']]) {
-  ctx.setLineDash([2, 19]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
-  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
-  ctx.beginPath();
-  ex = c.x; ey = c.y; pvx = c.vx; pvy = c.vy;
-  for (let i = 0; i <= 16; i++) {
-    const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 260 * dt * dt;
-    // Falling clear of the cat: run the arc all the way onto the roof it
-    // will smash; falling at the cat: stop at the forehead line.
-    if (py > (c.arcFloor ?? (c.targetRoof && c.vy > 0 ? 548 : HEAD_TOP + 30))) break;
-    if (px < 8 || px > 1016 || py < 36) break;
-    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-    ex = px; ey = py; pvx = c.vx; pvy = c.vy + 520 * dt;
+    ctx.lineCap = 'round';
+    let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
+    for (const [wdt, col] of [[27, 'rgba(20,2,24,.72)'], [18, 'rgba(255,255,255,.98)']]) {
+      ctx.setLineDash([2, 25]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
+      ctx.shadowColor = P.glow; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ex = c.x; ey = c.y; pvx = c.vx; pvy = c.vy;
+      for (let i = 0; i <= 16; i++) {
+        const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 260 * dt * dt;
+        if (py > (c.arcFloor ?? (c.targetRoof && c.vy > 0 ? 548 : HEAD_TOP + 30))) break;
+        if (px < 8 || px > 1016 || py < 36) break;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        ex = px; ey = py; pvx = c.vx; pvy = c.vy + 520 * dt;
+      }
+      ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+    }
+    const aa = Math.atan2(pvy, pvx);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.shadowColor = P.glow; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(ex + Math.cos(aa) * 44, ey + Math.sin(aa) * 44);
+    ctx.lineTo(ex + Math.cos(aa + 2.5) * 33, ey + Math.sin(aa + 2.5) * 33);
+    ctx.lineTo(ex + Math.cos(aa - 2.5) * 33, ey + Math.sin(aa - 2.5) * 33);
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
   }
-  ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-  }
-  const aa = Math.atan2(pvy, pvx);
-  ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
-  ctx.beginPath();
-  ctx.moveTo(ex + Math.cos(aa) * 34, ey + Math.sin(aa) * 34);
-  ctx.lineTo(ex + Math.cos(aa + 2.5) * 25, ey + Math.sin(aa + 2.5) * 25);
-  ctx.lineTo(ex + Math.cos(aa - 2.5) * 25, ey + Math.sin(aa - 2.5) * 25);
-  ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
-  }
-  // Flame tail opposite velocity, scaled to the comet's radius.
+  // Flame tail opposite velocity, scaled to radius.
   const ang = Math.atan2(c.vy, c.vx), fs = c.r / 46;
   for (let i = 0; i < 5; i++) {
-    const d = (26 + i * 17 + Math.sin(t * 22 + i * 2) * 5) * fs;
+    const d = (28 + i * 18 + Math.sin(t * 22 + i * 2) * 5) * fs;
     const fx = c.x - Math.cos(ang) * d, fy = c.y - Math.sin(ang) * d;
-    const r = (30 - i * 5) * fs;
+    const r = (32 - i * 5) * fs;
     const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, r);
-    fg.addColorStop(0, P.flame(i));
-    fg.addColorStop(1, P.flameEnd);
+    fg.addColorStop(0, P.flame(i)); fg.addColorStop(1, P.flameEnd);
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, r, 0, 7); ctx.fill();
   }
-  // Dotted trail OVER the flame tail (polish8 eye: flame swallowed it):
-  // dark under-stroke + cream-gold fat dots pop against the purple towers
-  // at 384px, and the per-comet trail floor lets staged trails run all
-  // the way INTO the crown ring they just struck.
-  ctx.lineCap = 'round'; ctx.setLineDash([1, 20]);
-  // Hazard comets (late wave) leave a fatter, whiter dotted trail so
-  // their fall path reads at thumb size, not just their cores.
-  const trailW = Math.max(10, c.r * 0.30) * (c.hazard ? 1.4 : 1);
-  for (const [wdt, col] of [[trailW + 8, 'rgba(46,8,40,.55)'],
-                            [trailW, c.hazard && !ice ? '#fff6cf' : P.trail]]) {
+  // Fat dotted trail over the flame, dark under-stroke.
+  ctx.lineCap = 'round'; ctx.setLineDash([1, 22]);
+  const trailW = Math.max(15, c.r * 0.38) * (c.hazard ? 1.35 : 1);
+  for (const [wdt, col] of [[trailW + 9, 'rgba(42,5,24,.6)'], [trailW, P.trail]]) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
     ctx.shadowColor = P.glow; ctx.shadowBlur = 10;
     ctx.beginPath();
     for (let i = 0; i <= 14; i++) {
       const dt = i * 0.055, px = c.x - c.vx * dt, py = c.y - c.vy * dt + 260 * dt * dt;
-      if (py > (c.trailFloor ?? HEAD_TOP - 6)) break; // never across the face
+      if (py > (c.trailFloor ?? HEAD_TOP - 6)) break;
       i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
     ctx.stroke();
   }
   ctx.setLineDash([]); ctx.shadowBlur = 0;
-  // Core: white-hot centre, orange shell, pink rim — the one glowing focal.
-  const core = ctx.createRadialGradient(c.x - 8, c.y - 10, 3, c.x, c.y, c.r + 16);
-  core.addColorStop(0, P.core[0]); core.addColorStop(0.35, P.core[1]);
-  core.addColorStop(0.68, P.core[2]); core.addColorStop(1, P.core[3]);
-  ctx.fillStyle = core; ctx.shadowColor = P.core[2]; ctx.shadowBlur = 42 + c.r * 0.35;
-  ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
-  // Splitting crack (polish18, gate21 fix 3): a headbutted comet
-  // visibly SPLITS on the crown — jagged dark crack with a hot
-  // white edge across the core, so the contact moment reads at
-  // 384 instead of a plain glowing orb near the cat.
+  // Outer glow halo (behind the solid outlined core).
+  const halo = ctx.createRadialGradient(c.x, c.y, c.r * 0.5, c.x, c.y, c.r * 1.55);
+  halo.addColorStop(0, c.boss ? 'rgba(255,90,42,.5)' : 'rgba(255,176,42,.5)');
+  halo.addColorStop(1, 'rgba(255,140,40,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * 1.55, 0, 7); ctx.fill();
   if (c.split) {
-    const pts = [[-0.18, -0.78], [0.10, -0.42], [-0.14, -0.08], [0.16, 0.28], [-0.06, 0.80]];
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    for (const [wdt, col, dx] of [[Math.max(7, c.r * 0.16), 'rgba(46,4,40,.92)', 0],
-                                  [Math.max(3, c.r * 0.06), '#ffffff', c.r * 0.07]]) {
-      ctx.strokeStyle = col; ctx.lineWidth = wdt;
-      ctx.shadowColor = P.glow; ctx.shadowBlur = 12;
+    // Two smooth halves parting on the crown: ball silhouette
+    // kept, clean curved gap between them, ONE white core cut
+    // by the gap, flame glow inside the split.
+    const gap = c.r * 0.13;
+    paintHalf(c.x - gap, c.y - c.r * 0.05, c.r, -1);
+    paintHalf(c.x + gap, c.y + c.r * 0.05, c.r, 1);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y - c.r * 0.18, c.r * 0.40, c.r * 0.34, -0.25, 0, 7);
+    ctx.fill();
+    // Smooth dark split band over the core, flame-lit centre.
+    ctx.lineCap = 'round';
+    for (const [wdt, col] of [[c.r * 0.30, INK], [c.r * 0.13, '#ff8a2a'], [c.r * 0.055, '#fff3cf']]) {
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(3, wdt);
       ctx.beginPath();
-      pts.forEach(([px, py], i) => i
-        ? ctx.lineTo(c.x + px * c.r + dx, c.y + py * c.r)
-        : ctx.moveTo(c.x + px * c.r + dx, c.y + py * c.r));
+      ctx.moveTo(c.x - c.r * 0.05, c.y - c.r * 0.98);
+      ctx.bezierCurveTo(c.x + c.r * 0.34, c.y - c.r * 0.4,
+        c.x - c.r * 0.34, c.y + c.r * 0.4, c.x + c.r * 0.05, c.y + c.r * 0.98);
       ctx.stroke();
     }
-    ctx.shadowBlur = 0;
+  } else {
+    const core = ctx.createRadialGradient(c.x - c.r * 0.25, c.y - c.r * 0.3, 2, c.x, c.y, c.r * 1.02);
+    core.addColorStop(0, P.shell[0]); core.addColorStop(0.38, P.shell[1]);
+    core.addColorStop(0.72, P.shell[2]); core.addColorStop(1, P.shell[3]);
+    ctx.fillStyle = core; ctx.shadowColor = P.glow; ctx.shadowBlur = 30;
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = INK; ctx.lineWidth = outlineW;
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.stroke();
+    // Big white core.
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.ellipse(c.x - c.r * 0.16, c.y - c.r * 0.2, c.r * 0.34, c.r * 0.29, -0.4, 0, 7); ctx.fill();
   }
-  // Hazard ring (polish10, gate13 fix 2): ONLY flagged late-wave
-  // comets get it — a hot-pink dashed danger ring with four outward
-  // ticks, clearly distinct from the gold CENTRE ellipse on the
-  // forehead (round + pink + ticks vs flat + gold), so the boss and
-  // both falling regulars read as threats in the 256px thumb where
-  // the plain orange balls read as decoration. Ordinary comets keep
-  // no ring (polish6 clutter call still stands for them).
+  // Hazard ring on flagged late-wave comets (boss + regulars).
   if (c.hazard) {
-    const rr = c.r + 17;
-    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = c.boss ? 12 : 8; ctx.lineCap = 'round';
-    ctx.setLineDash([16, 11]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
+    const rr = c.r + 19;
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = c.boss ? 13 : 10; ctx.lineCap = 'round';
+    ctx.setLineDash([18, 12]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
     ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
     ctx.setLineDash([]);
     for (let i = 0; i < 4; i++) {
       const a = i * Math.PI / 2 + Math.PI / 4;
       ctx.beginPath();
       ctx.moveTo(c.x + Math.cos(a) * (rr + 4), c.y + Math.sin(a) * (rr + 4));
-      ctx.lineTo(c.x + Math.cos(a) * (rr + (c.boss ? 24 : 18)), c.y + Math.sin(a) * (rr + (c.boss ? 24 : 18)));
+      ctx.lineTo(c.x + Math.cos(a) * (rr + (c.boss ? 26 : 20)), c.y + Math.sin(a) * (rr + (c.boss ? 26 : 20)));
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
