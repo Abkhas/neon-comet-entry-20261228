@@ -159,7 +159,7 @@ export class HeadbuttComet60 {
         { x: 565, y: 140, vx: 180, vy: -520, r: 100, trailFloor: 240, showArc: true, split: true },
         { x: 902, y: 382, vx: 24, vy: 400, r: 64, targetRoof: true, arcFloor: 532, streak: true, hazard: true }];
       this.burst = { x: 545, y: 234, until: 1e9, big: true };
-      this.popups = [{ x: 844, y: 178, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 58, pill: true }]; // polish32: bigger state pill, clear of buttons/comets
+      this.popups = [{ x: 838, y: 192, text: 'PERFECT!\n+25\nCOMBO \u00d76', color: '#ffe45e', until: 1e9, size: 56, pill: true }]; // polish33: reward depth — real combo state (combo=6) inside the PERFECT pill
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
@@ -188,7 +188,7 @@ export class HeadbuttComet60 {
       // flattened, gritted teeth, under the giant splitting
       // MOTHER COMET; both regulars streak in with motion lines,
       // debris flies off the collapsing tower, red boss wash.
-      this.catX = 740; this.combo = 9; this.lastWave = 6; this.squash = 1; // polish28: p26 late exact (catX 740 brace), dy -32 grounds it on the ledge
+      this.catX = 740; this.combo = 9; this.bestCombo = 9; this.lastWave = 6; this.squash = 1; // polish33: bestCombo=9 traces to end COMBO chip // polish28: p26 late exact (catX 740 brace), dy -32 grounds it on the ledge
       this.message = 'WAVE 6 · MOTHER COMET — 3 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 500])
         smashNearest(this.city, sx);
@@ -215,7 +215,7 @@ export class HeadbuttComet60 {
       // one giant red -1 numeral pinned to the mid-collapse tower
       // (no backing pill to misread as a badge, no other popup in
       // frame; the WAVE banner is the frame's only pill).
-      this.popups = [{ x: 344, y: 442, text: '-1', color: '#ff5d7a', until: 1e9, size: 128 }]; // polish32 bigger; clear of sign (ends x332) and cat tail (x568)
+      this.popups = [{ x: 344, y: 442, text: '-1', sub: 'ROOF', color: '#ff5d7a', until: 1e9, size: 128 }]; // polish33: -1 labelled ROOF (lives loss named, brew danger read); clear of sign and cat tail
       this.sparks = []; // polish18: three comets are orbs enough
       // Polish16 (gate19 fix 3): boss frame burns — hard-coded embers
       // showering off the MOTHER COMET contact + the collapsing tower,
@@ -429,8 +429,8 @@ export class HeadbuttComet60 {
         if (perfect) {
           const popCx = Math.max(510, Math.min(800, c.x + 320 < 960 ? c.x + 320 : c.x - 320));
           this.popups.push({ x: popCx, y: HEAD_TOP - 122,
-            text: `PERFECT!\n+${pts}`, color: '#ffe45e',
-            until: this.t + 0.9, size: 62, pill: true }); // polish32 bigger state pill in real play too
+            text: this.combo >= 2 ? `PERFECT!\n+${pts}\nCOMBO \u00d7${this.combo}` : `PERFECT!\n+${pts}`,
+            color: '#ffe45e', until: this.t + 0.9, size: 58, pill: true }); // polish33: combo streak shown in the reward pill
         } else {
           this.popups.push({ x: Math.max(16, Math.min(W - 90, c.x + 175)), y: HEAD_TOP - 96,
             text: `+${pts}`, color: '#aefcff', until: this.t + 0.9, size: 26, pill: false });
@@ -461,7 +461,7 @@ export class HeadbuttComet60 {
         // Polish15: the real miss popup is the same giant -1 numeral
         // as the staged late shot — one building, one number, no pill.
         this.popups.push({ x: Math.min(W - 150, Math.max(36, c.x - 48)), y: 452,
-          text: '-1', color: '#ff5d7a', until: this.t + 1.2, size: 84 });
+          text: '-1', sub: 'ROOF', color: '#ff5d7a', until: this.t + 1.2, size: 84 }); // polish33: named lives loss
         this.beep(140, 0.22);
         Object.assign(c, this.spawnComet(140 + this.rng() * (W - 280)));
         if (this.lastWave === BOSS_WAVE) c.hazard = true;
@@ -959,7 +959,7 @@ export class HeadbuttComet60 {
       scrim.addColorStop(0, 'rgba(2,0,18,.90)');
       scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 330); // polish30: stack simplified, scrim ends under CTA
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 388); // polish33: scrim extends under the one-line loop, still clear of the cat's face
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
@@ -1036,40 +1036,61 @@ export class HeadbuttComet60 {
       ctx.fillRect(54, 104, 240, 10);
       ctx.fillStyle = low ? '#ffffff' : '#ff2f96';
       ctx.fillRect(54, 104, 240 * remain / RUN_SECONDS, 10);
-      this.panel(ctx, 16, 130, 316, 368, 'rgba(3,0,18,.97)');
+      this.panel(ctx, 16, 130, 316, 384, 'rgba(3,0,18,.97)');
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.65)';
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(16, 130, 316, 368, 20); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(16, 130, 316, 384, 20); ctx.stroke();
       const sx = 174;
-      // Polish25 WAVE glyph fix (gate28: 5/6 garbled 5/5, 5/8,
-      // 6/8): slash deleted — WAVE 5 OF 6, auto-fit to the sign.
-      {
-        const waveStr = `WAVE ${wave} OF 6`;
-        let waveSize = 60;
-        ctx.font = `900 ${waveSize}px Arial, sans-serif`;
-        while (ctx.measureText(waveStr).width > 288 && waveSize > 40) {
-          waveSize -= 2; ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+      // Polish33 (gate42: "WAVE 5/6 OF 8" misread in 15/32 calls —
+      // the denominator 6 glyph merges into 8 at 384): the OF-6
+      // text is DELETED. "WAVE 5" alone at 68px (isolated numeral,
+      // nothing to merge with) over SIX progress pips — filled =
+      // wave reached, the last pip ringed red as the boss ahead;
+      // wave 6 fills all six red. Total + progression read as a
+      // picture, no 6-glyph pair anywhere in the sign.
+      this.text(ctx, `WAVE ${wave}`, sx, 168, 68,
+        boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 2);
+      for (let i = 0; i < WAVES; i++) {
+        const px2 = sx - 95 + i * 38, last = i === WAVES - 1;
+        ctx.beginPath(); ctx.arc(px2, 208, last ? 14 : 12, 0, 7);
+        if (i < wave) {
+          ctx.fillStyle = boss || last ? '#ff5d7a' : '#4df7ff';
+          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
+          ctx.fillStyle = 'rgba(255,255,255,.9)';
+          ctx.beginPath(); ctx.arc(px2 - 4, 204, 4, 0, 7); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(140,240,255,.14)'; ctx.fill();
+          ctx.strokeStyle = last ? '#ff5d7a' : 'rgba(140,240,255,.55)';
+          ctx.lineWidth = last ? 4 : 3; ctx.stroke();
         }
-        this.text(ctx, waveStr, sx, 170, waveSize,
-          boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 1);
       }
       {
         const nameStr = WAVE_NAMES[wave - 1];
-        let nameSize = boss ? 44 : 46;
+        let nameSize = boss ? 42 : 44;
         ctx.font = `900 ${nameSize}px Arial, sans-serif`;
         while (ctx.measureText(nameStr).width + nameStr.length > 288 && nameSize > 32) {
           nameSize -= 2; ctx.font = `900 ${nameSize}px Arial, sans-serif`;
         }
-        this.text(ctx, nameStr, sx, 216, nameSize,
+        this.text(ctx, nameStr, sx, 244, nameSize,
           boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
       }
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 242); ctx.lineTo(304, 242); ctx.stroke();
-      this.text(ctx, 'SCORE', sx, 270, 50, '#9fd8ff', 'center', 4, true, 6);
-      this.text(ctx, `${this.score}`, sx, 326, 90, '#ffffff', 'center', 6, true, 2);
-      this.text(ctx, 'BUILDINGS', sx, 382, 48, '#ffd76a', 'center', 4, true, 2);
-      this.text(ctx, `${standing}/24`, sx, 444, 84,
+      ctx.beginPath(); ctx.moveTo(44, 270); ctx.lineTo(304, 270); ctx.stroke();
+      this.text(ctx, 'SCORE', sx, 296, 46, '#9fd8ff', 'center', 4, true, 6);
+      this.text(ctx, `${this.score}`, sx, 348, 84, '#ffffff', 'center', 6, true, 2);
+      this.text(ctx, 'BUILDINGS', sx, 400, 46, '#ffd76a', 'center', 4, true, 2);
+      this.text(ctx, `${standing}/24`, sx, 452, 78,
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 8, true, 6);
+      // Polish33 lives picture (gate42 ahmad hearts / brew danger-
+      // lives read): 24 roof segments under the count, lit gold =
+      // standing, dark red = smashed — 19/24 vs 11/24 proportion
+      // reads at thumb size without reading the digits.
+      for (let i = 0; i < 24; i++) {
+        const bx2 = 36 + i * 11.6;
+        ctx.fillStyle = i < standing ? '#ffd76a' : 'rgba(255,93,122,.30)';
+        if (i < standing) { ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 6; }
+        ctx.beginPath(); ctx.roundRect(bx2, 488, 9, 14, 3); ctx.fill(); ctx.shadowBlur = 0;
+      }
     }
     // Polish19 (gate22 fix 1): the old WAVE 6 top banner is gone
     // — the judge misread it ("A WAVE IS COMING / SAVE 0") and
@@ -1091,7 +1112,7 @@ export class HeadbuttComet60 {
         // at (p.x, p.y), clear of comet/cat/sign. The +25 at 88px
         // cannot misread as +30/+35/+38/+40 at thumb size.
         const lines = p.text.split('\n');
-        const sizes = lines.map((_, i) => i === 0 ? p.size : Math.round(p.size * 1.57));
+        const sizes = lines.map((_, i) => i === 0 ? p.size : i === 1 ? Math.round(p.size * 1.57) : Math.round(p.size * 0.72)); // polish33: COMBO third line
         ctx.font = `900 ${sizes[0]}px Arial, sans-serif`;
         const w = Math.max(...lines.map((ln, i) => {
           ctx.font = `900 ${sizes[i]}px Arial, sans-serif`;
@@ -1106,12 +1127,14 @@ export class HeadbuttComet60 {
         let ly = p.y - h / 2 + 17;
         lines.forEach((ln, i) => {
           ly += sizes[i] / 2;
-          this.text(ctx, ln, p.x, ly, sizes[i], i === 0 ? p.color : '#ffffff',
+          this.text(ctx, ln, p.x, ly, sizes[i], i === 0 ? p.color : i === 1 ? '#ffffff' : '#aefcff',
             'center', 10, true, 2, 9);
           ly += sizes[i] / 2;
         });
       } else {
         this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
+        if (p.sub) this.text(ctx, p.sub, p.x + p.size * 0.43, p.y + p.size * 0.64,
+          Math.round(p.size * 0.36), '#ffffff', 'center', 10, true, 3); // polish33: ROOF under -1
       }
     }
     if (this.mode === 'title') {
@@ -1142,7 +1165,12 @@ export class HeadbuttComet60 {
       // the strip removal): ONE 60s token inside the existing PLAY
       // rank — no strip, no bar, no new rank on the cover.
       this.text(ctx, '▶ PLAY 60s — SPACE / DRAG', 294, 277, 35, '#2a1500', 'center', 0, true, 0, 40);
-      // Polish30: variety strip removed (gate35) — gold PLAY is the cover's last rank.
+      // Polish33 (gate42 brew/ahmad/kiencx: rival covers state the
+      // whole loop in one line — hold/release, steal/hide, dodge/eat;
+      // ours only stated the cost): ONE plain loop line under the
+      // CTA, no strip/bar/segments — player verb -> goal, while the
+      // gold hook above keeps the miss cost. Navy cover unchanged.
+      this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 36, 352, 29, '#aefcff', 'left', 8, true, 1);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
@@ -1187,7 +1215,7 @@ export class HeadbuttComet60 {
       // 23/24), the 24 house icons under it showing saved vs
       // smashed as a picture, SCORE/PERFECTS secondary, BEST a
       // round 2000 (1800 read as 1860 nine times).
-      this.text(ctx, 'GAME OVER', cx, 92, 34, '#ffffff', 'center', 6, true, 5);
+      this.text(ctx, 'GAME OVER', cx, 90, 36, '#ffffff', 'center', 6, true, 5); // polish33: clear air over SAVED (gate42 covered-label misread)
       this.text(ctx, `${standing}/24 ${this.won ? 'SAVED!' : 'LEFT'}`, cx, 156, 84,
         this.won ? '#5dff9d' : '#ff5d7a', 'center', 8, true, 2);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
@@ -1238,16 +1266,27 @@ export class HeadbuttComet60 {
       while (ctx.measureText(perfStr).width + perfStr.length * 2 > 512 && perfSize > 30) {
         perfSize -= 2; ctx.font = `900 ${perfSize}px Arial, sans-serif`;
       }
-      this.text(ctx, perfStr, cx, 400, perfSize, '#ffe45e', 'center', 5, true, 2, 20);
-      this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
-        cx, 442, 34, '#ffd76a', 'center', 4, true, 2);
+      this.text(ctx, perfStr, cx, 390, perfSize, '#ffe45e', 'center', 5, true, 2, 20);
+      // Polish33 reward depth (gate42 ahmad rank ribbon / brew
+      // fuller game-over stats): the small stars-rank line becomes
+      // TWO stat chips — stars + RANK grade, and the run's best
+      // COMBO streak (real bestCombo; staged \u00d79 traces to the
+      // late shot's streak) — same row, bigger, no new panel.
+      for (const [chipX, chipText, chipCol, chipSize] of [
+        [44, `${'\u2605'.repeat(earned)}${'\u2606'.repeat(3 - earned)} RANK ${grade}`, '#ffd76a', 33],
+        [316, `COMBO \u00d7${this.bestCombo}`, '#aefcff', 38]]) {
+        ctx.fillStyle = 'rgba(3,0,18,.72)';
+        ctx.beginPath(); ctx.roundRect(chipX, 414, 256, 48, 24); ctx.fill();
+        ctx.strokeStyle = chipCol; ctx.lineWidth = 3; ctx.stroke();
+        this.text(ctx, chipText, chipX + 128, 439, chipSize, chipCol, 'center', 6, true, 1);
+      }
       // Giant restart pill — the cover CTA's class, unmissable.
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
-      this.pill(ctx, cx - 230, 462, 460, 80, 'rgba(255,36,146,1)');
+      this.pill(ctx, cx - 230, 470, 460, 76, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(cx - 230, 462, 460, 80, 40); ctx.stroke();
-      this.text(ctx, '▶ PLAY AGAIN', cx, 503, 52, '#ffffff', 'center', 5, true, 2);
+      ctx.beginPath(); ctx.roundRect(cx - 230, 470, 460, 76, 38); ctx.stroke();
+      this.text(ctx, '▶ PLAY AGAIN', cx, 509, 52, '#ffffff', 'center', 5, true, 2);
     }
     // Priced options as ONE clean bar in REAL play — spark bank
     // first, then the three priced buys; affordable buys glow

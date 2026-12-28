@@ -7,7 +7,8 @@
 Slide a giant neon cat along the rooftops with **◀ ▶** (or drag) and headbutt
 the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
-(stacked giant **PERFECT! / +25** pill + rebound trajectory arc at the
+(stacked giant **PERFECT! / +25 / COMBO ×6** pill — the live perfect
+streak inside the reward — + rebound trajectory arc at the
 contact point, the giant warm comet visibly splitting into two smooth halves
 on the crown, both halves flying apart; in play the whole cat leaps off a
 neon rooftop ledge under giant comets, then braces low and gritted grounded
@@ -16,11 +17,14 @@ under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
-cracked, smoking and glowing. The clock is its own giant **solid-white timer pill** (clock face +
+cracked, smoking and glowing (a giant red **-1 ROOF** names the loss).
+The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
-run in giant labeled blocks (every state label and number enlarged,
-PERFECT pill and red -1 bigger still) — **WAVE 5 OF 6 ROOF RAIN**, **SCORE 940** and
-**BUILDINGS 19/24** — nothing else competing with the action. Comets are
+run in giant labeled blocks — **WAVE 5** over six progress pips (the
+last ringed red for the boss ahead; no denominator glyph to misread),
+**ROOF RAIN**, **SCORE 940** and **BUILDINGS 19/24** over a 24-segment
+roof bar (lit = standing, dark red = smashed) — nothing else
+competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
 MOTHER COMET burns deeper red), giant in frame with thick trajectory
 arcs, so the hazard separates from the pink cat and reads instantly.
@@ -30,7 +34,8 @@ trajectory arc into an impact star), so player → comet → building
 reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6, the sign turning red **WAVE 6 OF 6**, hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6, the sign turning red **WAVE 6** with all six
+pips lit, hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -42,13 +47,16 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant spelled-out **`★ TWELVE PERFECTS ★`** line (value in words, no digit pair to misread) and your persistent **★ BEST 2,000**
-score giant on a glossy gold pill (★ NEW BEST when you beat it), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**SCORE**, a giant spelled-out **`★ TWELVE PERFECTS ★`** line (value in words, no digit pair to misread), your persistent **★ BEST 2,000**
+score giant on a glossy gold pill (★ NEW BEST when you beat it), twin
+stat chips (**★★☆ RANK B** and the run's best **COMBO ×9**), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
 gold **▶ PLAY 60s — SPACE / DRAG** button carries the 60-second token, start + move under the glossy
-title and plain gold hook line — nothing else in the stack — the giant cat leaping into the headbutt at full size, the
+title and plain gold hook line, one plain loop line under it
+(**SLIDE → HEADBUTT → SAVE ROOFS** — the whole loop in one glance,
+no strip or segments), the giant cat leaping into the headbutt at full size, the
 glossy cratered comet splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
