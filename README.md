@@ -9,7 +9,9 @@ the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+25)**
 (stacked giant **PERFECT! / +25** pill + rebound trajectory arc at the
 contact point, the giant warm comet visibly splitting into two smooth halves
-on the crown, both halves flying apart; the cat leaps into the headbutt, braces low and gritted
+on the crown, both halves flying apart; in play the whole cat slides grounded
+along a neon rooftop ledge under giant comets — a wide gameplay shot unlike
+the cover's leaping close-up — braces low and gritted on the same ledge
 under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit

@@ -124,25 +124,32 @@ export class HeadbuttComet60 {
       // second comet streaking down at the right edge. Zero
       // collisions at 384; pose/height/position all differ from
       // late's low braced cat at x745.
-      this.catX = 545; this.combo = 6; this.lastWave = 5; this.squash = 0.15;
+      // Polish27 (gate30 residual: "gameplay frames are nearly
+      // identical to the title art", "cat is cut off at the bottom
+      // edge", "cat and comet are tiny", "comet barely visible in
+      // the in-game shots"): play/late become a WIDE grounded
+      // gameplay shot, deliberately unlike the cover close-up —
+      // the WHOLE cat (ears, body, both paws, tail) stands/slides
+      // on the rooftop ledge (display 144, dy -16: ears y~248,
+      // paw bottoms y~593, body base y604 on the y600 ledge,
+      // nothing cropped by the frame bottom), and every comet is
+      // GIANT (play main r110 + hazard r72; late boss r114 +
+      // regulars r76/r72). Cover/sign/timer/BEST/PERFECTS/
+      // coherence/shader/difficulty untouched.
+      this.catX = 555; this.combo = 6; this.lastWave = 5; this.squash = 0.15;
       this.message = ''; this.messageUntil = 0; // PERFECT pill is the play thumb's only label
       for (const sx of [60, 185, 300, 745, 865]) smashNearest(this.city, sx);
-      // Polish23 (gate26): hazard GIANT in the thumb — main comet
-      // r92 splitting on the crown, second comet r56 falling at
-      // the right with a thick arc onto its outlined building.
-      // Polish24 (gate27 "cat tiny in the corner"): staged cat display
-      // 128 -> 152 (tail x341 clear of sign ending x332, head to x697).
       this.comets = [
-        { x: 565, y: 140, vx: 180, vy: -520, r: 92, trailFloor: 212, showArc: true, split: true },
-        { x: 902, y: 382, vx: 24, vy: 400, r: 56, targetRoof: true, arcFloor: 532, streak: true, hazard: true }];
-      this.burst = { x: 545, y: 208, until: 1e9, big: true };
-      this.popups = [{ x: 828, y: 168, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 52, pill: true }];
+        { x: 570, y: 202, vx: 180, vy: -520, r: 110, trailFloor: 330, showArc: true, split: true },
+        { x: 908, y: 395, vx: 24, vy: 400, r: 72, targetRoof: true, arcFloor: 540, streak: true, hazard: true }];
+      this.burst = { x: 555, y: 312, until: 1e9, big: true };
+      this.popups = [{ x: 842, y: 168, text: 'PERFECT!\n+25', color: '#ffe45e', until: 1e9, size: 52, pill: true }];
       this.sparks = []; // polish18: no extra orb competing with the two comets
       // Gold impact sparks spraying off the crown contact.
       this.particles = [];
       for (let i = 0; i < 18; i++) {
-        const a = -2.6 + i * 0.31, d = 84 + (i % 4) * 24;
-        this.particles.push({ x: 545 + Math.cos(a) * d, y: 204 + Math.sin(a) * d * 0.55,
+        const a = -2.6 + i * 0.31, d = 96 + (i % 4) * 26;
+        this.particles.push({ x: 555 + Math.cos(a) * d, y: 308 + Math.sin(a) * d * 0.55,
           vx: 0, vy: 0, life: 0.55, color: i % 3 ? '#ffe45e' : '#ffffff', r: 3 + (i % 3) });
       }
     } else if (kind === 'late') {
@@ -165,7 +172,7 @@ export class HeadbuttComet60 {
       // flattened, gritted teeth, under the giant splitting
       // MOTHER COMET; both regulars streak in with motion lines,
       // debris flies off the collapsing tower, red boss wash.
-      this.catX = 740; this.combo = 9; this.lastWave = 6; this.squash = 1;
+      this.catX = 715; this.combo = 9; this.lastWave = 6; this.squash = 1; // polish27: whole braced cat grounded on the ledge (dy -16)
       this.message = 'WAVE 6 · MOTHER COMET — 3 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 500])
         smashNearest(this.city, sx);
@@ -175,14 +182,15 @@ export class HeadbuttComet60 {
       const falling = this.city.filter(b => !b.standing)
         .sort((a, b) => Math.abs(a.x + a.w / 2 - 448) - Math.abs(b.x + b.w / 2 - 448))[0];
       if (falling) falling.collapsing = 0.55;
-      // Polish23 (gate26): hazard GIANT — boss r96 splitting on
-      // the crown, both regulars r58/r56 streaking in with thick
-      // arcs onto outlined buildings.
+      // Polish27 (gate30): hazard GIANT in the thumb — boss r114
+      // splitting on the grounded cat's crown, both regulars
+      // r76/r72 streaking in with thick arcs onto outlined
+      // buildings; no comet hides behind the sign or the cat.
       this.comets = [
-        { x: 755, y: 208, vx: 150, vy: -500, r: 96, trailFloor: 288, hazard: true, boss: true, showArc: true, split: true },
-        { x: 458, y: 212, vx: 20, vy: 420, r: 58, hazard: true, targetRoof: true, arcFloor: 356, streak: true },
-        { x: 938, y: 326, vx: -55, vy: 430, r: 54, hazard: true, targetRoof: true, arcFloor: 470, streak: true }];
-      this.burst = { x: 740, y: 286, until: 1e9, big: true };
+        { x: 730, y: 210, vx: 150, vy: -500, r: 114, trailFloor: 340, hazard: true, boss: true, showArc: true, split: true },
+        { x: 462, y: 262, vx: 20, vy: 420, r: 76, hazard: true, targetRoof: true, arcFloor: 356, streak: true },
+        { x: 932, y: 392, vx: -55, vy: 430, r: 72, hazard: true, targetRoof: true, arcFloor: 540, streak: true }];
+      this.burst = { x: 715, y: 322, until: 1e9, big: true };
       // Polish15 (gate18 fix 5): failure visual BIGGER, not a pill —
       // one giant red -1 numeral pinned to the mid-collapse tower
       // (no backing pill to misread as a badge, no other popup in
@@ -194,8 +202,8 @@ export class HeadbuttComet60 {
       // so late reads as damage/fire, not a recoloured play frame.
       this.particles = [];
       for (let i = 0; i < 22; i++) {
-        const a = i * 2.39996, d = 86 + (i % 5) * 22;
-        this.particles.push({ x: 755 + Math.cos(a) * d, y: 272 + Math.sin(a) * d * 0.62,
+        const a = i * 2.39996, d = 104 + (i % 5) * 24;
+        this.particles.push({ x: 730 + Math.cos(a) * d, y: 312 + Math.sin(a) * d * 0.62,
           vx: 0, vy: 0, life: 0.55, color: i % 3 ? '#ffb02a' : '#ff5d7a', r: 3 + (i % 4) });
         this.particles.push({ x: 420 + (i % 7) * 16, y: 452 - (i % 4) * 26,
           vx: 0, vy: 0, life: 0.5, color: i % 2 ? '#ff7a3c' : '#ffe45e', r: 3 + (i % 3) });
@@ -209,8 +217,8 @@ export class HeadbuttComet60 {
         this.debris.push({ x: 448 + Math.cos(a) * (40 + (i % 4) * 26),
           y: 430 + Math.sin(a) * (30 + (i % 3) * 30), vx: 0, vy: 0,
           rot: a, vr: 0, w: 12 + (i % 4) * 6, life: 1 });
-        this.debris.push({ x: 740 + Math.cos(a) * (104 + (i % 3) * 30),
-          y: 286 + Math.sin(a) * 64, vx: 0, vy: 0,
+        this.debris.push({ x: 715 + Math.cos(a) * (122 + (i % 3) * 30),
+          y: 322 + Math.sin(a) * 64, vx: 0, vy: 0,
           rot: a * 1.7, vr: 0, w: 9 + (i % 3) * 5, life: 1 });
       }
     } else if (kind === 'end') {
@@ -704,10 +712,40 @@ export class HeadbuttComet60 {
     // the moments. Play leaps high (dy -118), late braces low
     // (dy -52, squashed), end celebrates bigger beside the panel.
     // Real play braces at contact squash; cover pose unchanged.
+    // Polish27 (gate30): gameplay poses are GROUNDED and unlike
+    // the cover leap close-up — play slides along the rooftop
+    // ledge (paws planted, horizontal slide streaks), late braces
+    // on the same ledge under the boss. Cover leap / end
+    // celebrate unchanged.
     const pose = this.mode === 'over' ? 'celebrate'
-      : this.mode === 'title' || this.shot === 'play' ? 'leap' // polish24: cover leaps too
+      : this.mode === 'title' ? 'leap' // polish24: cover leaps
       : this.shot === 'late' || (this.mode === 'playing' && this.squash > 0.6) ? 'brace'
       : 'normal';
+    if (this.mode === 'playing' || this.mode === 'paused') {
+      // Rooftop ledge the cat actually stands/slides on: a dark
+      // parapet slab with a cyan top edge across the frame bottom,
+      // so the whole cat (paws + body base) reads grounded on a
+      // roofline instead of cropped by the frame edge (gate30).
+      // Real play too — visual only, headHalf/radii/difficulty
+      // unchanged. Cover/end keep their framing (no ledge).
+      ctx.fillStyle = '#0a0424'; ctx.fillRect(0, 600, W, 40);
+      ctx.fillStyle = 'rgba(90,40,160,.55)'; ctx.fillRect(0, 608, W, 32);
+      ctx.fillStyle = '#37f4ff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+      ctx.fillRect(0, 598, W, 6); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ff4fd8'; ctx.fillRect(0, 610, W, 3);
+      ctx.fillStyle = 'rgba(174,252,255,.5)';
+      for (let x = 24; x < W; x += 64) ctx.fillRect(x, 620, 26, 5); // parapet ticks
+    }
+    if (this.shot === 'play') {
+      // Horizontal slide streaks trailing the cat along the ledge:
+      // the slide verb in a still, distinct from the cover leap.
+      ctx.strokeStyle = 'rgba(174,252,255,.95)'; ctx.lineCap = 'round';
+      for (const [sy, len, wdt] of [[500, 72, 8], [540, 96, 9], [578, 82, 8]]) {
+        ctx.lineWidth = wdt;
+        ctx.beginPath(); ctx.moveTo(this.catX - 215, sy);
+        ctx.lineTo(this.catX - 215 + len, sy); ctx.stroke();
+      }
+    }
     if (pose === 'leap') {
       // Speed lines streaming under the airborne cat + rooftop
       // shadow far below: the jump reads in a still. Polish24:
@@ -730,14 +768,13 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.translate(this.catX, 612); ctx.scale(1.10, 1.10); ctx.translate(-this.catX, -612);
     }
     drawCat(ctx, this.catX,
-      this.mode === 'title' ? 205 : this.mode === 'over' ? 150 : staged ? 152 : this.headHalf, t,
+      this.mode === 'title' ? 205 : this.mode === 'over' ? 150 : staged ? 144 : this.headHalf, t,
       this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0,
       this.mode === 'title' ? 64 : 0,
       this.mode === 'title' ? -24
         : this.mode === 'over' ? -70
-        : this.shot === 'play' ? -118
-        : this.shot === 'late' ? -52
-        : staged ? -80 : 0,
+        : staged ? -16 // polish27: whole cat grounded on the y600 ledge, base y604
+        : 0,
       pose);
     if (this.mode === 'title') ctx.restore();
     // Impact burst OVER the crown (under the comet core): the shockwave
