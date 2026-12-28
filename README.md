@@ -41,13 +41,14 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant simple **`12 PERFECTS`** line and your persistent **★ BEST 2,000**
+**SCORE**, a giant spaced **`PERFECT × 12`** line and your persistent **★ BEST 2,000**
 score giant on a glossy gold pill (★ NEW BEST when you beat it), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
-**SPACE / DRAG — 60s** pill carries start + move under the glossy
-title, the giant cat leaping into the headbutt at full size, the
+gold **▶ PLAY — SPACE / DRAG** button carries start + move under the glossy
+title and hook bar, over a **60s • 6 WAVES • BOSS • SHOP • ★ RANKS**
+variety strip, the giant cat leaping into the headbutt at full size, the
 cratered comet splitting with flame tongues on its crown ring; edge
 headbutts aim the rebound.
 
