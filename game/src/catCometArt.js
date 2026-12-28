@@ -90,15 +90,15 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
   }
   // Head: bright filled fur — warm comet light from above, violet depth below.
   const g = ctx.createLinearGradient(0, top - 10, 0, cy + 110);
-  g.addColorStop(0, '#d65cff'); g.addColorStop(0.38, '#9b30ff'); g.addColorStop(1, '#641ec0'); // polish14 saturation
+  g.addColorStop(0, '#c44dff'); g.addColorStop(0.38, '#8b2be2'); g.addColorStop(1, '#5518a8');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.ellipse(0, cy, hw, ry - squash * 8, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 22; ctx.stroke();
   ctx.shadowBlur = 0;
   // Painted rim light: a hot pink edge down the comet-facing right side
   // of the head + ear, so the silhouette separates from the dark towers.
-  ctx.strokeStyle = 'rgba(255,79,216,1)'; ctx.lineWidth = 9; // polish14 rim-light push ctx.lineCap = 'round';
-  ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 24;
+  ctx.strokeStyle = 'rgba(255,79,216,.9)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 16;
   ctx.beginPath(); ctx.ellipse(0, cy, hw - 3, ry - 3 - squash * 8, 0, -1.15, 0.75); ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(hw * 0.98, top - 78); ctx.lineTo(hw * 0.82, top + 34); ctx.stroke();
@@ -282,8 +282,8 @@ export function drawComet(ctx, c, t) {
   // the plain orange balls read as decoration. Ordinary comets keep
   // no ring (polish6 clutter call still stands for them).
   if (c.hazard) {
-    const rr = c.r + 20;
-    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 10; // polish14: hazard = large shape ctx.lineCap = 'round';
+    const rr = c.r + 17;
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 8; ctx.lineCap = 'round';
     ctx.setLineDash([16, 11]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
     ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
     ctx.setLineDash([]);
@@ -291,7 +291,7 @@ export function drawComet(ctx, c, t) {
       const a = i * Math.PI / 2 + Math.PI / 4;
       ctx.beginPath();
       ctx.moveTo(c.x + Math.cos(a) * (rr + 4), c.y + Math.sin(a) * (rr + 4));
-      ctx.lineTo(c.x + Math.cos(a) * (rr + 22), c.y + Math.sin(a) * (rr + 22));
+      ctx.lineTo(c.x + Math.cos(a) * (rr + 18), c.y + Math.sin(a) * (rr + 18));
       ctx.stroke();
     }
     ctx.shadowBlur = 0;

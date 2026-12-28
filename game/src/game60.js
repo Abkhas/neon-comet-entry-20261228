@@ -1,7 +1,7 @@
 import { W, H, RUN_SECONDS, WAVES, COMETS_BY_WAVE, SCORE_BOUNCE, SCORE_PERFECT, SCORE_SPARK,
   SPARKS_PER_WAVE, PRICE_PATCH, PRICE_WIDER, PRICE_SLOW, WAVE_NAMES, BOSS_WAVE, BOSS_RADIUS,
   waveOf, speedFactor, makeRng } from './config60.js';
-import { buildCity, drawCity, standingCount, patchedCount, smashNearest, patchRoofs } from './city24.js';
+import { buildCity, drawCity, standingCount, smashNearest, patchRoofs } from './city24.js';
 import { drawCat, drawComet, drawStarburst, drawSpark, HEAD_TOP } from './catCometArt.js';
 import { ShaderPost } from './shaderPost.js';
 
@@ -30,7 +30,7 @@ export class HeadbuttComet60 {
     // Polish13: smaller cat in play/late thumbs (gate16 fix 3) —
     // comet + hazard + target building become the large shapes;
     // cover giant (248) unchanged.
-    this.catX = 618; this.headHalf = 106; // polish14: 118->106, comet/hazard are the large shapes this.squash = 0.85; this.shake = 0;
+    this.catX = 618; this.headHalf = 118; this.squash = 0.85; this.shake = 0;
     this.slowUntil = -1; this.wider = false; this.lastWave = 1;
     // Attract pose (polish8, one subject): giant cat lower-right, ONE huge
     // comet (r72) in contact with its crown ring, fat dotted trail running
@@ -97,8 +97,10 @@ export class HeadbuttComet60 {
       this.message = 'WAVE 5 · ROOF RAIN — 2 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 185, 300, 745, 865]) smashNearest(this.city, sx);
       this.comets = [
-        { x: 432, y: 280, vx: 235, vy: -540, r: 58, trailFloor: 342, showArc: true },
-        { x: 924, y: 222, vx: -45, vy: 400, r: 50, targetRoof: true, arcFloor: 424 }];
+        { x: 432, y: 282, vx: 235, vy: -540, r: 52, trailFloor: 340, showArc: true },
+        // Polish15 (gate18 fix 3): falling comet lowered/inset so its
+        // trail dots and core sit fully inside the thumb crop band.
+        { x: 912, y: 252, vx: -45, vy: 400, r: 44, targetRoof: true, arcFloor: 424 }];
       this.burst = { x: 424, y: HEAD_TOP + 4, until: 1e9, big: true };
       this.popups = [{ x: 540, y: 232, text: 'PERFECT +25', color: '#ffe45e', until: 1e9, size: 46, pill: true }];
       this.sparks = [{ x: 628, y: 392, phase: 1, taken: false }];
@@ -117,7 +119,7 @@ export class HeadbuttComet60 {
       // shearing roof, debris), the other falling at the right edge,
       // and a giant red WAVE 6 — MOTHER COMET banner across the top of
       // the crop band (drawHud). Hazard rings kept (polish10).
-      this.catX = 740; this.combo = 9; this.lastWave = 6; this.squash = 0.7;
+      this.catX = 716; this.combo = 9; this.lastWave = 6; this.squash = 0.7;
       this.message = 'WAVE 6 · MOTHER COMET — 3 COMETS'; this.messageUntil = 1e9;
       for (const sx of [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 500])
         smashNearest(this.city, sx);
@@ -128,16 +130,17 @@ export class HeadbuttComet60 {
         .sort((a, b) => Math.abs(a.x + a.w / 2 - 448) - Math.abs(b.x + b.w / 2 - 448))[0];
       if (falling) falling.collapsing = 0.55;
       this.comets = [
-        { x: 748, y: 270, vx: 150, vy: -500, r: 68, trailFloor: 344, hazard: true, showArc: true },
-        { x: 452, y: 220, vx: 20, vy: 420, r: 48, hazard: true, targetRoof: true, arcFloor: 336 },
-        { x: 944, y: 242, vx: -55, vy: 430, r: 48, hazard: true, targetRoof: true, arcFloor: 436 }];
-      this.burst = { x: 740, y: HEAD_TOP + 4, until: 1e9, big: true };
-      // Polish14 (gate17 fix 4): the failure state IN FRAME — a giant
-      // red -1 BUILDING pill pinned to the mid-collapse tower, so the
-      // cost of a miss decodes without the cover tagline (mellow2:
-      // failure was "only the counter").
-      this.popups = [{ x: 336, y: 452, text: '-1 BUILDING', color: '#ffffff',
-        until: 1e9, size: 38, pill: true, fill: 'rgba(140,4,40,.96)', rim: '#ff5d7a' }];
+        { x: 724, y: 274, vx: 150, vy: -500, r: 60, trailFloor: 342, hazard: true, showArc: true },
+        { x: 452, y: 226, vx: 20, vy: 420, r: 42, hazard: true, targetRoof: true, arcFloor: 336 },
+        // Polish15 (gate18 fix 3): right regular inset so its hazard
+        // ring + ticks clear the frame edge in the thumb.
+        { x: 908, y: 262, vx: -55, vy: 430, r: 42, hazard: true, targetRoof: true, arcFloor: 436 }];
+      this.burst = { x: 716, y: HEAD_TOP + 4, until: 1e9, big: true };
+      // Polish15 (gate18 fix 5): failure visual BIGGER, not a pill —
+      // one giant red -1 numeral pinned to the mid-collapse tower
+      // (no backing pill to misread as a badge, no other popup in
+      // frame; the WAVE banner is the frame's only pill).
+      this.popups = [{ x: 352, y: 398, text: '-1', color: '#ff5d7a', until: 1e9, size: 118 }];
       this.sparks = [{ x: 574, y: 404, phase: 4, taken: false }];
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 55;
@@ -146,12 +149,20 @@ export class HeadbuttComet60 {
       // Polish13 (gate16 fix 1): the SAME run as the late shot — 13
       // smashed = 11/24 standing at 6s, then two PATCH ROOF buys
       // (+3 +3, green repair plates on those buildings) lift it to
-      // 17/24. The end pill spells it out: 17 = 11 + 6 PATCHED.
+      // 17/24. Polish15 (gate18 fix 2): the end pill is ONE plain
+      // count, 17 OF 24 STANDING — no patched number beside it for
+      // the thumb judge to merge into a 37; the green plates in the
+      // city carry the patch story visually.
       for (const sx of [60, 140, 220, 300, 380, 460, 540, 620, 700, 780, 860, 940, 500])
         smashNearest(this.city, sx);
       patchRoofs(this.city, 3); patchRoofs(this.city, 3);
-      this.catX = 512; this.comets = [{ x: 150, y: 110, vx: 120, vy: -80, r: 26 }];
-      this.sparks = []; this.popups = []; this.burst = null;
+      // Polish15 (gate18 fix 4): cat stands BESIDE the solid end
+      // panel (right, whole face inside the crop band), comet in
+      // contact with its crown — no face sliced by panel or thumb.
+      this.catX = 758; this.squash = 0.7;
+      this.comets = [{ x: 758, y: 202, vx: 120, vy: -80, r: 38, trailFloor: 318, noArc: true }];
+      this.sparks = []; this.popups = [];
+      this.burst = { x: 758, y: HEAD_TOP - 14, until: 1e9, big: false };
       this.won = true;
     }
     this.t = 2.4;
@@ -225,7 +236,7 @@ export class HeadbuttComet60 {
       this.bank -= price; patchRoofs(this.city, 3); this.say('PATCH ROOF +3 BUILDINGS');
     } else if (kind === 'wider') {
       if (this.wider) { this.say('HEAD ALREADY WIDER'); return; }
-      this.bank -= price; this.wider = true; this.headHalf = 140; this.say('WIDER HEAD!');
+      this.bank -= price; this.wider = true; this.headHalf = 152; this.say('WIDER HEAD!');
     } else { this.bank -= price; this.slowUntil = this.elapsed + 8; this.say('SLOW COMET 8s'); }
     this.beep(880, 0.08);
   }
@@ -320,9 +331,10 @@ export class HeadbuttComet60 {
         if (hit) hit.collapsing = 0.05; // tips mid-fall, then settles cracked
         this.misses++; this.combo = 0; this.shake = 1;
         this.spray(c.x, 548, 34, '#ff7a3c');
-        this.popups.push({ x: Math.min(W - 330, Math.max(30, c.x - 150)), y: 470,
-          text: '-1 BUILDING', color: '#ffffff', until: this.t + 1.2, size: 38,
-          pill: true, fill: 'rgba(140,4,40,.96)', rim: '#ff5d7a' });
+        // Polish15: the real miss popup is the same giant -1 numeral
+        // as the staged late shot — one building, one number, no pill.
+        this.popups.push({ x: Math.min(W - 150, Math.max(36, c.x - 48)), y: 452,
+          text: '-1', color: '#ff5d7a', until: this.t + 1.2, size: 84 });
         this.beep(140, 0.22);
         Object.assign(c, this.spawnComet(140 + this.rng() * (W - 280)));
         if (this.lastWave === BOSS_WAVE) c.hazard = true;
@@ -357,16 +369,14 @@ export class HeadbuttComet60 {
     } else {
       // Polish11 (gate14 fix 1): play/late/end sky lifted so the small
       // row thumbs read bright; still one night, comet stays focal.
-      // Polish14 (gate17 fix 1): play/late lifted another stop —
-      // ahmad1 called the small gameplay shots "darker".
-      sky.addColorStop(0, '#1a0870'); sky.addColorStop(0.45, '#3d1ca8');
-      sky.addColorStop(0.78, '#6d24b0'); sky.addColorStop(1, '#94207e');
+      sky.addColorStop(0, '#0e0450'); sky.addColorStop(0.45, '#2b1280');
+      sky.addColorStop(0.78, '#551b94'); sky.addColorStop(1, '#7c1a70');
     }
     ctx.fillStyle = sky; ctx.fillRect(-20, -20, W + 40, H + 40);
     const rng = makeRng(42);
     // Polish13 (gate16 fix 2): cover sky quieted — a third of the stars,
     // dimmer — so title + cat + comet are the only bright shapes.
-    const starN = this.mode === 'title' ? 42 : 76; // polish14: quieter play sky, comet is the subject
+    const starN = this.mode === 'title' ? 42 : 130;
     for (let i = 0; i < starN; i++) {
       const x = rng() * W, y = rng() * 380, r = rng() * 1.9 + 0.4;
       const a = (0.35 + 0.6 * Math.abs(Math.sin(t * 1.4 + i))) *
@@ -406,14 +416,14 @@ export class HeadbuttComet60 {
     // Third depth layer: a hazy far skyline silhouette behind the 24, so
     // the city sits in space instead of on a flat backdrop.
     const far = makeRng(7);
-    ctx.fillStyle = 'rgba(84,58,168,.50)';
+    ctx.fillStyle = 'rgba(58,38,130,.55)';
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210;
       ctx.fillRect(x, 606 - fh, 40 + far() * 34, fh);
     }
     ctx.fillStyle = 'rgba(120,90,220,.16)'; ctx.fillRect(0, 300, W, 306);
     // Drifting cloud bands + two slow searchlight beams sweeping the sky.
-    ctx.fillStyle = 'rgba(170,150,255,.07)';
+    ctx.fillStyle = 'rgba(150,130,255,.10)';
     for (let i = 0; i < 5; i++) {
       const cx = ((i * 263 + t * (6 + i * 2)) % (W + 320)) - 160, cy = 96 + i * 52;
       ctx.beginPath(); ctx.ellipse(cx, cy, 150, 17, 0, 0, 7); ctx.fill();
@@ -423,7 +433,7 @@ export class HeadbuttComet60 {
     for (const [bx, phase] of (this.mode === 'title' ? [] : [[150, 0], [880, 2.4]])) {
       const a = -Math.PI / 2 + Math.sin(t * 0.35 + phase) * 0.42;
       const beam = ctx.createLinearGradient(bx, 560, bx + Math.cos(a) * 560, 560 + Math.sin(a) * 560);
-      beam.addColorStop(0, 'rgba(140,240,255,.11)'); beam.addColorStop(1, 'rgba(140,240,255,0)');
+      beam.addColorStop(0, 'rgba(140,240,255,.20)'); beam.addColorStop(1, 'rgba(140,240,255,0)');
       ctx.fillStyle = beam; ctx.beginPath();
       ctx.moveTo(bx, 560);
       ctx.lineTo(bx + Math.cos(a - 0.055) * 580, 560 + Math.sin(a - 0.055) * 580);
@@ -461,8 +471,11 @@ export class HeadbuttComet60 {
     // Cover halo: one warm glow behind cat + comet so the single subject
     // lifts off the towers instead of reading flat (gate11 cover punch).
     if (this.mode === 'title') {
-      const halo = ctx.createRadialGradient(660, 410, 40, 660, 410, 430);
-      halo.addColorStop(0, 'rgba(255,150,70,.64)'); halo.addColorStop(0.55, 'rgba(255,60,170,.30)');
+      // Polish15 (gate18 fix 1): crown halo shrunk/dimmed so the
+      // comet glow stops blowing out the cat's face at thumb size;
+      // polish13's calmer cover balance restored.
+      const halo = ctx.createRadialGradient(660, 410, 40, 660, 410, 330);
+      halo.addColorStop(0, 'rgba(255,150,70,.32)'); halo.addColorStop(0.55, 'rgba(255,60,170,.14)');
       halo.addColorStop(1, 'rgba(255,60,170,0)');
       ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
     }
@@ -478,9 +491,10 @@ export class HeadbuttComet60 {
     // lower-third dominant with its whole face in frame (crown y400, chin
     // y596); end cat keeps its polish7 framing (+64); play cat rides the
     // lifted HEAD_TOP with its whole head inside the sheet crop band.
-    drawCat(ctx, this.catX, this.mode === 'title' ? 248 : this.headHalf, t,
+    drawCat(ctx, this.catX,
+      this.mode === 'title' ? 248 : this.mode === 'over' ? 104 : this.headHalf, t,
       this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0,
-      this.mode === 'title' ? 70 : this.mode === 'over' ? 64 : 0);
+      this.mode === 'title' ? 70 : this.mode === 'over' ? -18 : 0);
     // Impact burst OVER the crown (under the comet core): the shockwave
     // ring + rays at the contact point stay visible in the still, so the
     // headbutt moment reads instead of hiding behind the head.
@@ -564,46 +578,30 @@ export class HeadbuttComet60 {
       scrim.addColorStop(0.72, 'rgba(2,0,18,.55)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
       ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 330);
-      // Polish14 (gate17 fix 3): glossy contrast push — saturated
-      // cyan/magenta + hotter glow on the same dark backing, no new
-      // elements (ahmad2: "softer and lower-contrast" vs CLACK POT).
-      this.text(ctx, 'HEADBUTT', 36, 50, 88, '#00eaff', 'left', 24);
-      this.text(ctx, 'THE COMET', 36, 132, 88, '#ff4fd8', 'left', 24);
+      this.text(ctx, 'HEADBUTT', 36, 50, 88, '#4df7ff', 'left', 16);
+      this.text(ctx, 'THE COMET', 36, 132, 88, '#ff8ae8', 'left', 16);
       // ONE rule line on the whole cover: what a miss costs, plain words.
       this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 198, 30, '#ffe45e', 'left', 8, true);
     } else if (this.mode !== 'over') {
-      // CENTRE-BAND HUD SIGN (left), THUMB-SCALE. Polish13 (gate16
-      // fix 3): fewer, bigger numbers — the wave NAME line is dropped
-      // from the sign (wave 6 keeps its giant banner; PERFECT +25 is
-      // the play label), and the three numbers that must read at
-      // 256px grow: timer 82→92, score 68→76, buildings 58→64.
-      // WAVE n/6 stays as one small stacked label so named-wave
-      // progression is still in-shot. Near-opaque backing kept.
-      this.panel(ctx, 10, 100, 308, 276, 'rgba(3,0,18,.97)');
-      // Polish14 (gate17 fix 1): every number labelled at thumb size
-      // (kiarash1 rewarded the rival's labelled HUD) — TIME over the
-      // clock, SCORE / BUILDINGS STANDING enlarged below.
-      this.text(ctx, 'TIME', 92, 120, 22, '#aefcff', 'center', 8, true);
-      this.text(ctx, `${remain.toFixed(0)}s`, 92, 166, 76,
+      // CENTRE-BAND HUD SIGN (left), THUMB-SCALE. Polish15 (gate18
+      // fix 1): ALL small labels dropped — no TIME/SCORE/BUILDINGS/
+      // WAVE text, just three giant colour-coded numbers (cyan
+      // clock with its s, white score, gold buildings /24) that
+      // read alone at 384px; the cover rule + end pill name what
+      // they count. Sign inset from every thumb edge (x28, y118,
+      // gate18 fix 3) so nothing is clipped by the crop band.
+      this.panel(ctx, 28, 118, 260, 252, 'rgba(3,0,18,.97)');
+      this.text(ctx, `${remain.toFixed(0)}s`, 158, 168, 88,
         remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 18, true);
-      this.text(ctx, 'WAVE', 250, 126, 24, '#aefcff', 'center', 8, true);
-      this.text(ctx, `${wave}/6`, 250, 164, 42, '#ffffff', 'center', 10, true);
       // 60-second drain bar, inside the sign under the clock.
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(32, 200, 264, 10);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(52, 214, 212, 10);
       ctx.fillStyle = remain <= 10 ? '#ff5d7a' : '#37f4ff';
-      ctx.fillRect(32, 200, 264 * remain / RUN_SECONDS, 10);
-      // SCORE: short label + giant number, so 940 → 1320 progression
-      // reads across the play/late thumbs without squinting.
-      this.text(ctx, 'SCORE', 68, 244, 30, '#aefcff', 'center', 8, true);
-      this.text(ctx, `${this.score}`, 210, 246, 76, '#ffffff', 'center', 12, true);
+      ctx.fillRect(52, 214, 212 * remain / RUN_SECONDS, 10);
+      this.text(ctx, `${this.score}`, 158, 262, 76, '#ffffff', 'center', 12, true);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(32, 288); ctx.lineTo(296, 288); ctx.stroke();
-      // Never a bare number: the counter carries its /24 denominator
-      // and BUILDINGS STANDING label as one unit, in the crop band.
-      this.text(ctx, `${standing}/24`, 94, 332, 64,
+      ctx.beginPath(); ctx.moveTo(52, 300); ctx.lineTo(264, 300); ctx.stroke();
+      this.text(ctx, `${standing}/24`, 158, 338, 68,
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 18, true);
-      this.text(ctx, 'BUILDINGS', 248, 312, 26, '#ffe45e', 'center', 10, true);
-      this.text(ctx, 'STANDING', 248, 348, 26, '#ffffff', 'center', 10, true);
     }
     // Polish12 (gate15 fix 1): giant named-progression banner for the
     // boss wave, INSIDE the sheet crop band (y110–174, right of the
@@ -612,12 +610,14 @@ export class HeadbuttComet60 {
     // PERFECT +25 pill is the label — so the two thumbs differ at a
     // glance: gold success pill vs red boss banner.
     if ((this.mode === 'playing' || this.mode === 'paused') && wave === BOSS_WAVE) {
+      // Polish15 (gate18 fix 3): banner inset from the right frame
+      // edge and the crop-band top (x352–992, y118–178).
       ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 24;
-      this.pill(ctx, 336, 110, 672, 64, 'rgba(120,4,36,.96)');
+      this.pill(ctx, 352, 118, 640, 60, 'rgba(120,4,36,.96)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(336, 110, 672, 64, 32); ctx.stroke();
-      this.text(ctx, '⚠ WAVE 6 — MOTHER COMET', 672, 143, 42, '#ffffff', 'center', 12, true);
+      ctx.beginPath(); ctx.roundRect(352, 118, 640, 60, 30); ctx.stroke();
+      this.text(ctx, '⚠ WAVE 6 — MOTHER COMET', 672, 149, 40, '#ffffff', 'center', 12, true);
     }
     // Wave/message proof as a small top chip — never a banner over the
     // playfield or the hazard comets.
@@ -634,8 +634,8 @@ export class HeadbuttComet60 {
       if (p.pill) {
         ctx.font = `900 ${p.size}px ${FONT}`;
         const w = ctx.measureText(p.text).width + 44;
-        this.pill(ctx, p.x - 22, p.y - p.size * 0.72, w, p.size * 1.44, p.fill || 'rgba(40,24,0,.94)');
-        ctx.strokeStyle = p.rim || '#ffe45e'; ctx.lineWidth = 4;
+        this.pill(ctx, p.x - 22, p.y - p.size * 0.72, w, p.size * 1.44, 'rgba(40,24,0,.94)');
+        ctx.strokeStyle = '#ffe45e'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.roundRect(p.x - 22, p.y - p.size * 0.72, w, p.size * 1.44, p.size * 0.72); ctx.stroke();
       }
       this.text(ctx, p.text, p.x, p.y, p.size, p.color, 'left', 14);
@@ -653,76 +653,47 @@ export class HeadbuttComet60 {
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
-      // Polish11 (gate14 fix 1): lighter wash so the end thumb reads
-      // bright; the stat card itself stays near-opaque for contrast.
-      ctx.fillStyle = 'rgba(4,0,26,.30)'; ctx.fillRect(0, 104, W, H - 104);
-      // Whole end stack lives inside the sheet small-row crop band
-      // (y≈106–533): headline, stars, rank, the labelled 17/24 count,
-      // stats and the restart button all survive the thumbnail crop.
-      this.text(ctx, this.won ? 'GAME OVER — CITY SAVED!' : 'GAME OVER — CITY FLATTENED',
-        512, 146, this.won ? 58 : 50, this.won ? '#5dff9d' : '#ff5d7a', 'center', 26);
-      // Star rating row: filled gold stars earned, hollow stars missed —
-      // the save quality reads before any stat line.
+      // Polish15 (gate18 fix 4): game over is ONE SOLID PANEL, not a
+      // text overlay crammed onto the gameplay frame — a near-opaque
+      // card (x36–536, y118–514, fully inside the thumb crop band)
+      // holding fewer, larger lines: headline, verdict, stars, rank,
+      // score, best, the single count pill, restart. No micro-stats
+      // line, no instruction competing at the frame edge. The cat
+      // stands beside the panel with its whole face in frame.
+      ctx.fillStyle = 'rgba(4,0,26,.22)'; ctx.fillRect(0, 104, W, H - 104);
+      this.panel(ctx, 36, 118, 500, 396, 'rgba(4,0,26,.97)');
+      ctx.strokeStyle = 'rgba(140,240,255,.9)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(36, 118, 500, 396, 20); ctx.stroke();
+      const cx = 286;
+      this.text(ctx, 'GAME OVER', cx, 152, 50, '#ffffff', 'center', 18);
+      this.text(ctx, this.won ? 'CITY SAVED!' : 'CITY FLATTENED', cx, 192, 34,
+        this.won ? '#5dff9d' : '#ff5d7a', 'center', 14, true);
       const earned = this.stars();
       for (let i = 0; i < 3; i++)
-        this.text(ctx, i < earned ? '★' : '☆', 512 + (i - 1) * 62, 194, 48,
-          i < earned ? '#ffe45e' : 'rgba(200,190,255,.55)', 'center', i < earned ? 18 : 0);
+        this.text(ctx, i < earned ? '★' : '☆', cx + (i - 1) * 54, 228, 38,
+          i < earned ? '#ffe45e' : 'rgba(200,190,255,.55)', 'center', i < earned ? 16 : 0);
       const [grade, featTitle] = this.rank();
-      this.pill(ctx, 262, 224, 500, 52, 'rgba(8,2,36,.88)');
-      this.text(ctx, `RANK ${grade} — ${featTitle}`, 512, 251, 34, '#ffe45e', 'center', 14);
-      // Stat card, fewer/larger: the ONE buildings count on this screen
-      // (labelled 17/24, never bare) leads the card, then score/best,
-      // the two feat counts, final phase. No cause line, no tally.
-      // Polish9 (gate12 fix 2) cleared the FINAL WAVE line from the
-      // restart pill; polish10 (gate13 fix 3) raises + enlarges the
-      // pill so no judge call can read it as clipped by the sheet
-      // edge: card compressed up (bottom y434), pill 460×62 at
-      // y450–512 (was 380×52 at y466–518) — FINAL WAVE gap kept
-      // (~25px), crop-band bottom margin 533−512 = 21px.
-      this.panel(ctx, 112, 284, 800, 154, 'rgba(4,0,26,.88)');
-      // Polish11 (gate14 fixes 1+4): SCORE and BEST as two giant
-      // plain-digit halves (no commas to misread), each ≥ the late
-      // shot's 1320 and legible at thumb size, so the run reconciles
-      // 940 → 1320 → end at a glance.
-      this.text(ctx, `SCORE ${this.score}`, 322, 322, 54, '#ffffff', 'center', 12, true);
-      this.text(ctx, `BEST ${this.best}`, 702, 322, 54, '#aefcff', 'center', 12, true);
-      ctx.strokeStyle = 'rgba(140,240,255,.45)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(512, 298); ctx.lineTo(512, 348); ctx.stroke();
-      // Polish12 (gate15 fix 2): the buildings count on its OWN green
-      // pill, a full row below and a different colour from BEST.
-      // Polish13 (gate16 fix 1): the pill now reconciles itself —
-      // "17 OF 24 STANDING (11+6 PATCHED)" — so the rise from the
-      // late shot's 11/24 is labelled as the two PATCH ROOF buys
-      // (green repair plates on those buildings in the city below),
-      // never an arithmetic contradiction. No patches → plain count.
-      const patched = patchedCount(this.city);
-      // Polish14 (gate17 fix 2): the (11+6 PATCHED) parenthetical was
-      // misread in 3 judge calls — dropped. Giant plain count pill +
-      // a SEPARATE large green +6 PATCHED chip beside it; the repair
-      // plates in the city below carry the same story.
-      ctx.shadowColor = '#5dff9d'; ctx.shadowBlur = 16;
-      this.pill(ctx, 162, 358, patched ? 462 : 700, 52, 'rgba(2,64,34,.97)');
-      if (patched) this.pill(ctx, 640, 358, 222, 52, 'rgba(10,140,70,.98)');
+      this.text(ctx, `RANK ${grade} — ${featTitle}`, cx, 262, 29, '#ffe45e', 'center', 10, true);
+      // SCORE/BEST as giant plain digits (no commas to misread), so
+      // the run reconciles 940 → 1320 → 1485 at a glance.
+      this.text(ctx, `SCORE ${this.score}`, cx, 304, 52, '#ffffff', 'center', 12, true);
+      this.text(ctx, `BEST ${this.best}`, cx, 344, 38, '#aefcff', 'center', 10, true);
+      // Polish15 (gate18 fix 2): ONE single large count pill —
+      // "17 OF 24 STANDING" and nothing beside it. No patched
+      // number anywhere near the count, so no 17→37 merge at 384px;
+      // green repair plates in the city show the patches.
+      ctx.shadowColor = '#5dff9d'; ctx.shadowBlur = 14;
+      this.pill(ctx, 76, 364, 420, 52, 'rgba(2,64,34,.97)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#5dff9d'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(162, 358, patched ? 462 : 700, 52, 26); ctx.stroke();
-      if (patched) { ctx.beginPath(); ctx.roundRect(640, 358, 222, 52, 26); ctx.stroke(); }
-      this.text(ctx, patched
-        ? `${standing} OF 24 STANDING`
-        : `${standing} OF 24 BUILDINGS STANDING`,
-        patched ? 393 : 512, 385, 40, '#baffd6', 'center', 10, true);
-      if (patched) this.text(ctx, `+${patched} PATCHED`, 751, 385, 34, '#ffffff', 'center', 10, true);
-      // Polish13: micro-stats shortened + enlarged (26→30) so the row
-      // cannot misread as placeholder/clipped at thumb size.
-      this.text(ctx, `${this.perfects} PERFECT · ${this.sparksGot}/48 SPARKS · WAVE ${this.won ? '6/6' : `${wave}/6`}`,
-        512, 426, 30, '#aefcff', 'center', 6, true);
-      // Restart inside the crop band, clear below the stats card.
-      ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 22;
-      this.pill(ctx, 237, 450, 550, 62, 'rgba(255,36,146,1)');
+      ctx.beginPath(); ctx.roundRect(76, 364, 420, 52, 26); ctx.stroke();
+      this.text(ctx, `${standing} OF 24 STANDING`, cx, 391, 35, '#baffd6', 'center', 10, true);
+      ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 20;
+      this.pill(ctx, 96, 430, 380, 56, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(237, 450, 550, 62, 31); ctx.stroke();
-      this.text(ctx, 'R / SPACE — PLAY AGAIN', 512, 482, 36, '#ffffff', 'center', 8);
+      ctx.beginPath(); ctx.roundRect(96, 430, 380, 56, 28); ctx.stroke();
+      this.text(ctx, 'R / SPACE — PLAY AGAIN', cx, 459, 29, '#ffffff', 'center', 8);
     }
     // Priced options in play as THREE separate pills inset 48px from both
     // frame edges at 24px type, gaps between segments, and NO trailing

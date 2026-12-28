@@ -16,15 +16,14 @@ void main(){
   c = mix(c, c * vec3(1.14, 0.92, 1.10), lum * 0.38);
   // Godray-ish radial glow + streaks from the comet focal point.
   vec2 d = uv - focal; float dist = length(d * vec2(1.6, 1.0));
-  float glow = exp(-dist * 3.4) * 0.42;
+  float glow = exp(-dist * 3.4) * 0.34;
   float rays = pow(abs(sin(atan(d.y, d.x) * 7.0 + time * 0.6)), 6.0) * exp(-dist * 2.6) * 0.16;
   c += vec3(1.0, 0.55, 0.18) * (glow + rays);
   // Polish11 (gate14 fix 1): exposure lift + gentler vignette so the
   // play/late/end thumbs read bright, not cramped-dark, at 256px.
-  // Polish14 (gate17 fixes 1+3): saturation + exposure push so play/
-  // late thumbs and the cover title/cat read glossy, not soft.
-  c = mix(vec3(lum), c, 1.14);
-  c = c * 1.16 + vec3(0.035, 0.03, 0.045);
+  // Polish15 (gate18 fix 1): exposure/glow dialled back a touch —
+  // polish14's saturation push read as density, not clarity, at 384.
+  c = c * 1.10 + vec3(0.03, 0.026, 0.04);
   float vig = smoothstep(1.25, 0.42, length((uv - 0.5) * vec2(1.25, 1.5)));
   c *= mix(0.80, 1.0, vig);
   gl_FragColor = vec4(c, 1.0);

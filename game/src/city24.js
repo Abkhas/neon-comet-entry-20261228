@@ -33,10 +33,10 @@ export function smashNearest(city, impactX) {
 }
 export function patchRoofs(city, n) {
   // Polish13 (gate16 fix 1): a patched building stays MARKED patched
-  // (green repair plates in drawCity) so the end card's
-  // "17 OF 24 STANDING (11+6 PATCHED)" is visible in the city itself,
-  // not just arithmetic — the 11/24 late → 17/24 end rise is the two
-  // PATCH ROOF buys, labelled, never a contradiction.
+  // (green repair plates in drawCity) so the end card's single
+  // "17 OF 24 STANDING" pill (polish15, gate18 fix 2 — no patched
+  // number beside the count) is visible in the city itself: the
+  // 11/24 late → 17/24 end rise is the two PATCH ROOF buys.
   // Repair crew spreads across the skyline (evenly spaced smashed
   // buildings by x) instead of rebuilding one street — patched plates
   // read on both sides of the end card.
@@ -84,8 +84,7 @@ export function drawCity(ctx, city, t) {
         // misses set collapsing on the smashed building (game60.js);
         // it settles into the cracked stump below as collapseT → 1.
         const rng = makeRng(b.seed), p = Math.min(1, b.collapsing);
-        // polish14: tilt up — failure visual unmistakable in-frame.
-        const tilt = 0.22 * p, cxB = b.x + b.w / 2;
+        const tilt = 0.16 * p, cxB = b.x + b.w / 2;
         ctx.save();
         ctx.translate(cxB, base); ctx.rotate(tilt); ctx.translate(-cxB, -base);
         const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
@@ -102,7 +101,7 @@ export function drawCity(ctx, city, t) {
         ctx.closePath(); ctx.fill();
         ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 4; ctx.stroke();
         // One huge glowing fault zig-zagging the full face.
-        ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
         ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 16;
         ctx.beginPath();
         let fx = b.x + b.w * 0.3; ctx.moveTo(fx, b.top + 20);
@@ -178,8 +177,8 @@ export function drawCity(ctx, city, t) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (back) { g.addColorStop(0, '#5b3fa8'); g.addColorStop(0.55, '#40287e'); g.addColorStop(1, '#241658'); }
-      else { g.addColorStop(0, '#7a42d4'); g.addColorStop(0.55, '#5026a0'); g.addColorStop(1, '#2c1460'); } // polish14 brighter play/late
+      if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
+      else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
       ctx.fillRect(b.x, b.top, b.w, base - b.top);
       const side = ctx.createLinearGradient(b.x + b.w - 16, 0, b.x + b.w, 0);
@@ -234,17 +233,18 @@ export function drawCity(ctx, city, t) {
         // Repair plates (polish13): mint-green steel plates bolted over
         // the old crack + a green roof line, so a patched building is
         // identifiable at thumbnail size and the end count reconciles
-        // visually with the late shot's 11/24.
+        // visually with the late shot's 11/24 (polish15: plates carry
+        // the patch story; the count pill stays one plain number).
         ctx.fillStyle = '#5dff9d'; ctx.shadowColor = '#5dff9d'; ctx.shadowBlur = 12;
-        ctx.fillRect(b.x - 1, b.top - 8, b.w + 2, 8); // polish14 bigger plates
+        ctx.fillRect(b.x - 1, b.top - 6, b.w + 2, 6);
         ctx.shadowBlur = 0;
         for (const [px, py] of [[0.14, 0.30], [0.52, 0.52], [0.20, 0.74]]) {
           const rx = b.x + b.w * px, ry2 = b.top + (base - b.top) * py;
           ctx.fillStyle = 'rgba(18,120,70,.92)';
           ctx.strokeStyle = '#5dff9d'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.roundRect(rx, ry2, 36, 26, 4); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(rx, ry2, 30, 22, 4); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#baffd6';
-          for (const [dx, dy] of [[6, 6], [30, 6], [6, 20], [30, 20]]) {
+          for (const [dx, dy] of [[5, 5], [25, 5], [5, 17], [25, 17]]) {
             ctx.beginPath(); ctx.arc(rx + dx, ry2 + dy, 2.4, 0, 7); ctx.fill();
           }
         }
