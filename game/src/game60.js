@@ -33,7 +33,7 @@ export class HeadbuttComet60 {
     // Polish17 (gate20 fix 2): gameplay cat a notch smaller
     // (126 -> 112) so it stops crowding the playfield thumbs;
     // comets stay big, cover giant (248) unchanged.
-    this.catX = 745; this.headHalf = 112; this.squash = 0.2; this.shake = 0;
+    this.catX = 732; this.headHalf = 112; this.squash = 0.2; this.shake = 0;
     this.slowUntil = -1; this.wider = false; this.lastWave = 1;
     // Attract pose (polish8, one subject): giant cat lower-right, ONE huge
     // comet (r72) in contact with its crown ring, fat dotted trail running
@@ -52,9 +52,9 @@ export class HeadbuttComet60 {
     // airborne dy -48, and the warm comet rebounds up-right OFF the
     // crown (x810, clear of the title/rule/CTA stack ending x<=615) —
     // no title-comet collision, comet not sitting on the face.
-    this.comets = [{ x: 830, y: 268, vx: 260, vy: -420, r: 88, trailFloor: 380, noArc: true, split: true }];
+    this.comets = [{ x: 818, y: 282, vx: 260, vy: -420, r: 86, trailFloor: 380, noArc: true, split: true }];
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 788, y: 344, until: 1e9, big: true };
+    this.burst = { x: 778, y: 352, until: 1e9, big: true };
     this.spawnSparks(1);
     this.message = ''; this.messageUntil = 0;
   }
@@ -85,9 +85,9 @@ export class HeadbuttComet60 {
       // touch point), dotted trajectory arcing from the contact toward
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
-      this.catX = 745; this.squash = 0.2; // polish24: airborne leap, comet clear of title
-      this.comets = [{ x: 830, y: 268, vx: 260, vy: -420, r: 88, trailFloor: 380, noArc: true, split: true }];
-      this.burst = { x: 788, y: 344, until: 1e9, big: true };
+      this.catX = 732; this.squash = 0.2; // polish25: p23 anchor + p24 leap, comet rebounding off crown
+      this.comets = [{ x: 818, y: 282, vx: 260, vy: -420, r: 86, trailFloor: 380, noArc: true, split: true }];
+      this.burst = { x: 778, y: 352, until: 1e9, big: true };
       this.popups = [];
       // The cracked tower the arc threatens: a tall back-row tower at
       // the right edge, already smashed once (crack + smoke + embers),
@@ -675,8 +675,12 @@ export class HeadbuttComet60 {
       // Polish15 (gate18 fix 1): crown halo shrunk/dimmed so the
       // comet glow stops blowing out the cat's face at thumb size;
       // polish13's calmer cover balance restored.
-      const halo = ctx.createRadialGradient(720, 470, 40, 720, 470, 330);
-      halo.addColorStop(0, 'rgba(255,150,70,.32)'); halo.addColorStop(0.55, 'rgba(255,60,170,.14)');
+      // Polish25 (gate28 ahmad "smaller and muddier against the
+      // purple city"): clean-cover gloss like CLACKPOT/DON'T POP —
+      // city dimmed behind ONE focal, cat/comet drawn after pop.
+      ctx.fillStyle = 'rgba(3,0,20,.34)'; ctx.fillRect(0, 0, W, H);
+      const halo = ctx.createRadialGradient(732, 450, 40, 732, 450, 350);
+      halo.addColorStop(0, 'rgba(255,150,70,.42)'); halo.addColorStop(0.55, 'rgba(255,60,170,.18)');
       halo.addColorStop(1, 'rgba(255,60,170,0)');
       ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
     }
@@ -712,30 +716,26 @@ export class HeadbuttComet60 {
       ctx.strokeStyle = 'rgba(174,252,255,.95)'; ctx.lineCap = 'round';
       for (let i = 0; i < 7; i++) {
         const sx = this.catX + (cover ? -150 + i * 50 : -108 + i * 36);
-        const sy = (cover ? 592 : 512) + (i % 3) * 14;
+        const sy = (cover ? 548 : 512) + (i % 3) * 14;
         ctx.lineWidth = (cover ? 9 : 7) - (i % 3) * 1.5;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 20, sy + (cover ? 58 : 72)); ctx.stroke();
       }
       ctx.fillStyle = 'rgba(4,0,24,.45)';
       ctx.beginPath(); ctx.ellipse(this.catX, 606, cover ? 170 : 120, 16, 0, 0, 7); ctx.fill();
     }
-    // Polish24: cover cat scaled UNIFORMLY 1.13x about the rooftop
-    // base (effective headHalf ~232, proportions intact — widening
-    // headHalf alone flattened the head into a pancake at eye-check).
-    if (this.mode === 'title') {
-      ctx.save(); ctx.translate(this.catX, 612); ctx.scale(1.10, 1.10); ctx.translate(-this.catX, -612);
-    }
+    // Polish25 merge: p23 cover anchor/whole cat (192) + p24 leap
+    // pose airborne dy -30 (paws tucked, tail streaming, open
+    // mouth, speed lines) — not p24's cropped giant.
     drawCat(ctx, this.catX,
-      this.mode === 'title' ? 205 : this.mode === 'over' ? 150 : staged ? 152 : this.headHalf, t,
+      this.mode === 'title' ? 192 : this.mode === 'over' ? 150 : staged ? 152 : this.headHalf, t,
       this.squash, Math.sin(t * 0.9) > 0.985 ? 1 : 0,
       this.mode === 'title' ? 64 : 0,
-      this.mode === 'title' ? -24
+      this.mode === 'title' ? -30
         : this.mode === 'over' ? -70
         : this.shot === 'play' ? -118
         : this.shot === 'late' ? -52
         : staged ? -80 : 0,
       pose);
-    if (this.mode === 'title') ctx.restore();
     // Impact burst OVER the crown (under the comet core): the shockwave
     // ring + rays at the contact point stay visible in the still, so the
     // headbutt moment reads instead of hiding behind the head.
@@ -831,30 +831,46 @@ export class HeadbuttComet60 {
       // the rule is a plain gold line (no pill) and the CTA below is
       // the cover's only pill — title, rule, CTA, cat, comet, nothing
       // else competing.
-      const scrim = ctx.createLinearGradient(0, 0, 700, 0);
-      scrim.addColorStop(0, 'rgba(2,0,18,.82)');
-      scrim.addColorStop(0.72, 'rgba(2,0,18,.55)');
+      const scrim = ctx.createLinearGradient(0, 0, 760, 0);
+      scrim.addColorStop(0, 'rgba(2,0,18,.88)');
+      scrim.addColorStop(0.72, 'rgba(2,0,18,.58)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 330);
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 760, 368);
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
+      // Polish25 (gate28 cover gloss): title BIGGER (94 -> 110,
+      // x-compressed so it never reaches the comet), deeper
+      // extrusion, thicker white gloss band, sparkle glints —
+      // CLACKPOT/DON'T POP class. Fewer elements: title / rule /
+      // one CTA only.
       const titleLine = (str, y, top, base, shadow) => {
-        ctx.font = `900 94px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = shadow; ctx.fillText(str, 42, y + 7);
-        ctx.lineWidth = 13; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y);
-        const tg = ctx.createLinearGradient(0, y - 46, 0, y + 46);
-        tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
-        ctx.shadowColor = base; ctx.shadowBlur = 20;
-        ctx.fillStyle = tg; ctx.fillText(str, 36, y); ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,255,255,.75)'; // gloss band on letter tops
-        ctx.save(); ctx.beginPath(); ctx.rect(30, y - 48, 620, 20); ctx.clip();
-        ctx.fillText(str, 36, y); ctx.restore();
+        ctx.save(); ctx.translate(34, y); ctx.scale(0.86, 1);
+        ctx.font = `900 110px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = shadow; ctx.fillText(str, 7, 9);
+        ctx.lineWidth = 15; ctx.strokeStyle = 'rgba(4,0,24,.95)'; ctx.strokeText(str, 0, 0);
+        const tg = ctx.createLinearGradient(0, -54, 0, 54);
+        tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.34, top); tg.addColorStop(1, base);
+        ctx.shadowColor = base; ctx.shadowBlur = 24;
+        ctx.fillStyle = tg; ctx.fillText(str, 0, 0); ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; // gloss band on letter tops
+        ctx.save(); ctx.beginPath(); ctx.rect(-6, -56, 700, 26); ctx.clip();
+        ctx.fillText(str, 0, 0); ctx.restore();
+        ctx.restore();
       };
-      titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
-      titleLine('THE COMET', 142, '#ff8ae8', '#ff2f96', '#0a4a7a');
+      titleLine('HEADBUTT', 58, '#4df7ff', '#0090ff', '#7a0a6e');
+      titleLine('THE COMET', 160, '#ff8ae8', '#ff2f96', '#0a4a7a');
+      // Sparkle glints on the glossy title (cover gloss, 3 only).
+      ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 12;
+      for (const [gx, gy, gr] of [[512, 34, 13], [96, 128, 10], [468, 140, 9]]) {
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - gr); ctx.quadraticCurveTo(gx, gy, gx + gr, gy);
+        ctx.quadraticCurveTo(gx, gy, gx, gy + gr); ctx.quadraticCurveTo(gx, gy, gx - gr, gy);
+        ctx.quadraticCurveTo(gx, gy, gx, gy - gr); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
       // ONE rule line on the whole cover: what a miss costs, plain words.
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 204, 30, '#ffe45e', 'left', 8, true);
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 226, 31, '#ffe45e', 'left', 8, true);
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -900,8 +916,18 @@ export class HeadbuttComet60 {
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(16, 124, 316, 324, 20); ctx.stroke();
       const sx = 174;
-      this.text(ctx, `WAVE ${wave}/6`, sx, 162, 58,
-        boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 2);
+      // Polish25 WAVE glyph fix (gate28: 5/6 garbled 5/5, 5/8,
+      // 6/8): slash deleted — WAVE 5 OF 6, auto-fit to the sign.
+      {
+        const waveStr = `WAVE ${wave} OF 6`;
+        let waveSize = 56;
+        ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+        while (ctx.measureText(waveStr).width > 288 && waveSize > 40) {
+          waveSize -= 2; ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+        }
+        this.text(ctx, waveStr, sx, 162, waveSize,
+          boss ? '#ff5d7a' : '#aefcff', 'center', 10, true, 1);
+      }
       this.text(ctx, WAVE_NAMES[wave - 1], sx, 204, boss ? 36 : 40,
         boss ? '#ffb3c0' : '#ffe45e', 'center', 8, true, 1);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
@@ -959,12 +985,15 @@ export class HeadbuttComet60 {
       // The cover's ONLY pill (polish13): giant CTA class kept
       // (452×68, text 37, solid pink, white 4px rim + glow), raised
       // under the plain rule line so the stack breathes.
-      ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 26;
-      this.pill(ctx, 36, 232, 452, 68, 'rgba(255,36,146,1)');
+      ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 30;
+      this.pill(ctx, 36, 252, 478, 76, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(36, 232, 452, 68, 34); ctx.stroke();
-      this.text(ctx, '▶ SPACE / DRAG — 60s', 262, 267, 37, '#ffffff', 'center', 8);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(36, 252, 478, 76, 38); ctx.stroke();
+      // Gloss sheen across the CTA top half.
+      ctx.save(); ctx.beginPath(); ctx.roundRect(36, 252, 478, 76, 38); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(36, 252, 478, 30); ctx.restore();
+      this.text(ctx, '▶ SPACE / DRAG — 60s', 275, 291, 41, '#ffffff', 'center', 8);
       // Polish24 (gate27): the MOVE/DRAG pill is DELETED — two control
       // hints competed with the art. The single CTA above carries
       // start + move; full controls live in the help overlay.
@@ -1021,19 +1050,25 @@ export class HeadbuttComet60 {
       // 2900) — DROPPED from the staged end thumb; the real game-over
       // screen keeps it. Freed space goes to SCORE/PERFECTS/stars,
       // each bigger and further apart.
-      const stagedEnd = this.shot === 'end';
-      this.text(ctx, `SCORE ${this.score}`, cx, stagedEnd ? 278 : 264, stagedEnd ? 68 : 62, '#ffffff', 'center', 10, true, 3);
-      this.text(ctx, `${this.perfects} PERFECTS`, cx, stagedEnd ? 348 : 314, stagedEnd ? 54 : 46, '#ffe45e', 'center', 8, true, 3);
-      if (!stagedEnd) {
-        ctx.fillStyle = 'rgba(3,0,18,.88)';
-        ctx.beginPath(); ctx.roundRect(cx - 172, 342, 344, 64, 16); ctx.fill();
-        ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.roundRect(cx - 172, 342, 344, 64, 16); ctx.stroke();
-        this.text(ctx, `BEST  ${Math.max(this.best, this.score)}`, cx, 375, 52, '#37f4ff', 'center', 10, true, 5);
-      }
+      // Polish25 (gate28: BEST absence cost vs kiarash/brisk/brew;
+      // p23 BEST 2000 garbled 2600): BEST restored GIANT and
+      // ungarbleable — dark digits on a glossy gold pill, comma
+      // thousands (BEST 2,000), staged and real screen identical.
+      const fmt = n => n.toLocaleString('en-US');
+      this.text(ctx, `SCORE ${fmt(this.score)}`, cx, 268, 66, '#ffffff', 'center', 10, true, 3);
+      const bestVal = Math.max(this.best, this.score);
+      const bestLabel = this.score >= this.best && this.score > 0 ? '★ NEW BEST' : '★ BEST';
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 22;
+      this.pill(ctx, cx - 218, 304, 436, 80, '#ffc21f');
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(cx - 218, 304, 436, 80, 40); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 218, 304, 436, 80, 40); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 218, 304, 436, 32); ctx.restore();
+      this.text(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 345, 56, '#2a1500', 'center', 0, true, 2, 40);
       const earned = this.stars(), [grade] = this.rank();
-      this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
-        cx, stagedEnd ? 414 : 434, stagedEnd ? 40 : 34, '#ffe45e', 'center', 8, true, 2);
+      this.text(ctx, `${this.perfects} PERFECTS  ${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
+        cx, 422, 36, '#ffe45e', 'center', 8, true, 2);
       // Giant restart pill — the cover CTA's class, unmissable.
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 24;
       this.pill(ctx, cx - 212, 462, 424, 72, 'rgba(255,36,146,1)');

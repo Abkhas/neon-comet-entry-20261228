@@ -16,7 +16,7 @@ rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
 cracked, smoking and glowing. The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
-run in giant labeled blocks — **WAVE 5/6 ROOF RAIN**, **SCORE 940** and
+run in giant labeled blocks — **WAVE 5 OF 6 ROOF RAIN**, **SCORE 940** and
 **BUILDINGS 19/24** — nothing else competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
 MOTHER COMET burns deeper red), giant in frame with thick trajectory
@@ -27,7 +27,7 @@ trajectory arc into an impact star), so player → comet → building
 reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6, the sign turning red **WAVE 6/6**, hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6, the sign turning red **WAVE 6 OF 6**, hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -39,12 +39,13 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a lit dawn game-over panel (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE** and **PERFECTS** lines, your persistent **BEST** score in
-its own box, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**SCORE** and **PERFECTS** lines, your persistent **★ BEST 2,000**
+score giant on a glossy gold pill (★ NEW BEST when you beat it), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
-same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single
-**SPACE / DRAG — 60s** pill carries start + move; edge
+same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
+**SPACE / DRAG — 60s** pill carries start + move under a glossy
+110px title, the city dimmed behind the one leaping-cat focal; edge
 headbutts aim the rebound and visibly split the comet on the crown ring.
 
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
