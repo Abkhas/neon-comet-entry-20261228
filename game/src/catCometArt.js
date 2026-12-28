@@ -156,28 +156,68 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
   ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
   for (const dx of [-58, 58]) { ctx.beginPath(); ctx.moveTo(dx, top + 18); ctx.lineTo(dx * 1.12, top + 48); ctx.stroke(); }
   ctx.shadowBlur = 0;
-  // Big filled eyes looking up at the comet (the decision), with catchlights.
+  // Expressive eyes (polish17, gate20 fix 2 — "blank glowing
+  // eyes"): scaled with the head so the cover giant's face carries,
+  // deep-teal iris + big dark pupil (not a pale glow), raised brow
+  // arcs, inked upper lids and outer lashes. Still looking up at
+  // the comet — the decision reads in the face.
   const look = Math.sin(t * 1.3) * 4;
+  const fs = Math.min(1.45, Math.max(0.9, Math.sqrt(hw / 126)));
   for (const s of [-1, 1]) {
-    ctx.fillStyle = '#e8feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 16;
-    ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 6, 21, blink ? 4 : 29, 0, 0, 7); ctx.fill();
+    const ex = s * hw * 0.42 + look, ey = cy - 6;
+    // Raised brow arc above each eye.
+    ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 8 * fs; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(ex - s * 26 * fs, ey - 42 * fs);
+    ctx.quadraticCurveTo(ex, ey - 58 * fs, ex + s * 26 * fs, ey - 44 * fs);
+    ctx.stroke();
+    ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * fs, blink ? 4 : 31 * fs, 0, 0, 7); ctx.fill();
     ctx.shadowBlur = 0;
     if (!blink) {
+      ctx.fillStyle = '#0b6fa8'; // deep iris, not blank glow
+      ctx.beginPath(); ctx.ellipse(ex, ey - 5 * fs, 14 * fs, 22 * fs, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#37c8e8';
-      ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 10, 13, 21, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#12042e';
-      ctx.beginPath(); ctx.ellipse(s * hw * 0.42 + look, cy - 12, 7, 16, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 12 * fs, 10 * fs, 13 * fs, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0a0220'; // big dark pupil
+      ctx.beginPath(); ctx.ellipse(ex, ey - 8 * fs, 7.5 * fs, 17 * fs, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(s * hw * 0.42 + look - 5, cy - 24, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex - 5 * fs, ey - 20 * fs, 5 * fs, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex + 6 * fs, ey + 2 * fs, 2.6 * fs, 0, 7); ctx.fill();
+    }
+    // Inked upper lid + two outer lashes.
+    ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 5 * fs; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * fs, 31 * fs, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    for (const la of [0.5, 0.95]) {
+      ctx.beginPath();
+      ctx.moveTo(ex + s * 21 * fs, ey - 18 * fs + la * 10 * fs);
+      ctx.lineTo(ex + s * 32 * fs, ey - 26 * fs + la * 12 * fs);
+      ctx.stroke();
     }
   }
-  // Nose + mouth inked dark on the cream muzzle.
+  // Cheek stripes: three short painted marks each side (fur detail
+  // that survives the thumb as texture, gate20 art richness).
+  ctx.strokeStyle = 'rgba(38,6,92,.7)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.moveTo(s * hw * 0.78, cy + 18 + i * 22);
+    ctx.quadraticCurveTo(s * hw * 0.66, cy + 24 + i * 22, s * hw * 0.56, cy + 20 + i * 22);
+    ctx.stroke();
+  }
+  // Nose + mouth inked dark on the cream muzzle, scaled with the
+  // face (polish17) + one little fang for character.
   ctx.fillStyle = '#ff2f96'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 10;
-  ctx.beginPath(); ctx.moveTo(-14, cy + 32); ctx.lineTo(14, cy + 32); ctx.lineTo(0, cy + 48); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-14 * fs, cy + 30 * fs); ctx.lineTo(14 * fs, cy + 30 * fs);
+  ctx.lineTo(0, cy + 47 * fs); ctx.closePath(); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(-15, cy + 46, 15, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
-  ctx.beginPath(); ctx.arc(15, cy + 46, 15, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  ctx.beginPath(); ctx.ellipse(-5 * fs, cy + 35 * fs, 4 * fs, 2.4 * fs, -0.5, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#3a1160'; ctx.lineWidth = 5.5 * fs; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(-15 * fs, cy + 45 * fs, 15 * fs, 0.15 * Math.PI, 0.95 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(15 * fs, cy + 45 * fs, 15 * fs, 0.05 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; // fang
+  ctx.beginPath(); ctx.moveTo(17 * fs, cy + 56 * fs); ctx.lineTo(26 * fs, cy + 56 * fs);
+  ctx.lineTo(21 * fs, cy + 69 * fs); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 4;
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
     ctx.beginPath();

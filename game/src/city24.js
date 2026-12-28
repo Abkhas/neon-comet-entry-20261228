@@ -53,21 +53,27 @@ export const patchedCount = (city) =>
   city.filter(b => b.standing && b.patched).length;
 
 function windows(ctx, b, t, back) {
+  // Polish17 (gate20 fix 2): denser, richer lit windows — 4 cols,
+  // more lit, warm/cyan/pink mix — so facades read as a lived-in
+  // city at 384 instead of plain flat blocks.
   const rng = makeRng(b.seed);
-  const cols = 3, rowsN = Math.max(3, Math.floor(b.h / 34));
+  const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < 0.38) continue;
+    if (lit < 0.30) continue;
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
-    const wx = b.x + 10 + c * (b.w - 20) / cols, wy = b.top + 18 + r * 30;
+    const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
+    if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
-    ctx.fillRect(wx - 2, wy - 2, 13, 17);
-    ctx.fillStyle = lit > 0.82
-      ? `rgba(255,224,110,${(back ? 0.72 : 1) * flicker})`
-      : `rgba(150,248,255,${(back ? 0.55 : 0.95) * flicker})`;
-    ctx.fillRect(wx, wy, 10, 14);
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; // glass glint, top-left
-    ctx.fillRect(wx, wy, 4, 4);
+    ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
+    ctx.fillStyle = lit > 0.93
+      ? `rgba(255,140,220,${(back ? 0.7 : 0.95) * flicker})`
+      : lit > 0.76
+        ? `rgba(255,224,110,${(back ? 0.78 : 1) * flicker})`
+        : `rgba(150,248,255,${(back ? 0.6 : 0.95) * flicker})`;
+    ctx.fillRect(wx, wy, 9, 13);
+    ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
+    ctx.fillRect(wx, wy, 3.5, 3.5);
   }
 }
 
@@ -187,6 +193,35 @@ export function drawCity(ctx, city, t) {
       ctx.fillRect(b.x + b.w - 16, b.top, 16, base - b.top);
       ctx.fillStyle = 'rgba(190,235,255,.16)'; // lit left edge
       ctx.fillRect(b.x, b.top, 5, base - b.top);
+      // Polish17 facade richness: per-building hue wash, panel
+      // seams and floor lines so no facade is one flat fill.
+      ctx.fillStyle = `hsla(${b.hue} 90% 60% / ${back ? 0.07 : 0.11})`;
+      ctx.fillRect(b.x, b.top, b.w, Math.min(150, base - b.top));
+      ctx.strokeStyle = 'rgba(6,0,28,.4)'; ctx.lineWidth = 2;
+      for (const fx of [1 / 3, 2 / 3]) {
+        ctx.beginPath(); ctx.moveTo(b.x + b.w * fx, b.top + 8);
+        ctx.lineTo(b.x + b.w * fx, base); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(190,220,255,.10)';
+      for (let fy = b.top + 44; fy < base - 10; fy += 42) {
+        ctx.beginPath(); ctx.moveTo(b.x + 3, fy); ctx.lineTo(b.x + b.w - 3, fy); ctx.stroke();
+      }
+      // Rooftop props by seed: AC box / vent pipe / water tank —
+      // skyline silhouette detail above the roofline.
+      if (b.seed % 4 === 0) {
+        ctx.fillStyle = back ? '#3a2470' : '#4a2a8c';
+        ctx.fillRect(b.x + b.w * 0.18, b.top - 22, 26, 15);
+        ctx.fillStyle = 'rgba(190,235,255,.35)'; ctx.fillRect(b.x + b.w * 0.18, b.top - 22, 26, 3);
+      } else if (b.seed % 4 === 1) {
+        ctx.fillStyle = back ? '#3a2470' : '#4a2a8c';
+        ctx.fillRect(b.x + b.w * 0.62, b.top - 26, 9, 19);
+        ctx.beginPath(); ctx.ellipse(b.x + b.w * 0.62 + 4.5, b.top - 26, 8, 4, 0, 0, 7); ctx.fill();
+      } else if (b.seed % 4 === 2 && !back) {
+        ctx.fillStyle = '#33196e';
+        ctx.beginPath(); ctx.ellipse(b.x + b.w * 0.5, b.top - 20, 15, 12, 0, 0, 7); ctx.fill();
+        ctx.fillRect(b.x + b.w * 0.5 - 12, b.top - 12, 4, 8);
+        ctx.fillRect(b.x + b.w * 0.5 + 8, b.top - 12, 4, 8);
+      }
       ctx.fillStyle = 'rgba(2,0,18,.38)'; // cornice shadow
       ctx.fillRect(b.x, b.top + 5, b.w, 9);
       // Roof slab: top face catching sky light, offset toward viewer.
@@ -208,7 +243,7 @@ export function drawCity(ctx, city, t) {
       // Painted neon sign strip down some front facades (no text — a
       // lit blade sign with segment ticks) + warm awning glow at street
       // level: the front row reads as a lived-in arcade street.
-      if (!back && b.seed % 3 === 0) {
+      if ((!back && b.seed % 2 === 0) || (back && b.seed % 5 === 0)) { // polish17: more blade signs
         const sx = b.x + b.w - 13;
         ctx.fillStyle = `hsla(${b.hue} 100% 68% / .9)`;
         ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;

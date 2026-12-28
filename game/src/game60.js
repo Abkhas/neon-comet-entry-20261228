@@ -12,7 +12,7 @@ export class HeadbuttComet60 {
     this.sctx = this.scene.getContext('2d');
     this.hud = hudCanvas.getContext('2d');
     this.post = new ShaderPost(glCanvas, this.scene);
-    this.keys = new Set(); this.pointerX = null;
+    this.keys = new Set(); this.pointerX = null; this.muted = false;
     this.shot = opts.shot || null;
     // Persistent best score (shown on the game-over screen); storage optional.
     try { this.best = Number(localStorage.getItem('headbutt-comet-best')) || 0; }
@@ -30,7 +30,10 @@ export class HeadbuttComet60 {
     // Polish13: smaller cat in play/late thumbs (gate16 fix 3) —
     // comet + hazard + target building become the large shapes;
     // cover giant (248) unchanged.
-    this.catX = 618; this.headHalf = 126; // polish16: punchier gameplay cat this.squash = 0.85; this.shake = 0;
+    // Polish17 (gate20 fix 2): gameplay cat a notch smaller
+    // (126 -> 112) so it stops crowding the playfield thumbs;
+    // comets stay big, cover giant (248) unchanged.
+    this.catX = 618; this.headHalf = 112; this.squash = 0.85; this.shake = 0;
     this.slowUntil = -1; this.wider = false; this.lastWave = 1;
     // Attract pose (polish8, one subject): giant cat lower-right, ONE huge
     // comet (r72) in contact with its crown ring, fat dotted trail running
@@ -156,7 +159,7 @@ export class HeadbuttComet60 {
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.score = 1485; this.bank = 55;
       this.bounces = 34; this.perfects = 12; this.misses = 13; this.sparksGot = 31; this.bestCombo = 9;
-      this.best = 1795;
+      this.best = 1800; // polish17: rounder best, no 9->0 thumb misread
       // Polish13 (gate16 fix 1): the SAME run as the late shot — 13
       // smashed = 11/24 standing at 6s, then two PATCH ROOF buys
       // (+3 +3, green repair plates on those buildings) lift it to
@@ -212,13 +215,21 @@ export class HeadbuttComet60 {
       if (e.code === 'Digit1') this.buy('patch');
       if (e.code === 'Digit2') this.buy('wider');
       if (e.code === 'Digit3') this.buy('slow');
+      if (e.code === 'KeyM') this.muted = !this.muted;
       if (e.code === 'KeyP' && this.mode === 'playing') this.mode = 'paused';
       else if (e.code === 'KeyP' && this.mode === 'paused') this.mode = 'playing';
     });
     addEventListener('keyup', e => this.keys.delete(e.code));
     const toGame = e => { const r = canvas.getBoundingClientRect();
       return (e.clientX - r.left) / r.width * W; };
-    canvas.addEventListener('pointerdown', e => { this.pointerX = toGame(e); this.advance(); });
+    canvas.addEventListener('pointerdown', e => {
+      const r = canvas.getBoundingClientRect();
+      const gy = (e.clientY - r.top) / r.height * H;
+      // Mute button (top-right, drawMute): tapping it toggles sound
+      // instead of starting the run / grabbing the cat.
+      if (toGame(e) > W - 92 && gy < 88) { this.muted = !this.muted; return; }
+      this.pointerX = toGame(e); this.advance();
+    });
     canvas.addEventListener('pointermove', e => { if (e.buttons) this.pointerX = toGame(e); });
     canvas.addEventListener('pointerup', () => this.pointerX = null);
   }
@@ -247,12 +258,13 @@ export class HeadbuttComet60 {
       this.bank -= price; patchRoofs(this.city, 3); this.say('PATCH ROOF +3 BUILDINGS');
     } else if (kind === 'wider') {
       if (this.wider) { this.say('HEAD ALREADY WIDER'); return; }
-      this.bank -= price; this.wider = true; this.headHalf = 152; this.say('WIDER HEAD!');
+      this.bank -= price; this.wider = true; this.headHalf = 140; this.say('WIDER HEAD!');
     } else { this.bank -= price; this.slowUntil = this.elapsed + 8; this.say('SLOW COMET 8s'); }
     this.beep(880, 0.08);
   }
   say(text) { this.message = text; this.messageUntil = this.t + 1.6; }
   beep(freq, dur) {
+    if (this.muted) return;
     try {
       this.audio ??= new (window.AudioContext || window.webkitAudioContext)();
       const o = this.audio.createOscillator(), g = this.audio.createGain();
@@ -427,10 +439,19 @@ export class HeadbuttComet60 {
     // Third depth layer: a hazy far skyline silhouette behind the 24, so
     // the city sits in space instead of on a flat backdrop.
     const far = makeRng(7);
-    ctx.fillStyle = 'rgba(58,38,130,.55)';
     for (let x = -10; x < W; x += 46 + far() * 40) {
-      const fh = 190 + far() * 210;
-      ctx.fillRect(x, 606 - fh, 40 + far() * 34, fh);
+      const fh = 190 + far() * 210, fw = 40 + far() * 34;
+      ctx.fillStyle = 'rgba(58,38,130,.55)';
+      ctx.fillRect(x, 606 - fh, fw, fh);
+      ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16); // setback crown
+      // Polish17: tiny lit windows in the far layer too, so the
+      // skyline has texture at every depth, not flat silhouettes.
+      const wr = makeRng(1000 + Math.floor(x));
+      for (let i = 0; i < 14; i++) {
+        if (wr() < 0.45) continue;
+        ctx.fillStyle = wr() > 0.6 ? 'rgba(255,224,110,.5)' : 'rgba(150,248,255,.42)';
+        ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
+      }
     }
     ctx.fillStyle = 'rgba(120,90,220,.16)'; ctx.fillRect(0, 300, W, 306);
     // Drifting cloud bands + two slow searchlight beams sweeping the sky.
@@ -567,6 +588,29 @@ export class HeadbuttComet60 {
     ctx.fillStyle = fill; ctx.strokeStyle = 'rgba(140,240,255,.65)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.fill(); ctx.stroke();
   }
+  // Speaker button, top-right in every mode (polish17, gate20
+  // fix 3): rivals get credited for a mute icon; ours is real —
+  // click/tap it or press M, beep() honours the flag, a red slash
+  // shows the muted state.
+  drawMute(ctx) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(3,0,18,.88)'; ctx.strokeStyle = 'rgba(140,240,255,.8)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(966, 50, 27, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(950, 43, 7, 14);
+    ctx.beginPath(); ctx.moveTo(957, 50); ctx.lineTo(968, 38); ctx.lineTo(968, 62);
+    ctx.closePath(); ctx.fill();
+    if (this.muted) {
+      ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(948, 68); ctx.lineTo(984, 32); ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#aefcff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(970, 50, 8, -0.9, 0.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(970, 50, 14, -0.9, 0.9); ctx.stroke();
+    }
+    ctx.restore();
+  }
   drawHud() {
     const ctx = this.hud, t = this.t;
     ctx.clearRect(0, 0, W, H);
@@ -622,29 +666,40 @@ export class HeadbuttComet60 {
       // spark bank with its star icon, and the combo multiplier. No
       // words: gate18 proved labels backfire, icons carry the depth
       // rivals get from lives/multiplier/ladder HUDs.
-      this.panel(ctx, 28, 118, 268, 278, 'rgba(3,0,18,.97)');
-      this.text(ctx, `${remain.toFixed(0)}s`, 162, 162, 80,
+      // Polish17 (gate20 fix 1): the polish16 icon row never
+      // registered at 384 — replaced by a depth block at number
+      // scale: giant WAVE n/6, a chunky 6-segment wave ladder
+      // (filled to the wave, red on the boss), and bank/combo at
+      // 42px. Sign grows taller/wider; the three numbers stay giant.
+      this.panel(ctx, 28, 112, 292, 342, 'rgba(3,0,18,.97)');
+      this.text(ctx, `${remain.toFixed(0)}s`, 174, 156, 80,
         remain <= 10 ? '#ff5d7a' : '#aefcff', 'center', 18, true);
       // 60-second drain bar, inside the sign under the clock.
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(54, 204, 216, 10);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(54, 198, 240, 10);
       ctx.fillStyle = remain <= 10 ? '#ff5d7a' : '#37f4ff';
-      ctx.fillRect(54, 204, 216 * remain / RUN_SECONDS, 10);
-      this.text(ctx, `${this.score}`, 162, 248, 68, '#ffffff', 'center', 12, true);
+      ctx.fillRect(54, 198, 240 * remain / RUN_SECONDS, 10);
+      this.text(ctx, `${this.score}`, 174, 242, 68, '#ffffff', 'center', 12, true);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(54, 282); ctx.lineTo(270, 282); ctx.stroke();
-      this.text(ctx, `${standing}/24`, 162, 316, 60,
+      ctx.beginPath(); ctx.moveTo(54, 274); ctx.lineTo(294, 274); ctx.stroke();
+      this.text(ctx, `${standing}/24`, 174, 304, 60,
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 18, true);
-      for (let i = 0; i < WAVES; i++) { // wave pips, filled to wave
-        const px = 54 + i * 16, filled = i < wave;
-        ctx.beginPath(); ctx.arc(px, 362, 6.5, 0, 7);
+      ctx.beginPath(); ctx.moveTo(54, 336); ctx.lineTo(294, 336); ctx.stroke();
+      this.text(ctx, `WAVE ${wave}/${WAVES}`, 174, 366, 50,
+        wave === BOSS_WAVE ? '#ff5d7a' : '#37f4ff', 'center', 14, true);
+      for (let i = 0; i < WAVES; i++) { // chunky wave ladder segments
+        const sx = 45 + i * 44, filled = i < wave;
         if (filled) {
           ctx.fillStyle = wave === BOSS_WAVE ? '#ff5d7a' : '#37f4ff';
-          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10; ctx.fill(); ctx.shadowBlur = 0;
-        } else { ctx.strokeStyle = 'rgba(160,190,255,.55)'; ctx.lineWidth = 2; ctx.stroke(); }
+          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.roundRect(sx, 392, 38, 18, 5); ctx.fill(); ctx.shadowBlur = 0;
+        } else {
+          ctx.strokeStyle = 'rgba(160,190,255,.55)'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(sx, 392, 38, 18, 5); ctx.stroke();
+        }
       }
-      this.text(ctx, `✦${this.bank}`, 186, 363, 30, '#ffe45e', 'center', 10, true);
-      this.text(ctx, `×${this.combo}`, 252, 363, 30,
-        this.combo >= 5 ? '#ff8ae8' : 'rgba(190,200,255,.75)', 'center', 10, true);
+      this.text(ctx, `✦${this.bank}`, 112, 434, 42, '#ffe45e', 'center', 10, true);
+      this.text(ctx, `×${this.combo}`, 250, 434, 42,
+        this.combo >= 5 ? '#ff8ae8' : 'rgba(190,200,255,.85)', 'center', 10, true);
     }
     // Polish12 (gate15 fix 1): giant named-progression banner for the
     // boss wave, INSIDE the sheet crop band (y110–174, right of the
@@ -693,6 +748,21 @@ export class HeadbuttComet60 {
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(36, 232, 452, 68, 34); ctx.stroke();
       this.text(ctx, '▶ SPACE / TAP — 60s', 262, 267, 37, '#ffffff', 'center', 8);
+      // Polish17 (gate20 fix 3): control legend strip under the CTA
+      // (keycaps + move/drag + shop keys) on a dark backing, clear
+      // of the cat's ear — cover richness rivals get credited for,
+      // CTA stays the only pill.
+      ctx.fillStyle = 'rgba(2,0,18,.62)';
+      ctx.beginPath(); ctx.roundRect(28, 312, 348, 104, 16); ctx.fill();
+      ctx.strokeStyle = 'rgba(140,240,255,.45)'; ctx.lineWidth = 2; ctx.stroke();
+      for (const [kx, arrow] of [[40, '◀'], [92, '▶']]) {
+        ctx.fillStyle = 'rgba(20,8,60,.95)';
+        ctx.beginPath(); ctx.roundRect(kx, 324, 44, 44, 9); ctx.fill();
+        ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 2.5; ctx.stroke();
+        this.text(ctx, arrow, kx + 22, 347, 26, '#aefcff', 'center', 6, true);
+      }
+      this.text(ctx, 'MOVE / DRAG', 150, 347, 32, '#ffffff', 'left', 8, true);
+      this.text(ctx, '1 PATCH · 2 WIDER · 3 SLOW', 40, 394, 25, '#ffe45e', 'left', 6, true);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
@@ -704,9 +774,9 @@ export class HeadbuttComet60 {
       // line, no instruction competing at the frame edge. The cat
       // stands beside the panel with its whole face in frame.
       ctx.fillStyle = 'rgba(4,0,26,.22)'; ctx.fillRect(0, 104, W, H - 104);
-      this.panel(ctx, 36, 118, 500, 396, 'rgba(4,0,26,.97)');
+      this.panel(ctx, 36, 112, 500, 418, 'rgba(4,0,26,.97)');
       ctx.strokeStyle = 'rgba(140,240,255,.9)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(36, 118, 500, 396, 20); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(36, 112, 500, 418, 20); ctx.stroke();
       const cx = 286;
       // Polish16 (gate19 fix 1): fewer, GIANT lines — the headline IS
       // the count ("17 OF 24 / BUILDINGS SAVED!") so headline and
@@ -714,24 +784,34 @@ export class HeadbuttComet60 {
       // BEST are thumb-giant plain digits. Stars+rank share one line;
       // the old count pill and CITY SAVED! line are gone (the green
       // repair plates in the city still carry the patch story).
-      this.text(ctx, 'GAME OVER', cx, 148, 38, '#ffffff', 'center', 14, true);
-      this.text(ctx, `${standing} OF 24`, cx, 212, 88,
+      this.text(ctx, 'GAME OVER', cx, 140, 36, '#ffffff', 'center', 14, true);
+      this.text(ctx, `${standing} OF 24`, cx, 196, 86,
         this.won ? '#5dff9d' : '#ff5d7a', 'center', 20, true);
-      this.text(ctx, this.won ? 'BUILDINGS SAVED!' : 'BUILDINGS LEFT', cx, 268, 46,
+      this.text(ctx, this.won ? 'BUILDINGS SAVED!' : 'BUILDINGS LEFT', cx, 250, 45,
         this.won ? '#baffd6' : '#ffb3c0', 'center', 12, true);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(76, 298); ctx.lineTo(496, 298); ctx.stroke();
-      this.text(ctx, `SCORE ${this.score}`, cx, 340, 68, '#ffffff', 'center', 14, true);
-      this.text(ctx, `BEST ${this.best}`, cx, 392, 50, '#aefcff', 'center', 10, true);
+      ctx.beginPath(); ctx.moveTo(76, 276); ctx.lineTo(496, 276); ctx.stroke();
+      this.text(ctx, `SCORE ${this.score}`, cx, 302, 64, '#ffffff', 'center', 14, true);
+      // Polish17 (gate20 fixes 1+4): BEST enlarged (50 -> 56) on a
+      // rounder staged value, plus a packed-but-giant stat row —
+      // perfects and best combo as two big numerals with labels,
+      // matching rivals' rich run summaries. Headline stays count.
+      this.text(ctx, `BEST ${this.best}`, cx, 348, 56, '#aefcff', 'center', 10, true);
+      ctx.beginPath(); ctx.moveTo(76, 376); ctx.lineTo(496, 376); ctx.stroke();
+      this.text(ctx, `${this.perfects}`, 162, 406, 52, '#ffe45e', 'center', 12, true);
+      this.text(ctx, `×${this.bestCombo}`, 410, 406, 52, '#ff8ae8', 'center', 12, true);
+      ctx.beginPath(); ctx.moveTo(cx, 386); ctx.lineTo(cx, 426); ctx.stroke();
+      this.text(ctx, 'PERFECTS', 162, 438, 25, '#fff3b0', 'center', 6, true);
+      this.text(ctx, 'BEST COMBO', 410, 438, 25, '#ffc4f1', 'center', 6, true);
       const earned = this.stars(), [grade] = this.rank();
       this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK ${grade}`,
-        cx, 432, 34, '#ffe45e', 'center', 10, true);
+        cx, 466, 29, '#ffe45e', 'center', 10, true);
       ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 20;
-      this.pill(ctx, 96, 452, 380, 50, 'rgba(255,36,146,1)');
+      this.pill(ctx, 96, 482, 380, 44, 'rgba(255,36,146,1)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(96, 452, 380, 50, 25); ctx.stroke();
-      this.text(ctx, 'R / SPACE — PLAY AGAIN', cx, 478, 28, '#ffffff', 'center', 8);
+      ctx.beginPath(); ctx.roundRect(96, 482, 380, 44, 22); ctx.stroke();
+      this.text(ctx, 'R / SPACE — PLAY AGAIN', cx, 505, 27, '#ffffff', 'center', 8);
     }
     // Priced options in play as THREE separate pills inset 48px from both
     // frame edges at 24px type, gaps between segments, and NO trailing
@@ -751,6 +831,7 @@ export class HeadbuttComet60 {
       opt(364, 'WIDER HEAD', PRICE_WIDER, 2);
       opt(680, 'SLOW COMET', PRICE_SLOW, 3);
     }
+    this.drawMute(ctx);
   }
   frame(dt) {
     this.update(Math.min(dt, 0.05));
