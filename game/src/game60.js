@@ -564,8 +564,8 @@ export class HeadbuttComet60 {
       // sky leaves the cat's hue family entirely — deep navy-teal
       // planes behind a bright magenta cat + warm comet, magenta
       // kept only as a thin horizon band. Play/end sky unchanged.
-      sky.addColorStop(0, '#062a6e'); sky.addColorStop(0.42, '#0a4a8e'); // polish39 brighter cover sky (p38 brew leg: darker/muddier)
-      sky.addColorStop(0.74, '#0e6a9e'); sky.addColorStop(0.92, '#7e1a7e');
+      sky.addColorStop(0, '#1a0a5e'); sky.addColorStop(0.42, '#2b1280'); // polish40 violet-navy cover sky = cat hue family (brew cohesion), still bright
+      sky.addColorStop(0.74, '#4a1a8e'); sky.addColorStop(0.92, '#7e1a7e');
       sky.addColorStop(1, '#9c1e78');
     } else {
       // Polish11 (gate14 fix 1): play/late/end sky lifted so the small
@@ -1043,7 +1043,7 @@ export class HeadbuttComet60 {
       ctx.fillRect(54, 104, 268, 10); // polish37
       ctx.fillStyle = low ? '#ffffff' : '#ff2f96';
       ctx.fillRect(54, 104, 268 * remain / RUN_SECONDS, 10); // polish37
-      this.panel(ctx, 16, 130, 344, 384, 'rgba(3,0,18,.97)'); // polish37 wider sign: score/buildings digits up, same four blocks
+      this.panel(ctx, 16, 130, 344, 384, 'rgba(22,5,54,.97)'); // polish40 sign in violet family, not black block // polish37 wider sign: score/buildings digits up, same four blocks
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.65)';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(16, 130, 344, 384, 20); ctx.stroke(); // polish37
@@ -1180,7 +1180,8 @@ export class HeadbuttComet60 {
       this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 316, 322, 28, '#5a3200', 'center', 0, true, 1, 40); // polish38 loop inside CTA
       // polish39: controls as one bright line under the CTA (brew footer
       // class); bottom-left chip deleted so the lit city fills that corner.
-      this.text(ctx, 'SPACE/DRAG TO SLIDE', 40, 388, 34, '#aefcff', 'left', 8, true, 2);
+      this.pill(ctx, 36, 362, 392, 52, 'rgba(10,2,36,.92)'); // polish40 finished controls pill, no collision with cat/city
+      this.text(ctx, 'SPACE / DRAG TO SLIDE', 232, 388, 32, '#aefcff', 'center', 0, true, 2, 40);
     }
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 300, 44, '#ffffff', 'center', 18);
     if (this.mode === 'over') {
