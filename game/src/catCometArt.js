@@ -314,6 +314,25 @@ export function drawComet(ctx, c, t) {
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
+  // Splitting crack (polish18, gate21 fix 3): a headbutted comet
+  // visibly SPLITS on the crown — jagged dark crack with a hot
+  // white edge across the core, so the contact moment reads at
+  // 384 instead of a plain glowing orb near the cat.
+  if (c.split) {
+    const pts = [[-0.18, -0.78], [0.10, -0.42], [-0.14, -0.08], [0.16, 0.28], [-0.06, 0.80]];
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [wdt, col, dx] of [[Math.max(7, c.r * 0.16), 'rgba(46,4,40,.92)', 0],
+                                  [Math.max(3, c.r * 0.06), '#ffffff', c.r * 0.07]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = wdt;
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
+      ctx.beginPath();
+      pts.forEach(([px, py], i) => i
+        ? ctx.lineTo(c.x + px * c.r + dx, c.y + py * c.r)
+        : ctx.moveTo(c.x + px * c.r + dx, c.y + py * c.r));
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
   // Hazard ring (polish10, gate13 fix 2): ONLY flagged late-wave
   // comets get it — a hot-pink dashed danger ring with four outward
   // ticks, clearly distinct from the gold CENTRE ellipse on the
@@ -343,8 +362,8 @@ export function drawStarburst(ctx, x, y, t, big = false) {
   ctx.save(); ctx.translate(x, y);
   // Mid-headbutt impact ring on the crown: an expanding gold shockwave
   // ellipse at the contact point, readable in a still frame.
-  const ringR = (big ? 74 : 52) * (1 + Math.sin(t * 6) * 0.06);
-  ctx.strokeStyle = 'rgba(255,228,94,.9)'; ctx.lineWidth = 6;
+  const ringR = (big ? 94 : 64) * (1 + Math.sin(t * 6) * 0.06);
+  ctx.strokeStyle = 'rgba(255,228,94,.9)'; ctx.lineWidth = 7;
   ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 0, ringR, ringR * 0.42, 0, 0, 7); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3;
@@ -352,7 +371,7 @@ export function drawStarburst(ctx, x, y, t, big = false) {
   // Short ticks OUTSIDE the ring only — long rays through the CENTRE ring
   // read as a gold scribble over the crown at sheet size (polish8 eye).
   ctx.strokeStyle = '#ffe45e'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
-  const n = 8, R = big ? 84 : 62;
+  const n = 8, R = big ? 108 : 78;
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2 + t * 0.7, r1 = R * 0.68, r2 = R * (i % 2 ? 0.86 : 1);
     ctx.lineWidth = i % 2 ? 4 : 6;
