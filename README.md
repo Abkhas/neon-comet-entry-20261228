@@ -14,11 +14,12 @@ under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
-cracked, smoking and glowing. The clock is its own giant **timer pill** (clock face + `17s` + drain
-bar, red under 10s) and the HUD sign carries the run in four blocks —
-**WAVE 5/6** in one line, **SCORE**, a gold **COMBO x6** perfect-streak
-badge, and the buildings count `19/24` over **24 house icons** (gold
-lit = standing, dark slashed = smashed) — the city is your health bar.
+cracked, smoking and glowing. The clock is its own giant **solid-white timer pill** (clock face +
+black `17s` + drain bar, red under 10s) and the HUD sign carries the
+run in three giant labeled blocks — **WAVE 5/6**, **SCORE 940** and
+**BUILDINGS 19/24** — nothing else competing with the action. Regular
+comets are **ice white-cyan** against the warm pink cat (only the boss
+MOTHER COMET burns orange), so the hazard reads instantly.
 In play the city dims behind spotlights on the cat and on the building
 each falling comet threatens (flashing outline, chevrons, dotted
 trajectory arc into an impact star), so player → comet → building
@@ -36,8 +37,8 @@ Score: bounce 10 · perfect 25 · spark 5 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a lit dawn game-over panel (gradient sky, sun glow, lit skyline strip)
-whose headline is one giant line — **`11/24 SAVED!`** over the 24 house
-icons — with **SCORE** and **PERFECTS** lines, a round **BEST 2000** in
+whose headline is one giant line — **`11/24 SAVED!`** — with
+**SCORE** and **PERFECTS** lines, a round **BEST 2000** in
 its own box, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the

@@ -140,7 +140,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.save();
   ctx.beginPath(); ctx.ellipse(0, cy, hw - 4, ry - 4 - squash * 8, 0, 0, 7); ctx.clip();
   const hl = ctx.createRadialGradient(-hw * 0.3, top + 6, 8, -hw * 0.3, top + 6, hw * 1.15);
-  hl.addColorStop(0, 'rgba(255,205,110,.55)'); hl.addColorStop(1, 'rgba(255,205,110,0)');
+  hl.addColorStop(0, 'rgba(255,170,225,.38)'); hl.addColorStop(1, 'rgba(255,205,110,0)');
   ctx.fillStyle = hl; ctx.fillRect(-hw, top - 10, hw * 2, 220);
   ctx.fillStyle = 'rgba(255,110,190,.55)';
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * hw * 0.62, cy + 40, 30, 17, 0, 0, 7); ctx.fill(); }
@@ -294,6 +294,21 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
 
 export function drawComet(ctx, c, t) {
   // Curved dotted trail behind + predicted arc ahead: the verb reads in a still.
+  // Polish22 (gate25 kiarash verbatim: "the comet is the same
+  // yellow glow as the cat, so the hazard reads less instantly"):
+  // regular comets are ICE — white-cyan core, blue shell — against
+  // the warm pink/violet cat and gold target ring; only the boss
+  // MOTHER COMET keeps the orange/red fire palette.
+  const ice = !c.boss;
+  const P = ice
+    ? { streakA: '#ffffff', streakB: 'rgba(110,225,255,.8)', glow: '#37c8ff',
+        half: ['#ffffff', '#c8f6ff', '#37c8ff'], flame: i => `rgba(140,235,255,${0.75 - i * 0.13})`,
+        flameEnd: 'rgba(0,90,255,0)', trail: '#e8fbff',
+        core: ['#ffffff', '#c8f6ff', '#37c8ff', 'rgba(0,90,255,0)'] }
+    : { streakA: '#fff6cf', streakB: 'rgba(255,176,42,.75)', glow: '#ffb02a',
+        half: ['#ffffff', '#ffe45e', '#ff8a2a'], flame: i => `rgba(255,${190 - i * 28},60,${0.75 - i * 0.13})`,
+        flameEnd: 'rgba(255,60,120,0)', trail: '#ffe9a8',
+        core: ['#ffffff', '#ffe45e', '#ff8a2a', 'rgba(255,47,150,0)'] };
   ctx.save();
   // Polish20 (gate23 fix 1): long motion streaks opposite the
   // velocity on flagged comets — incoming hazards read as fast
@@ -305,9 +320,9 @@ export function drawComet(ctx, c, t) {
       const off = i * c.r * 0.42, len = (120 - Math.abs(i) * 26) * (c.r / 44);
       const sx = c.x + px * off - Math.cos(a) * c.r * 0.7;
       const sy = c.y + py * off - Math.sin(a) * c.r * 0.7;
-      ctx.strokeStyle = i === 0 ? 'rgba(255,246,207,.95)' : 'rgba(255,176,42,.75)';
+      ctx.strokeStyle = i === 0 ? P.streakA : P.streakB;
       ctx.lineWidth = i === 0 ? 7 : 5;
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+      ctx.shadowColor = P.glow; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.moveTo(sx, sy);
       ctx.lineTo(sx - Math.cos(a) * len, sy - Math.sin(a) * len); ctx.stroke();
     }
@@ -322,8 +337,8 @@ export function drawComet(ctx, c, t) {
       const hr = c.r * (sd < 0 ? 0.54 : 0.48);
       ctx.lineCap = 'round';
       for (let i = 0; i < 3; i++) {
-        ctx.strokeStyle = 'rgba(255,233,168,.85)'; ctx.lineWidth = 5 - i;
-        ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
+        ctx.strokeStyle = P.trail; ctx.lineWidth = 5 - i;
+        ctx.shadowColor = P.glow; ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.moveTo(hx - sd * hr * 0.4, hy + hr * 0.5 + i * 9);
         ctx.lineTo(c.x + sd * c.r * 0.25, c.y - c.r * 0.1 + i * 9);
@@ -331,9 +346,9 @@ export function drawComet(ctx, c, t) {
       }
       ctx.shadowBlur = 0;
       const hg = ctx.createRadialGradient(hx - 5, hy - 6, 2, hx, hy, hr + 10);
-      hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.4, '#ffe45e');
-      hg.addColorStop(0.75, '#ff8a2a'); hg.addColorStop(1, 'rgba(255,47,150,0)');
-      ctx.fillStyle = hg; ctx.shadowColor = '#ff8a2a'; ctx.shadowBlur = 30;
+      hg.addColorStop(0, P.half[0]); hg.addColorStop(0.4, P.half[1]);
+      hg.addColorStop(0.75, P.half[2]); hg.addColorStop(1, P.flameEnd);
+      ctx.fillStyle = hg; ctx.shadowColor = P.half[2]; ctx.shadowBlur = 30;
       // True half-disc: sampled outer arc (away from the core)
       // closed by a jagged broken chord facing the core.
       ctx.beginPath();
@@ -408,8 +423,8 @@ export function drawComet(ctx, c, t) {
     const fx = c.x - Math.cos(ang) * d, fy = c.y - Math.sin(ang) * d;
     const r = (30 - i * 5) * fs;
     const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, r);
-    fg.addColorStop(0, `rgba(255,${190 - i * 28},60,${0.75 - i * 0.13})`);
-    fg.addColorStop(1, 'rgba(255,60,120,0)');
+    fg.addColorStop(0, P.flame(i));
+    fg.addColorStop(1, P.flameEnd);
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, r, 0, 7); ctx.fill();
   }
   // Dotted trail OVER the flame tail (polish8 eye: flame swallowed it):
@@ -421,9 +436,9 @@ export function drawComet(ctx, c, t) {
   // their fall path reads at thumb size, not just their cores.
   const trailW = Math.max(10, c.r * 0.30) * (c.hazard ? 1.4 : 1);
   for (const [wdt, col] of [[trailW + 8, 'rgba(46,8,40,.55)'],
-                            [trailW, c.hazard ? '#fff6cf' : '#ffe9a8']]) {
+                            [trailW, c.hazard && !ice ? '#fff6cf' : P.trail]]) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
-    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+    ctx.shadowColor = P.glow; ctx.shadowBlur = 10;
     ctx.beginPath();
     for (let i = 0; i <= 14; i++) {
       const dt = i * 0.055, px = c.x - c.vx * dt, py = c.y - c.vy * dt + 260 * dt * dt;
@@ -435,9 +450,9 @@ export function drawComet(ctx, c, t) {
   ctx.setLineDash([]); ctx.shadowBlur = 0;
   // Core: white-hot centre, orange shell, pink rim — the one glowing focal.
   const core = ctx.createRadialGradient(c.x - 8, c.y - 10, 3, c.x, c.y, c.r + 16);
-  core.addColorStop(0, '#ffffff'); core.addColorStop(0.35, '#ffe45e');
-  core.addColorStop(0.68, '#ff8a2a'); core.addColorStop(1, 'rgba(255,47,150,0)');
-  ctx.fillStyle = core; ctx.shadowColor = '#ff8a2a'; ctx.shadowBlur = 42 + c.r * 0.35;
+  core.addColorStop(0, P.core[0]); core.addColorStop(0.35, P.core[1]);
+  core.addColorStop(0.68, P.core[2]); core.addColorStop(1, P.core[3]);
+  ctx.fillStyle = core; ctx.shadowColor = P.core[2]; ctx.shadowBlur = 42 + c.r * 0.35;
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r + 14, 0, 7); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#fff7d6'; ctx.beginPath(); ctx.arc(c.x - 6, c.y - 8, 11, 0, 7); ctx.fill();
@@ -451,7 +466,7 @@ export function drawComet(ctx, c, t) {
     for (const [wdt, col, dx] of [[Math.max(7, c.r * 0.16), 'rgba(46,4,40,.92)', 0],
                                   [Math.max(3, c.r * 0.06), '#ffffff', c.r * 0.07]]) {
       ctx.strokeStyle = col; ctx.lineWidth = wdt;
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
+      ctx.shadowColor = P.glow; ctx.shadowBlur = 12;
       ctx.beginPath();
       pts.forEach(([px, py], i) => i
         ? ctx.lineTo(c.x + px * c.r + dx, c.y + py * c.r)
