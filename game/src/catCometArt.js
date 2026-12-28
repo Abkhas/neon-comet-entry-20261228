@@ -9,12 +9,15 @@ export const HEAD_TOP = 330; // forehead line the comet bounces on. Polish8:
 // cropped the chin/body at the band's bottom edge. Cover/end keep their
 // lower framing via draw offsets in game60.js.
 
-export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0) {
+export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy = 0) {
   const hw = headHalf, top = HEAD_TOP + lift + squash * 10;
   const cy = top + 92;
   const ry = 104 * Math.pow(hw / 138, 0.35); // cover giant head grows taller, not just wider
   ctx.save();
-  ctx.translate(x, 0);
+  // Polish19 (gate22 fix 4): dy shifts the WHOLE cat (head, body,
+  // paws, tail) so staged/cover/end framing shows the complete
+  // cat in frame instead of a head cropped by the bottom bar.
+  ctx.translate(x, dy);
   // Contact shadow / rooftop pool of light under the cat.
   const pool = ctx.createRadialGradient(0, 612, 10, 0, 612, hw * 1.7);
   pool.addColorStop(0, 'rgba(255,90,200,.42)'); pool.addColorStop(1, 'rgba(255,90,200,0)');
