@@ -60,6 +60,62 @@ export function drawCity(ctx, city, t) {
   for (const back of [true, false]) {
     for (const b of city.filter(x => (x.row === 0) === back)) {
       const base = 606;
+      if (!b.standing && b.collapsing) {
+        // Polish12 (gate15 fix 1): a building MID-COLLAPSE — the whole
+        // tower still near full height but tipping off its base, roof
+        // chunk shearing away, debris + dust bursting out. This is the
+        // late shot's verb-made-visible (a miss landing right now),
+        // distinct from the settled cracked stumps around it. Real
+        // misses set collapsing on the smashed building (game60.js);
+        // it settles into the cracked stump below as collapseT → 1.
+        const rng = makeRng(b.seed), p = Math.min(1, b.collapsing);
+        const tilt = 0.16 * p, cxB = b.x + b.w / 2;
+        ctx.save();
+        ctx.translate(cxB, base); ctx.rotate(tilt); ctx.translate(-cxB, -base);
+        const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
+        g.addColorStop(0, '#7a3fd0'); g.addColorStop(0.55, '#4a248f'); g.addColorStop(1, '#261447');
+        ctx.fillStyle = g; ctx.fillRect(b.x, b.top + 14, b.w, base - b.top - 14);
+        ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 4;
+        ctx.shadowColor = '#ff5d7a'; ctx.shadowBlur = 14;
+        ctx.strokeRect(b.x, b.top + 14, b.w, base - b.top - 14); ctx.shadowBlur = 0;
+        // Shearing roof chunk, offset further than the body.
+        ctx.fillStyle = '#5a2ea6';
+        ctx.beginPath();
+        ctx.moveTo(b.x - 4 + p * 26, b.top + 16); ctx.lineTo(b.x + 10 + p * 34, b.top - 18);
+        ctx.lineTo(b.x + b.w + 6 + p * 30, b.top - 8); ctx.lineTo(b.x + b.w + p * 22, b.top + 18);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 4; ctx.stroke();
+        // One huge glowing fault zig-zagging the full face.
+        ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 16;
+        ctx.beginPath();
+        let fx = b.x + b.w * 0.3; ctx.moveTo(fx, b.top + 20);
+        for (let s = 1; s <= 6; s++) { fx += (s % 2 ? 22 : -18); ctx.lineTo(fx, b.top + 20 + (base - b.top - 30) * s / 6); }
+        ctx.stroke(); ctx.shadowBlur = 0;
+        // Lit windows still on in the falling tower.
+        ctx.fillStyle = 'rgba(255,224,110,.95)';
+        for (let e = 0; e < 8; e++)
+          ctx.fillRect(b.x + 10 + (e % 3) * 24, b.top + 44 + Math.floor(e / 3) * 42, 11, 15);
+        ctx.restore();
+        // Debris chunks + dust burst outside the tilt, frozen mid-air.
+        for (let e = 0; e < 9; e++) {
+          const dx = b.x - 26 + rng() * (b.w + 72), dy = b.top + 10 + rng() * 190;
+          ctx.save(); ctx.translate(dx, dy); ctx.rotate(rng() * 3);
+          ctx.fillStyle = e % 3 ? '#8a5ae0' : '#ffb02a';
+          ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 8;
+          const s = 9 + rng() * 15; ctx.fillRect(-s / 2, -s / 2, s, s * 0.7);
+          ctx.restore();
+        }
+        for (let e = 0; e < 5; e++) {
+          ctx.fillStyle = `rgba(210,190,240,${0.34 - e * 0.05})`;
+          ctx.beginPath();
+          ctx.ellipse(cxB - 40 + e * 24, base - 16 - (e % 2) * 26, 44, 20, 0, 0, 7); ctx.fill();
+        }
+        const ember = ctx.createRadialGradient(cxB, base, 4, cxB, base, 90);
+        ember.addColorStop(0, 'rgba(255,110,60,.55)'); ember.addColorStop(1, 'rgba(255,110,60,0)');
+        ctx.fillStyle = ember; ctx.fillRect(cxB - 90, base - 40, 180, 46);
+        continue;
+      }
       if (!b.standing) {
         // Cracked tower, not a stump: it keeps ~72% of its height with a
         // jagged broken top, dark facade, one big glowing crack down the

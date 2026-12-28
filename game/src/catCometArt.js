@@ -204,14 +204,21 @@ export function drawComet(ctx, c, t) {
   // Predicted trajectory ahead: thick cyan dots ending in an arrowhead, so
   // where the comet is GOING (onto the centre marker, or onto a roof) is
   // unmistakable in a still.
-  if (c.vy > 0) {
-  ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 8;
+  // Polish12 (gate15 fix 1): the arc shows BOTH ways — a falling comet's
+  // path onto its target building, and a just-headbutted comet's rebound
+  // arc away from the crown (vy<0 while still low, or flagged showArc) —
+  // so contact → trajectory reads in a still, not just the ball.
+  if (c.vy > 0 || c.showArc || (c.vy < 0 && c.y > HEAD_TOP - 190)) {
+  ctx.setLineDash([2, 15]); ctx.strokeStyle = 'rgba(120,240,255,.95)'; ctx.lineWidth = 9;
   ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
   ctx.beginPath();
   let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
   for (let i = 0; i <= 16; i++) {
     const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 260 * dt * dt;
-    if (py > HEAD_TOP + 30) break;
+    // Falling clear of the cat: run the arc all the way onto the roof it
+    // will smash; falling at the cat: stop at the forehead line.
+    if (py > (c.arcFloor ?? (c.targetRoof && c.vy > 0 ? 548 : HEAD_TOP + 30))) break;
+    if (px < 8 || px > 1016 || py < 36) break;
     i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     ex = px; ey = py; pvx = c.vx; pvy = c.vy + 520 * dt;
   }
