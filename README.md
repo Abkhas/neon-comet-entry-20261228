@@ -16,12 +16,12 @@ under the boss comet, and celebrates with a raised paw at dawn);
 edge it to aim the
 rebound toward spark clusters. Every miss smashes exactly **one of the 24 lit
 buildings** (a giant red **-1** over the tower caught mid-collapse), left
-cracked, smoking and glowing (a giant red **-1 ROOF** names the loss).
+cracked, smoking and glowing (a giant red **-1 / ROOF** pill names the loss).
 The clock is its own giant **solid-white timer pill** (clock face +
 black `17s` + drain bar, red under 10s) and the HUD sign carries the
 run in giant labeled blocks — **WAVE FIVE** spelled out over six progress pips (the
 last ringed red for the boss ahead; no wave digit to misread),
-**ROOF RAIN**, giant **SCORE 9,400** (five figures, 13,200 late) and **BUILDINGS 19/24** over a 24-segment
+**ROOF RAIN**, giant **SCORE 9,400** (five figures, 13,200 late, labels demoted so the digits carry) and **BUILDINGS 19/24** over a 24-segment
 roof bar (lit = standing, dark red = smashed) — nothing else
 competing with the action. Comets are
 **warm orange-gold with a thick dark outline and a white core** (the boss
@@ -51,12 +51,13 @@ score giant on a glossy gold pill (★ NEW BEST when you beat it), one giant
 **★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
-same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
-gold **▶ PLAY 60s** button (the loop demoted small inside it:
-**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one small
-**SPACE / DRAG** chip) carries the 60-second token under the glossy
-title and the one giant gold hook line (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**) —
-title / hook / PLAY is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
+same by tap. **◀ ▶** / A·D / drag slides the cat — the cover fills the
+frame: glossy title, the one gold hook line on a solid band
+(**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), the giant cat centred
+leaping into the headbutt, and a single full-width gold
+**▶ PLAY 60s** button across the bottom (the loop and controls demoted
+small inside it: **SLIDE → HEADBUTT → SAVE ROOFS · SPACE / DRAG**) —
+title / hook / cat / PLAY is the whole ranked cover stack, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
