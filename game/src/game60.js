@@ -1087,14 +1087,32 @@ export class HeadbuttComet60 {
       // WAVE 5/6 on ONE line, label touching the digits at digit
       // size, auto-fit to the sign, no glow, thin ink, spaced
       // slash so the digits cannot merge.
-      const waveStr = `WAVE ${wave} / ${WAVES}`;
-      let waveSize = 72;
-      ctx.font = `900 ${waveSize}px Arial, sans-serif`;
-      while (ctx.measureText(waveStr).width + waveStr.length * 2 > 322 && waveSize > 40) {
-        waveSize -= 2; ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+      if (boss) {
+        // Polish43 (gate53: WAVE 6/6 exact stuck 8/34 vs WAVE 5/6
+        // 30/34 at same size/ink): boss wave only, segmented like
+        // COMBO — WAVE label at 50, the 6/6 fraction as giant 80px
+        // pure-white digits with a spaced slash, so the pair cannot
+        // merge or garble at 384. WAVE 5/6 path below unchanged.
+        const segs = [['WAVE ', 50, '#ffb3c1'], [`${wave}`, 80, '#ffffff'],
+          [' / ', 44, '#ffb3c1'], [`${WAVES}`, 80, '#ffffff']];
+        let segW = 0;
+        for (const [t, sz] of segs) { ctx.font = `900 ${sz}px Arial, sans-serif`; segW += ctx.measureText(t).width; }
+        let segX = sx - segW / 2;
+        for (const [t, sz, col] of segs) {
+          ctx.font = `900 ${sz}px Arial, sans-serif`;
+          const tw = ctx.measureText(t).width;
+          this.text(ctx, t, segX, 192, sz, col, 'left', 0, true, 0, 40);
+          segX += tw;
+        }
+      } else {
+        const waveStr = `WAVE ${wave} / ${WAVES}`;
+        let waveSize = 72;
+        ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+        while (ctx.measureText(waveStr).width + waveStr.length * 2 > 322 && waveSize > 40) {
+          waveSize -= 2; ctx.font = `900 ${waveSize}px Arial, sans-serif`;
+        }
+        this.text(ctx, waveStr, sx, 192, waveSize, '#4df7ff', 'center', 0, true, 2, 40);
       }
-      this.text(ctx, waveStr, sx, 192, waveSize, // polish42: WAVE 6/6 same size/weight/spacing as 5/6, brighter ink (gate52 exact 8/34 vs 28/34)
-        boss ? '#ffb3c1' : '#4df7ff', 'center', 0, true, 2, 40);
       ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(44, 244); ctx.lineTo(332, 244); ctx.stroke(); // polish37
       this.text(ctx, 'SCORE', sx, 268, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
@@ -1140,7 +1158,23 @@ export class HeadbuttComet60 {
       ctx.beginPath(); ctx.roundRect(384, 8, 416, 88, 20); ctx.stroke();
       // Polish42 (gate52: name read 25/34, segmented bar as HP only
       // 1/34): one explicit phrase MOTHER COMET HP 4/6 over the bar.
-      this.text(ctx, `MOTHER COMET HP ${this.bossHp}/${this.bossMax}`, 592, 36, 35, '#ffffff', 'center', 0, true, 1, 40);
+      // Polish43 (gate53: phrase 14/34 but HP 4/6 exact 0/34, tail
+      // garbled 4/4, 4/5): segmented — label at 30, the 4/6 digits
+      // giant 60px pure white with a spaced slash, same treatment
+      // as WAVE 6/6 and COMBO. Phrase kept, only numerals enlarged.
+      {
+        const segs = [['MOTHER COMET HP ', 30, '#ffb3c1'], [`${this.bossHp}`, 60, '#ffffff'],
+          [' / ', 34, '#ffb3c1'], [`${this.bossMax}`, 60, '#ffffff']];
+        let segW = 0;
+        for (const [t, sz] of segs) { ctx.font = `900 ${sz}px Arial, sans-serif`; segW += ctx.measureText(t).width; }
+        let segX = 592 - segW / 2;
+        for (const [t, sz, col] of segs) {
+          ctx.font = `900 ${sz}px Arial, sans-serif`;
+          const tw = ctx.measureText(t).width;
+          this.text(ctx, t, segX, 34, sz, col, 'left', 0, true, 0, 40);
+          segX += tw;
+        }
+      }
       for (let i = 0; i < this.bossMax; i++) {
         ctx.fillStyle = i < this.bossHp ? '#ff2f6d' : 'rgba(255,93,122,.22)';
         if (i < this.bossHp) { ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 8; }
@@ -1260,18 +1294,15 @@ export class HeadbuttComet60 {
       ctx.beginPath(); ctx.ellipse(170, 258, 100, 8, -0.04, 0, 7); ctx.fill();
       ctx.restore();
       this.text(ctx, '\u25b6 PLAY 60s', 316, 276, 62, '#2a1500', 'center', 0, true, 1, 40);
-      this.text(ctx, 'SLIDE \u2192 HEADBUTT \u2192 SAVE ROOFS', 316, 322, 28, '#5a3200', 'center', 0, true, 1, 40); // polish38 loop inside CTA
-      // Polish42 declutter (gate52 clutter 8/34, overlap 7/34 —
-      // "-1 ROOF box and SPACE/DRAG collide with the cat", mei/
-      // mellow/snow/brew splits): controls become a small solid
-      // dark chip under the CTA ending x344, clear of the cat
-      // (tail x410+), restoring p39's clean first screen.
-      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-      ctx.fillStyle = 'rgba(3,0,18,.94)';
-      ctx.beginPath(); ctx.roundRect(36, 362, 336, 46, 23); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(140,240,255,.8)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(36, 362, 336, 46, 23); ctx.stroke();
-      this.text(ctx, 'SPACE/DRAG TO SLIDE', 204, 386, 27, '#aefcff', 'center', 0, true, 0, 40);
+      // Polish43 (gate53 clutter 4/34, overlap 6/34, mei/mellow
+      // splits "competing text"): ONE cover text block cut — the
+      // separate SPACE/DRAG chip under the CTA is deleted and the
+      // controls merge into the CTA's second line, shortened
+      // (HEADBUTT already in the title): SPACE/DRAG -> SAVE ROOFS
+      // at 30px. Cover now reads title / hook / PLAY / -1 ROOF
+      // tableau / cat, nothing else; freed band y362-408 is clear
+      // sky/city, badge and roof untouched.
+      this.text(ctx, 'SPACE/DRAG \u2192 SAVE ROOFS', 316, 322, 30, '#5a3200', 'center', 0, true, 1, 40);
       // Polish41 brew-class tableau, polish42 shrunk: the roof
       // consequence beat stays bottom-left but the badge drops
       // 316x96 -> 252x76 and the slab narrows to x300, so neither
