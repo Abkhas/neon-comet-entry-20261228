@@ -833,16 +833,16 @@ export class HeadbuttComet60 {
       ctx.save();
       ctx.beginPath(); ctx.ellipse(728, 449, 220, 127, 0, 0, 7); ctx.clip();
       const sweep = ctx.createLinearGradient(540, 318, 820, 520);
-      sweep.addColorStop(0, 'rgba(255,255,255,.56)'); // polish53 first-screen grab: cat specular gloss +.10 only (gate64 ahmad softer/kiarash busier; no scale/density)
-      sweep.addColorStop(0.38, 'rgba(255,220,245,.15)'); // polish53 sweep mid +.10 so sheen reads at thumb, footprint unchanged
+      sweep.addColorStop(0, 'rgba(255,255,255,.51)'); // polish54 gloss halfway p52->p53 (+.05 only; gate65 p53 four .662 brisk .55, p52 four .613 brisk .80; no scale/density)
+      sweep.addColorStop(0.38, 'rgba(255,220,245,.10)'); // polish54 sweep mid halfway, footprint unchanged
       sweep.addColorStop(0.62, 'rgba(255,255,255,0)');
       ctx.fillStyle = sweep; ctx.fillRect(520, 318, 450, 262);
-      ctx.fillStyle = 'rgba(255,255,255,.64)';
-      ctx.beginPath(); ctx.ellipse(631, 366, 104, 27, -0.42, 0, 7); ctx.fill(); // polish53 specular +.10, same footprint
-      ctx.fillStyle = 'rgba(255,255,255,.54)';
-      ctx.beginPath(); ctx.ellipse(583, 338, 50, 14, -0.42, 0, 7); ctx.fill(); // polish53 second specular +.10
-      ctx.fillStyle = 'rgba(255,255,255,.26)';
-      ctx.beginPath(); ctx.ellipse(595, 478, 54, 18, -0.5, 0, 7); ctx.fill(); // polish53 cheek gloss +.10
+      ctx.fillStyle = 'rgba(255,255,255,.59)';
+      ctx.beginPath(); ctx.ellipse(631, 366, 104, 27, -0.42, 0, 7); ctx.fill(); // polish54 specular halfway, same footprint
+      ctx.fillStyle = 'rgba(255,255,255,.49)';
+      ctx.beginPath(); ctx.ellipse(583, 338, 50, 14, -0.42, 0, 7); ctx.fill(); // polish54 second specular halfway
+      ctx.fillStyle = 'rgba(255,255,255,.21)';
+      ctx.beginPath(); ctx.ellipse(595, 478, 54, 18, -0.5, 0, 7); ctx.fill(); // polish54 cheek gloss halfway
       const chin = ctx.createLinearGradient(0, 500, 0, 580);
       chin.addColorStop(0, 'rgba(20,2,60,0)'); chin.addColorStop(1, 'rgba(20,2,60,.34)');
       ctx.fillStyle = chin; ctx.fillRect(520, 500, 450, 82);
