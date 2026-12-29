@@ -60,7 +60,7 @@ export class HeadbuttComet60 {
     // airborne dy -48, and the warm comet rebounds up-right OFF the
     // crown (x810, clear of the title/rule/CTA stack ending x<=615) —
     // no title-comet collision, comet not sitting on the face.
-    this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
+    this.comets = [{ x: 864, y: 158, vx: 390, vy: -310, r: 78, // polish44: cover comet bigger focal (gate54 ahmad cover punch), still clear of ear/buttons/title
        trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
     this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
@@ -95,7 +95,7 @@ export class HeadbuttComet60 {
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
       this.catX = 745; this.squash = 0.2; // polish38: p36 cover cat restored
-      this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
+      this.comets = [{ x: 864, y: 158, vx: 390, vy: -310, r: 78, // polish44: cover comet bigger focal (gate54 ahmad cover punch), still clear of ear/buttons/title
        trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
       this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
       this.popups = [];
@@ -722,7 +722,7 @@ export class HeadbuttComet60 {
       wash.addColorStop(1, 'rgba(1,8,38,.74)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(745, 430, 60, 745, 430, 380); // polish38 p36
-      stage.addColorStop(0, 'rgba(0,225,255,.34)');
+      stage.addColorStop(0, 'rgba(0,225,255,.44)'); // polish44 stronger stage separation
       stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(340, 40, W - 340, H - 40);
@@ -752,7 +752,7 @@ export class HeadbuttComet60 {
       // brew90 + snowflower legs p24 won); p25 WAVE OF / gold
       // BEST / sign / timer / hazard kept outside the cover.
       const halo = ctx.createRadialGradient(720, 470, 40, 720, 470, 330); // polish38 p36
-      halo.addColorStop(0, 'rgba(255,150,70,.32)'); halo.addColorStop(0.55, 'rgba(255,60,170,.14)');
+      halo.addColorStop(0, 'rgba(255,150,70,.42)'); halo.addColorStop(0.55, 'rgba(255,60,170,.18)'); // polish44
       halo.addColorStop(1, 'rgba(255,60,170,0)');
       ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
       // Polish31 finished depth: one warm key light centred on the
@@ -760,7 +760,7 @@ export class HeadbuttComet60 {
       // comet sit in graded planes (not a flat purple wash). Title
       // only; play/end lighting byte-identical.
       const key = ctx.createRadialGradient(850, 192, 20, 850, 192, 430); // polish38 p36
-      key.addColorStop(0, 'rgba(255,190,90,.42)');
+      key.addColorStop(0, 'rgba(255,190,90,.54)'); // polish44
       key.addColorStop(0.45, 'rgba(255,110,60,.16)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(430, 0, W - 430, 640);
@@ -853,27 +853,27 @@ export class HeadbuttComet60 {
       ctx.save();
       ctx.beginPath(); ctx.ellipse(745, 449, 220, 127, 0, 0, 7); ctx.clip(); // polish38 p36 gloss, glossier cat kept
       const sweep = ctx.createLinearGradient(540, 318, 820, 520); // polish38 p36
-      sweep.addColorStop(0, 'rgba(255,255,255,.30)'); // polish36: glossier cover cat vs kiarash 3D pufferfish
+      sweep.addColorStop(0, 'rgba(255,255,255,.46)'); // polish44: glossier cover cat (gate54 ahmad/snow cover punch)
       sweep.addColorStop(0.38, 'rgba(255,220,245,.05)');
       sweep.addColorStop(0.62, 'rgba(255,255,255,0)');
       ctx.fillStyle = sweep; ctx.fillRect(520, 318, 450, 262); // polish38 p36
-      ctx.fillStyle = 'rgba(255,255,255,.38)';
-      ctx.beginPath(); ctx.ellipse(648, 366, 96, 24, -0.42, 0, 7); ctx.fill(); // polish38 p36
-      ctx.fillStyle = 'rgba(255,255,255,.30)';
-      ctx.beginPath(); ctx.ellipse(600, 338, 44, 12, -0.42, 0, 7); ctx.fill(); // polish38 p36 second specular
+      ctx.fillStyle = 'rgba(255,255,255,.54)';
+      ctx.beginPath(); ctx.ellipse(648, 366, 104, 27, -0.42, 0, 7); ctx.fill(); // polish44 bigger specular
+      ctx.fillStyle = 'rgba(255,255,255,.44)';
+      ctx.beginPath(); ctx.ellipse(600, 338, 50, 14, -0.42, 0, 7); ctx.fill(); // polish44 second specular up
       ctx.fillStyle = 'rgba(255,255,255,.16)';
       ctx.beginPath(); ctx.ellipse(612, 478, 54, 18, -0.5, 0, 7); ctx.fill(); // polish38 p36
       const chin = ctx.createLinearGradient(0, 500, 0, 580); // polish38 p36
       chin.addColorStop(0, 'rgba(20,2,60,0)'); chin.addColorStop(1, 'rgba(20,2,60,.34)');
       ctx.fillStyle = chin; ctx.fillRect(520, 500, 450, 82); // polish38 p36
       ctx.restore();
-      ctx.strokeStyle = 'rgba(255,190,110,.55)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255,190,110,.72)'; ctx.lineWidth = 6; // polish44 rim up ctx.lineCap = 'round';
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.ellipse(745, 449, 218, 125, 0, -0.95, -0.25); ctx.stroke(); // polish38 p36
       ctx.shadowBlur = 0;
       // Polish32: bright cyan-white crown rim against the teal
       // stage — silhouette edge survives the 384 thumb.
-      ctx.strokeStyle = 'rgba(190,252,255,.75)'; ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(190,252,255,.92)'; ctx.lineWidth = 6; // polish44 crown rim up
       ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
       ctx.beginPath(); ctx.ellipse(745, 449, 219, 126, 0, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke(); // polish38 p36
       ctx.shadowBlur = 0;
@@ -978,8 +978,8 @@ export class HeadbuttComet60 {
       // bar + variety strip REMOVED — title / plain hook line / gold
       // PLAY only, scrim back to 330 tall. Cat/comet art unchanged.
       const scrim = ctx.createLinearGradient(0, 0, 700, 0);
-      scrim.addColorStop(0, 'rgba(2,0,18,.84)'); // polish39 lighter scrim, city shows lower-left
-      scrim.addColorStop(0.72, 'rgba(2,0,18,.48)');
+      scrim.addColorStop(0, 'rgba(2,0,18,.93)'); // polish44 deeper scrim: title contrast punch, no new block
+      scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
       ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 364); // polish39 scrim ends under CTA under title/hook/PLAY, clear of cat face
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
@@ -989,7 +989,7 @@ export class HeadbuttComet60 {
       // extruded, no sparkles, no x-compression — p25's 110px
       // gloss stack is the cover brew/snow flipped away from).
       const titleLine = (str, y, top, base, shadow) => {
-        ctx.font = `900 94px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `900 98px ${FONT}`; // polish44 title up 94->98, safe top margin below ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         // Polish31: stepped 3D extrusion (4 offset layers) under
         // the gloss face — finished signage depth vs kiencx's 3D
         // title, same 94px size/position/stack.
@@ -997,25 +997,25 @@ export class HeadbuttComet60 {
           ctx.fillStyle = col; ctx.fillText(str, 36 + ox, y + oy);
         }
         ctx.lineWidth = 15; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y); // polish35: bold ink restored (gate45: p34 softer title = flatter hook, ahmad/yowl flipped)
-        const tg = ctx.createLinearGradient(0, y - 46, 0, y + 46);
+        const tg = ctx.createLinearGradient(0, y - 48, 0, y + 48); // polish44
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
-        ctx.shadowColor = base; ctx.shadowBlur = 20; // polish35: title glow restored
+        ctx.shadowColor = base; ctx.shadowBlur = 26; // polish44 title glow up
         ctx.fillStyle = tg; ctx.fillText(str, 36, y); ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; // polish35: gloss band restored
-        ctx.save(); ctx.beginPath(); ctx.rect(30, y - 48, 620, 20); ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,.96)'; // polish44 gloss band brighter/taller
+        ctx.save(); ctx.beginPath(); ctx.rect(30, y - 50, 640, 24); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
         ctx.fillStyle = 'rgba(255,255,255,.38)'; // softer second sheen below the band
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 28, 620, 12); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
       };
-      titleLine('HEADBUTT', 52, '#4df7ff', '#0090ff', '#7a0a6e');
-      titleLine('THE COMET', 142, '#ff8ae8', '#ff2f96', '#0a4a7a');
+      titleLine('HEADBUTT', 72, '#7df9ff', '#00a6ff', '#7a0a6e'); // polish44 brighter ink + top margin (gate54 title clipped)
+      titleLine('THE COMET', 160, '#ffb0f0', '#ff2f96', '#0a4a7a');
       // Polish35 (gate45: deleting the hook cost ahmad/yowl clean
       // wins -> clean losses, "hook less punchy"; brew/kiencx covers
       // state stakes in one line under the title): hook RESTORED in
       // the brew/kiencx rank — title / gold hook / giant PLAY / loop
       // — bigger than p33's 28px, and it explains the 19/24 counter.
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 208, 34, '#ffe45e', 'left', 8, true, 0); // polish38 p36 hook rank restored (band deleted)
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 218, 33, '#ffe45e', 'left', 10, true, 0); // polish44 hook up a rank, same line
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -1061,10 +1061,10 @@ export class HeadbuttComet60 {
       ctx.fillRect(54, 104, 268, 10); // polish37
       ctx.fillStyle = low ? '#ffffff' : '#ff2f96';
       ctx.fillRect(54, 104, 268 * remain / RUN_SECONDS, 10); // polish37
-      this.panel(ctx, 16, 130, 344, 384, 'rgba(3,0,18,.97)'); // polish37 wider sign: score/buildings digits up, same four blocks
+      this.panel(ctx, 16, 130, 344, boss ? 432 : 384, 'rgba(3,0,18,.97)'); // polish44 boss sign taller: WAVE+HP grouped in ONE panel, play sign unchanged
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.65)';
       ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(16, 130, 344, 384, 20); ctx.stroke(); // polish37
+      ctx.beginPath(); ctx.roundRect(16, 130, 344, boss ? 432 : 384, 20); ctx.stroke(); // polish44
       const sx = 188; // polish37
       // Polish33 (gate42: "WAVE 5/6 OF 8" misread in 15/32 calls —
       // the denominator 6 glyph merges into 8 at 384): the OF-6
@@ -1101,7 +1101,7 @@ export class HeadbuttComet60 {
         for (const [t, sz, col] of segs) {
           ctx.font = `900 ${sz}px Arial, sans-serif`;
           const tw = ctx.measureText(t).width;
-          this.text(ctx, t, segX, 192, sz, col, 'left', 0, true, 0, 40);
+          this.text(ctx, t, segX, 184, sz, col, 'left', 0, true, 0, 40); // polish44 WAVE up to group with HP strip below
           segX += tw;
         }
       } else {
@@ -1113,20 +1113,52 @@ export class HeadbuttComet60 {
         }
         this.text(ctx, waveStr, sx, 192, waveSize, '#4df7ff', 'center', 0, true, 2, 40);
       }
-      ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(44, 244); ctx.lineTo(332, 244); ctx.stroke(); // polish37
-      this.text(ctx, 'SCORE', sx, 268, 38, '#aefcff', 'center', 0, true, 8, 40); // polish37 label demoted, number is the hero
+      if (boss) {
+        // Polish44 (gate54: MOTHER COMET HP phrase 0/34, 4/6
+        // misattributed as combo/power from its separate top
+        // panel): HP moves INSIDE the sign, directly under
+        // WAVE 6/6 in one red sub-panel — WAVE / MOTHER COMET /
+        // HP 4 / 6 / segmented bar read as one grouped boss
+        // block; HP at digit class beside the numerals so the
+        // label binds to 4/6. Top panel deleted; SCORE/
+        // BUILDINGS shift down inside the taller boss sign.
+        ctx.fillStyle = 'rgba(46,2,18,.97)';
+        ctx.beginPath(); ctx.roundRect(32, 214, 312, 118, 18); ctx.fill();
+        ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.roundRect(32, 214, 312, 118, 18); ctx.stroke();
+        this.text(ctx, 'MOTHER COMET', sx, 242, 32, '#ffb3c1', 'center', 0, true, 1, 40); // polish44 round2: fits strip width
+        const hpSegs = [['HP ', 52, '#ff5d7a'], [`${this.bossHp}`, 64, '#ffffff'],
+          [' / ', 40, '#ffb3c1'], [`${this.bossMax}`, 64, '#ffffff']];
+        let hpW = 0;
+        for (const [t, sz] of hpSegs) { ctx.font = `900 ${sz}px Arial, sans-serif`; hpW += ctx.measureText(t).width; }
+        let hpX = sx - hpW / 2;
+        for (const [t, sz, col] of hpSegs) {
+          ctx.font = `900 ${sz}px Arial, sans-serif`;
+          const tw = ctx.measureText(t).width;
+          this.text(ctx, t, hpX, 286, sz, col, 'left', 0, true, 0, 40);
+          hpX += tw;
+        }
+        for (let i = 0; i < this.bossMax; i++) {
+          ctx.fillStyle = i < this.bossHp ? '#ff2f6d' : 'rgba(255,93,122,.22)';
+          if (i < this.bossHp) { ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 8; }
+          ctx.beginPath(); ctx.roundRect(41 + i * 50, 308, 44, 13, 5); ctx.fill(); ctx.shadowBlur = 0;
+        }
+      } else {
+        ctx.strokeStyle = 'rgba(140,240,255,.4)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(44, 244); ctx.lineTo(332, 244); ctx.stroke(); // polish37
+      }
+      this.text(ctx, 'SCORE', sx, boss ? 350 : 268, boss ? 32 : 38, '#aefcff', 'center', 0, true, 8, 40); // polish44 boss shift under grouped HP strip
       { // polish36: 5-figure score auto-fit inside the sign (9,400 -> 13,200)
         const scoreStr = this.score.toLocaleString('en-US');
-        let scoreSize = 104; // polish37: 9,400 at 104 (was 92), 13,200 auto-fits wider sign
+        let scoreSize = boss ? 92 : 104; // polish44 boss digits 92 inside taller grouped sign; play 104 kept
         ctx.font = `900 ${scoreSize}px Arial, sans-serif`;
         while (ctx.measureText(scoreStr).width + scoreStr.length * 4 > 320 && scoreSize > 56) {
           scoreSize -= 2; ctx.font = `900 ${scoreSize}px Arial, sans-serif`;
         }
-        this.text(ctx, scoreStr, sx, 322, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish37 no glow/thin ink: leading digit garbled 9->3/5, 13->15 at thumb (gate47)
+        this.text(ctx, scoreStr, sx, boss ? 400 : 322, scoreSize, '#ffffff', 'center', 0, true, 4, 40); // polish44 boss shift
       }
-      this.text(ctx, 'BUILDINGS', sx, 390, 38, '#ffe45e', 'center', 0, true, 6, 40); // polish37 label demoted, count hero
-      this.text(ctx, `${standing}/24`, sx, 448, 104, // polish39 count up after name-row deletion // polish37 count up 88->96, no glow/thin ink (19/24 exact 3/32 gate47)
+      this.text(ctx, 'BUILDINGS', sx, boss ? 444 : 390, boss ? 32 : 38, '#ffe45e', 'center', 0, true, 6, 40); // polish44 boss shift
+      this.text(ctx, `${standing}/24`, sx, boss ? 494 : 448, boss ? 92 : 104, // polish44 boss count 92, play 104 kept
         standing <= 6 ? '#ff5d7a' : '#ffe45e', 'center', 0, true, 8, 40);
       // Polish33 lives picture (gate42 ahmad hearts / brew danger-
       // lives read): 24 roof segments under the count, lit gold =
@@ -1136,7 +1168,7 @@ export class HeadbuttComet60 {
         const bx2 = 40 + i * 12.4; // polish37 segments span wider sign
         ctx.fillStyle = i < standing ? '#ffd76a' : 'rgba(255,93,122,.30)';
         if (i < standing) { ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 6; }
-        ctx.beginPath(); ctx.roundRect(bx2, 490, 10, 14, 3); ctx.fill(); ctx.shadowBlur = 0; // polish37
+        ctx.beginPath(); ctx.roundRect(bx2, boss ? 536 : 490, 10, 14, 3); ctx.fill(); ctx.shadowBlur = 0; // polish44 boss shift
       }
     }
     // Polish19 (gate22 fix 1): the old WAVE 6 top banner is gone
@@ -1150,37 +1182,9 @@ export class HeadbuttComet60 {
     // (real bossHp, chipped by every headbutt), clear of the
     // timer pill (ends x360), the buttons (start x811) and the
     // boss comet itself (top y100 in the staged late frame).
-    if ((this.mode === 'playing' || this.mode === 'paused') && wave === BOSS_WAVE && this.bossHp > 0) {
-      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-      this.panel(ctx, 384, 8, 416, 88, 'rgba(46,2,18,.97)');
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(384, 8, 416, 88, 20); ctx.stroke();
-      // Polish42 (gate52: name read 25/34, segmented bar as HP only
-      // 1/34): one explicit phrase MOTHER COMET HP 4/6 over the bar.
-      // Polish43 (gate53: phrase 14/34 but HP 4/6 exact 0/34, tail
-      // garbled 4/4, 4/5): segmented — label at 30, the 4/6 digits
-      // giant 60px pure white with a spaced slash, same treatment
-      // as WAVE 6/6 and COMBO. Phrase kept, only numerals enlarged.
-      {
-        const segs = [['MOTHER COMET HP ', 30, '#ffb3c1'], [`${this.bossHp}`, 60, '#ffffff'],
-          [' / ', 34, '#ffb3c1'], [`${this.bossMax}`, 60, '#ffffff']];
-        let segW = 0;
-        for (const [t, sz] of segs) { ctx.font = `900 ${sz}px Arial, sans-serif`; segW += ctx.measureText(t).width; }
-        let segX = 592 - segW / 2;
-        for (const [t, sz, col] of segs) {
-          ctx.font = `900 ${sz}px Arial, sans-serif`;
-          const tw = ctx.measureText(t).width;
-          this.text(ctx, t, segX, 34, sz, col, 'left', 0, true, 0, 40);
-          segX += tw;
-        }
-      }
-      for (let i = 0; i < this.bossMax; i++) {
-        ctx.fillStyle = i < this.bossHp ? '#ff2f6d' : 'rgba(255,93,122,.22)';
-        if (i < this.bossHp) { ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 8; }
-        ctx.beginPath(); ctx.roundRect(408 + i * 62, 62, 54, 22, 6); ctx.fill(); ctx.shadowBlur = 0;
-      }
-    }
+    // Polish44: the separate top MOTHER COMET HP panel is
+    // DELETED — HP lives in the sign's grouped boss block
+    // under WAVE 6/6 (above), so 4/6 cannot read as combo.
     // Polish41: persistent combo badge in real play (staged play
     // carries COMBO x6 in the PERFECT pill instead, no duplicate).
     if (!this.shot && (this.mode === 'playing' || this.mode === 'paused') && this.combo >= 3) {
@@ -1293,7 +1297,7 @@ export class HeadbuttComet60 {
       ctx.fillStyle = 'rgba(255,255,255,.40)';
       ctx.beginPath(); ctx.ellipse(170, 258, 100, 8, -0.04, 0, 7); ctx.fill();
       ctx.restore();
-      this.text(ctx, '\u25b6 PLAY 60s', 316, 276, 62, '#2a1500', 'center', 0, true, 1, 40);
+      this.text(ctx, '\u25b6 PLAY 60s', 316, 274, 68, '#2a1500', 'center', 0, true, 1, 40); // polish44 PLAY up, merged controls line kept
       // Polish43 (gate53 clutter 4/34, overlap 6/34, mei/mellow
       // splits "competing text"): ONE cover text block cut — the
       // separate SPACE/DRAG chip under the CTA is deleted and the
@@ -1313,8 +1317,8 @@ export class HeadbuttComet60 {
       ctx.moveTo(28, 640); ctx.lineTo(28, 572); ctx.lineTo(128, 558);
       ctx.lineTo(168, 578); ctx.lineTo(228, 560); ctx.lineTo(300, 574);
       ctx.lineTo(300, 640); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#ff7a3c'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-      ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 10;
+      ctx.strokeStyle = '#ff7a3c'; ctx.lineWidth = 7; ctx.lineCap = 'round'; // polish44 tableau roof punch
+      ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 18;
       ctx.beginPath();
       ctx.moveTo(28, 572); ctx.lineTo(128, 558); ctx.lineTo(168, 578);
       ctx.lineTo(228, 560); ctx.lineTo(300, 574); ctx.stroke(); ctx.shadowBlur = 0;
@@ -1334,7 +1338,7 @@ export class HeadbuttComet60 {
       ctx.beginPath(); ctx.roundRect(36, 424, 252, 76, 24); ctx.fill(); ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.roundRect(36, 424, 252, 76, 24); ctx.stroke();
-      this.text(ctx, '-1 ROOF', 162, 464, 54, '#ff5d7a', 'center', 0, true, 3, 40);
+      this.text(ctx, '-1 ROOF', 164, 464, 56, '#ff8098', 'center', 0, true, 3, 40); // polish44 badge ink/size up, badge box unchanged
       ctx.fillStyle = '#ff5d7a';
       ctx.beginPath();
       ctx.moveTo(140, 500); ctx.lineTo(184, 500); ctx.lineTo(162, 528);

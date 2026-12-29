@@ -32,7 +32,7 @@ trajectory arc into an impact star), so player → comet → building
 reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6 under a named **MOTHER COMET** segmented HP bar labelled **MOTHER COMET HP** beside giant white **4 / 6** digits (6 headbutts break her for +1,000), the sign turning red **WAVE 6 / 6**, hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6, the sign turning red **WAVE 6 / 6** with the boss grouped directly under it in one red sub-panel — **MOTHER COMET** over **HP 4 / 6** in giant white digits over its segmented HP bar (6 headbutts break her for +1,000), hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -54,8 +54,8 @@ ranked lines: glossy title, the one giant gold hook line
 (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), and a giant gold
 **▶ PLAY 60s** button (controls merged into its second line:
 **SPACE/DRAG → SAVE ROOFS**, no separate chip) plus a **-1 ROOF** badge over a cracked foreground roof — title / hook / PLAY is the whole ranked
-cover stack, the giant cat leaping into the headbutt at full size, the
-glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
+cover stack, the giant glossy cat leaping into the headbutt at full size, the
+bigger glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
 
