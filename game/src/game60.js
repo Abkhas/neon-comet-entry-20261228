@@ -702,8 +702,8 @@ export class HeadbuttComet60 {
       wash.addColorStop(1, 'rgba(1,8,38,.74)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(745, 430, 60, 745, 430, 380);
-      stage.addColorStop(0, 'rgba(0,225,255,.48)'); // polish51 midpoint p49->p50 focal light: teal stage halfway
-      stage.addColorStop(0.55, 'rgba(0,170,230,.18)');
+      stage.addColorStop(0, 'rgba(0,225,255,.52)'); // polish50 brew first-screen: brighter teal stage (focal light only)
+      stage.addColorStop(0.55, 'rgba(0,170,230,.20)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(340, 40, W - 340, H - 40);
     }
@@ -732,7 +732,7 @@ export class HeadbuttComet60 {
       // brew90 + snowflower legs p24 won); p25 WAVE OF / gold
       // BEST / sign / timer / hazard kept outside the cover.
       const halo = ctx.createRadialGradient(720, 470, 40, 720, 470, 330);
-      halo.addColorStop(0, 'rgba(255,150,70,.44)'); halo.addColorStop(0.55, 'rgba(255,60,170,.19)'); // polish51 halo halfway, kept inside cat bounds
+      halo.addColorStop(0, 'rgba(255,150,70,.46)'); halo.addColorStop(0.55, 'rgba(255,60,170,.20)'); // polish50 halo lift, kept inside cat bounds
       halo.addColorStop(1, 'rgba(255,60,170,0)');
       ctx.fillStyle = halo; ctx.fillRect(200, 0, W - 200, H);
       // Polish31 finished depth: one warm key light centred on the
@@ -740,8 +740,8 @@ export class HeadbuttComet60 {
       // comet sit in graded planes (not a flat purple wash). Title
       // only; play/end lighting byte-identical.
       const key = ctx.createRadialGradient(850, 192, 20, 850, 192, 430);
-      key.addColorStop(0, 'rgba(255,190,90,.56)'); // polish51 comet key halfway
-      key.addColorStop(0.45, 'rgba(255,110,60,.17)');
+      key.addColorStop(0, 'rgba(255,190,90,.58)'); // polish50 comet key lift (advice: cap below blowout)
+      key.addColorStop(0.45, 'rgba(255,110,60,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(430, 0, W - 430, 640);
       const vig = ctx.createRadialGradient(512, 300, 340, 512, 320, 820);
@@ -847,14 +847,14 @@ export class HeadbuttComet60 {
       chin.addColorStop(0, 'rgba(20,2,60,0)'); chin.addColorStop(1, 'rgba(20,2,60,.34)');
       ctx.fillStyle = chin; ctx.fillRect(520, 500, 450, 82);
       ctx.restore();
-      ctx.strokeStyle = 'rgba(255,190,110,.79)'; ctx.lineWidth = 6.5; ctx.lineCap = 'round'; // polish51 warm rim halfway
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
+      ctx.strokeStyle = 'rgba(255,190,110,.86)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; // polish50 bolder warm rim = silhouette contrast
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
       ctx.beginPath(); ctx.ellipse(728, 449, 218, 125, 0, -0.95, -0.25); ctx.stroke();
       ctx.shadowBlur = 0;
       // Polish32: bright cyan-white crown rim against the teal
       // stage — silhouette edge survives the 384 thumb.
-      ctx.strokeStyle = 'rgba(190,252,255,.945)'; ctx.lineWidth = 6.5; // polish51 crown rim exact halfway
-      ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 14;
+      ctx.strokeStyle = 'rgba(190,252,255,.97)'; ctx.lineWidth = 7; // polish50 crown rim near-full, gradient headroom kept
+      ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 16;
       ctx.beginPath(); ctx.ellipse(728, 449, 219, 126, 0, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
       ctx.shadowBlur = 0;
     }
