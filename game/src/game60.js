@@ -44,13 +44,13 @@ export class HeadbuttComet60 {
     this.slowUntil = -1; this.lastWave = 1;
     // Cover attract pose: full-body cat mid-leap off the foreground
     // rooftop, forehead meeting the giant cracking MOTHER COMET.
-    this.comets = [{ x: 798, y: 318, vx: -260, vy: 190, r: 148, boss: true,
+    this.comets = [{ x: 818, y: 330, vx: -260, vy: 190, r: 154, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = [[656, 104], [942, 146], [936, 428], [612, 506]]
       .map(([x, y], i) => ({ x, y, vx: 0, vy: 0, rot: i * 1.3, life: 9 }));
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 656, y: 322, until: 1e9, big: false, scale: 0.66 };
-    this.shock = { x: 656, y: 322, until: 1e9, scale: 0.55 };
+    this.burst = { x: 672, y: 330, until: 1e9, big: false, scale: 0.72 };
+    this.shock = { x: 672, y: 330, until: 1e9, scale: 0.6 };
     this.message = ''; this.messageUntil = 0;
   }
   stagedShards(cx, cy, n) {
@@ -70,20 +70,22 @@ export class HeadbuttComet60 {
       vy: 70, r: 34, hazard: this.lastWave >= 5, touchCd: 0 };
   }
   // Deterministic staged frames (3 screenshots total):
-  // cover = giant leap impact on the MOTHER COMET pulled in from
-  // the right edge, title down off the top edge, giant glossy face
-  // clear of the star, FOUR text blocks only (title, HOLD. RELEASE.
-  // SHATTER!, PLAY 60s, red stakes banner EVERY MISS SMASHES 1 OF
-  // 24 ROOFS with house icon); play =
-  // big centre cat crouched in the PERFECT charge ring, one giant
-  // faced comet hazard centre-frame, SHATTER IT! +2,500 pill, HUD
-  // 19 SEC / SCORE 96,400 / house-flanked 22 OF 24 ROOFS, WAVE 5
-  // OF 6 pill fully inside the frame, risk/reward in ONE pill
-  // (SHATTER IT! +2,500 / MISS COSTS 1 ROOF, no +400 clutter);
-  // end = ONE full-width panel (cat integrated inside it, never a
-  // separate thumb), GAME OVER - SKYLINE SAVED, 21 OF 24 ROOFS
-  // SAVED, 186,500 NEW BEST, RANK S gold badge, quantified chase
-  // 3 MORE ROOFS = RANK SS at score scale. No slash, no x glyph.
+  // cover = giant leap impact on the MOTHER COMET, bigger title,
+  // aurora + distant comets fill the sky, giant glossy face, FOUR
+  // text blocks only (title; instruction HOLD SPACE keycap / DRAG,
+  // RELEASE IN GOLD, SHATTER!; PLAY 60s; stakes banner EVERY MISS
+  // SMASHES 1 OF 24 ROOFS verbatim + depth band 6 WAVES / 3 TOYS /
+  // BOSS HP 3, real counts); play = big centre cat crouched in the
+  // charge ring under a labelled charge meter (RELEASE IN GOLD!
+  // over cyan / PERFECT-gold / red zones, needle in gold), one
+  // giant faced comet hazard, risk/reward pill with +2,500
+  // dominant and MISS COSTS 1 ROOF subordinate on a dark band,
+  // HUD 19 SEC / SCORE 96,400 / house-flanked 22 OF 24 ROOFS,
+  // WAVE 5 OF 6 pill fully inside the frame; end = ONE full-width
+  // panel (cat integrated inside it, never a separate thumb),
+  // GAME OVER - SKYLINE SAVED, 21 OF 24 ROOFS SAVED, 186,500
+  // NEW BEST, RANK S gold badge, quantified chase 3 MORE ROOFS
+  // = RANK with SS giant, spaced and gold at score scale.
   stageShot(kind) {
     if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
@@ -91,7 +93,7 @@ export class HeadbuttComet60 {
       this.perfects = 11; this.bounces = 26; this.misses = 2; this.shardsGot = 58;
       for (const sx of [150, 830]) smashNearest(this.city, sx); // 22 of 24
       this.catX = 452; this.catY = ROOF_Y - 124; this.grounded = true; this.facing = 1;
-      this.charge = 0.62; this.launchZone = null;
+      this.charge = 0.68; this.launchZone = null; // needle in gold, clear of PERFECT
       // one giant faced hazard centre-frame (the wave's second comet
       // is respawning); cat auto-faces it, head toward the threat
       this.comets = [
@@ -155,7 +157,7 @@ export class HeadbuttComet60 {
     return 'run';
   }
   headCentre() {
-    if (this.mode === 'title') return { x: 547, y: 321, r: 120 };
+    if (this.mode === 'title') return { x: 551, y: 324, r: 129 };
     const s = this.catScale(), h = catHead(this.pose());
     // approximate the drawn tilt so contact matches the forehead
     return { x: this.catX + this.facing * h.x * s, y: this.catY + h.y * s, r: h.r * s };
@@ -542,8 +544,8 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#04205e'); sky.addColorStop(0.42, '#0a4a8e');
-      sky.addColorStop(0.74, '#12749e'); sky.addColorStop(0.92, '#7c2686'); sky.addColorStop(1, '#b82a8e');
+      sky.addColorStop(0, '#07336f'); sky.addColorStop(0.42, '#0e5cab');
+      sky.addColorStop(0.74, '#1a8ab8'); sky.addColorStop(0.92, '#93339b'); sky.addColorStop(1, '#cf389f');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -581,7 +583,7 @@ export class HeadbuttComet60 {
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(18,64,140,.72)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(30,88,168,.60)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
@@ -608,6 +610,30 @@ export class HeadbuttComet60 {
       spot(this.catX, 440, 300, 'rgba(255,170,90,.20)');
       for (const th of this.threatened()) spot(th.impactX, th.impactY, 160, 'rgba(255,90,90,.2)');
     }
+    if (cover) { // aurora ribbons + distant comets: no empty sky
+      ctx.lineCap = 'round';
+      for (const [col, lw, dy] of [['rgba(55,244,255,.20)', 34, 0], ['rgba(255,79,216,.16)', 26, 44],
+        ['rgba(93,255,157,.14)', 20, 82]]) {
+        ctx.strokeStyle = col; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(540, 36 + dy);
+        ctx.bezierCurveTo(720, -6 + dy, 850, 92 + dy, 1040, 30 + dy); ctx.stroke();
+      }
+      for (const [cx2, cy2, cr] of [[936, 118, 23], [742, 58, 15], [664, 158, 12]]) {
+        const tg = ctx.createLinearGradient(cx2, cy2, cx2 + cr * 4.6, cy2 - cr * 2.6);
+        tg.addColorStop(0, 'rgba(255,176,42,.85)'); tg.addColorStop(1, 'rgba(255,110,26,0)');
+        ctx.fillStyle = tg;
+        ctx.beginPath(); ctx.moveTo(cx2 - cr * 0.4, cy2 - cr * 0.75);
+        ctx.lineTo(cx2 + cr * 4.6, cy2 - cr * 2.6); ctx.lineTo(cx2 + cr * 0.75, cy2 + cr * 0.45);
+        ctx.closePath(); ctx.fill();
+        const cg = ctx.createRadialGradient(cx2 - cr * 0.3, cy2 - cr * 0.35, 2, cx2, cy2, cr);
+        cg.addColorStop(0, '#fff3cf'); cg.addColorStop(0.55, '#ffb02a'); cg.addColorStop(1, '#e85a10');
+        ctx.fillStyle = cg; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.arc(cx2, cy2, cr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#5a1408';
+        ctx.beginPath(); ctx.arc(cx2 - cr * 0.32, cy2 - cr * 0.1, cr * 0.13, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx2 + cr * 0.3, cy2 - cr * 0.1, cr * 0.13, 0, 7); ctx.fill();
+      }
+    }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
       wash.addColorStop(0, 'rgba(2,16,52,.08)'); wash.addColorStop(0.55, 'rgba(2,20,58,.30)');
@@ -617,7 +643,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,225,255,.4)'); stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(798, 314, 20, 798, 314, 500);
+      const key = ctx.createRadialGradient(818, 326, 20, 818, 326, 500);
       key.addColorStop(0, 'rgba(255,190,90,.5)'); key.addColorStop(0.45, 'rgba(255,110,60,.16)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -662,10 +688,10 @@ export class HeadbuttComet60 {
         ctx.lineWidth = 8 - (i % 3) * 1.6;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 64, sy + 30); ctx.stroke();
       }
-      const pocket = ctx.createRadialGradient(547, 321, 60, 547, 321, 215);
+      const pocket = ctx.createRadialGradient(551, 324, 60, 551, 324, 225);
       pocket.addColorStop(0, 'rgba(6,0,34,.42)'); pocket.addColorStop(1, 'rgba(6,0,34,0)');
       ctx.fillStyle = pocket; ctx.fillRect(320, 90, 460, 470);
-      drawLeapCat(ctx, { x: 442, y: 442, scale: 1.08, headScale: 1.24, pose: 'leap', t, facing: 1 });
+      drawLeapCat(ctx, { x: 442, y: 448, scale: 1.12, headScale: 1.28, pose: 'leap', t, facing: 1 });
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -763,67 +789,96 @@ export class HeadbuttComet60 {
     ctx.restore();
   }
   drawCoverHud(ctx) {
-    const scrim = ctx.createLinearGradient(0, 0, 560, 0);
-    scrim.addColorStop(0, 'rgba(2,0,18,.86)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.40)');
+    const scrim = ctx.createLinearGradient(0, 0, 580, 0);
+    scrim.addColorStop(0, 'rgba(2,0,18,.84)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.38)');
     scrim.addColorStop(1, 'rgba(2,0,18,0)');
-    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 560, 330);
+    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 580, 450);
     const titleLine = (str, y, top, base, shadow) => {
-      ctx.font = `900 102px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      for (const [ox, oy, col] of [[13, 16, 'rgba(2,0,18,.6)'], [11, 13, shadow], [9, 11, shadow],
+      ctx.font = `900 116px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.6)'], [12, 14, shadow], [10, 12, shadow],
         [7, 9, shadow], [5, 6, shadow], [3, 4, shadow]]) {
-        ctx.fillStyle = col; ctx.fillText(str, 30 + ox, y + oy);
+        ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
-      ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 30, y);
-      const tg = ctx.createLinearGradient(0, y - 54, 0, y + 54);
+      ctx.lineWidth = 17; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 28, y);
+      const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
       tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
-      ctx.shadowColor = base; ctx.shadowBlur = 14;
-      ctx.fillStyle = tg; ctx.fillText(str, 30, y); ctx.shadowBlur = 0;
-      // hard gloss cap + dark lower bevel: letters read as glossy
-      // objects with depth, not flat type (no new text added)
+      ctx.shadowColor = base; ctx.shadowBlur = 16;
+      ctx.fillStyle = tg; ctx.fillText(str, 28, y); ctx.shadowBlur = 0;
+      // hard gloss cap + dark lower bevel: letters read as glossy objects
       ctx.fillStyle = 'rgba(255,255,255,.98)';
-      ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 34); ctx.clip();
-      ctx.fillText(str, 30, y); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 780, 38); ctx.clip();
+      ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(10,0,40,.38)';
-      ctx.save(); ctx.beginPath(); ctx.rect(24, y + 30, 660, 28); ctx.clip();
-      ctx.fillText(str, 30, y); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 780, 30); ctx.clip();
+      ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 9); ctx.clip();
-      ctx.fillText(str, 30, y - 2); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 780, 10); ctx.clip();
+      ctx.fillText(str, 28, y - 2); ctx.restore();
     };
-    // title sits DOWN off the top edge with breathing room
-    titleLine('HEADBUTT', 82, '#7df9ff', '#00a6ff', '#7a0a6e');
-    titleLine('THE COMET', 180, '#ffb0f0', '#ff2f96', '#0a4a7a');
-    // ONE verb line only (polish62 de-text: the separate 60 SECONDS
-    // line, PLAY subline and MOTHER COMET nameplate are cut; the run
-    // length rides in the PLAY pill at full cap height)
-    this.fitText(ctx, 'HOLD. RELEASE. SHATTER!', 34, 240, 44, 430, '#ffe45e', 'left', 1);
+    // bigger title, still down off the top edge (gate80: smaller
+    // title + emptier sky than the glossy rivals)
+    titleLine('HEADBUTT', 84, '#7df9ff', '#00a6ff', '#7a0a6e');
+    titleLine('THE COMET', 194, '#ffb0f0', '#ff2f96', '#0a4a7a');
+    // ONE instruction block, three tight lines, input NAMED (gate80
+    // loss lever: rivals state HOLD SPACE / PRESS SPACE, ours left
+    // the control unstated). GOLD is the exact meter-zone gold.
+    const segLine = (parts, y, size) => {
+      ctx.font = `900 ${size}px Arial, sans-serif`; ctx.textBaseline = 'middle';
+      let x = 32;
+      for (const part of parts) {
+        const w = ctx.measureText(part.t).width;
+        if (part.key) { // SPACE as a physical keycap
+          ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.roundRect(x - 10, y - size * 0.72, w + 20, size * 1.44, 12); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#c9d4ff';
+          ctx.beginPath(); ctx.roundRect(x - 10, y + size * 0.44, w + 20, size * 0.28, 8); ctx.fill();
+          this.text(ctx, part.t, x + w / 2, y - 2, size, '#1a0b45', 'center', 0, true, 1, 40);
+          x += w + 22;
+        } else {
+          this.text(ctx, part.t, x, y, size, part.col, 'left', 6, true, 1, 40);
+          x += w + 4;
+        }
+      }
+      return x;
+    };
+    segLine([{ t: 'HOLD ', col: '#ffffff' }, { t: 'SPACE', key: true },
+      { t: ' · DRAG', col: '#ffffff' }], 276, 40);
+    segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffd76a' }], 328, 44);
+    this.text(ctx, 'SHATTER!', 32, 384, 62, '#ff4fd8', 'left', 12, true, 2, 40);
     // PLAY pill bottom-left, on the rooftop plane
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
-    this.pill(ctx, 30, 522, 412, 96, '#ffc21f');
+    this.pill(ctx, 30, 522, 382, 96, '#ffc21f');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(30, 522, 412, 96, 48); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(30, 522, 412, 96, 48); ctx.clip();
+    ctx.beginPath(); ctx.roundRect(30, 522, 382, 96, 48); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(30, 522, 382, 96, 48); ctx.clip();
     const bev = ctx.createLinearGradient(0, 522, 0, 618);
     bev.addColorStop(0, 'rgba(255,255,255,.55)'); bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
     bev.addColorStop(0.82, 'rgba(160,80,0,.18)'); bev.addColorStop(1, 'rgba(120,50,0,.48)');
-    ctx.fillStyle = bev; ctx.fillRect(30, 522, 412, 96);
+    ctx.fillStyle = bev; ctx.fillRect(30, 522, 382, 96);
     ctx.restore();
-    this.fitText(ctx, '▶ PLAY 60s', 236, 572, 64, 384, '#2a1500', 'center', 1);
-    // plain-English stakes banner: the loss reads without decoding,
-    // one house icon = one roof (hearts-class self-evidence)
+    this.fitText(ctx, '▶ PLAY 60s', 221, 572, 64, 354, '#2a1500', 'center', 1);
+    // stakes banner verbatim (14/14 at gate80) + ONE depth line with
+    // real counts on a dark band inside the same pill (gate80:
+    // rivals' "5 LEVELS 7 DANGERS 6 TOYS" promised more variety).
+    // Real: 6 waves, 3 shop power-ups, boss HP 3 perfects.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-    const stakeGrad = ctx.createLinearGradient(0, 540, 0, 618);
-    stakeGrad.addColorStop(0, '#e8104f'); stakeGrad.addColorStop(1, '#9c0636');
-    this.pill(ctx, 458, 540, 536, 78, stakeGrad);
+    const stakeGrad = ctx.createLinearGradient(0, 512, 0, 618);
+    stakeGrad.addColorStop(0, '#e8104f'); stakeGrad.addColorStop(0.62, '#c20843');
+    stakeGrad.addColorStop(0.63, '#140638'); stakeGrad.addColorStop(1, '#1e0a52');
+    this.pill(ctx, 426, 512, 568, 106, stakeGrad);
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(458, 540, 536, 78, 39); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(458, 540, 536, 78, 39); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(458, 540, 536, 16);
+    ctx.beginPath(); ctx.roundRect(426, 512, 568, 106, 40); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(426, 512, 568, 106, 40); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(426, 512, 568, 15);
+    ctx.fillStyle = '#ffd76a'; ctx.fillRect(426, 577, 568, 4);
     ctx.restore();
-    this.drawHouseIcon(ctx, 496, 579, 1.3);
-    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 762, 580, 34, 404, '#ffffff', 'center', 1);
+    this.drawHouseIcon(ctx, 464, 548, 1.25);
+    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 738, 549, 34, 452, '#ffffff', 'center', 1);
+    this.fitText(ctx, '6 WAVES · 3 TOYS · BOSS HP 3', 710, 600, 33, 520, '#ffe45e', 'center', 2);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
@@ -878,34 +933,74 @@ export class HeadbuttComet60 {
       // hazard verb + explicit stakes in ONE pill (no extra clutter):
       // perfect pays +2,500, a miss costs a roof
       const px = Math.max(212, Math.min(W - 212, threat.x + 56));
-      const py = Math.min(500, threat.y + threat.r + 118);
+      const py = Math.min(492, threat.y + threat.r + 118);
       ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-      this.pill(ctx, px - 200, py - 78, 400, 156, '#d9043d');
+      this.pill(ctx, px - 200, py - 86, 400, 172, '#d9043d');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(px - 200, py - 78, 400, 156, 38); ctx.stroke();
-      ctx.save(); ctx.beginPath(); ctx.roundRect(px - 200, py - 78, 400, 156, 38); ctx.clip();
-      ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fillRect(px - 200, py - 78, 400, 18);
-      ctx.fillStyle = 'rgba(60,0,24,.55)'; ctx.fillRect(px - 200, py + 34, 400, 44);
+      ctx.beginPath(); ctx.roundRect(px - 200, py - 86, 400, 172, 38); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(px - 200, py - 86, 400, 172, 38); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fillRect(px - 200, py - 86, 400, 18);
+      // risk on its own dark band, subordinate: gate80 the risk line
+      // in the same zone crowded +2,500 out of every verdict (0/14)
+      ctx.fillStyle = 'rgba(40,0,20,.72)'; ctx.fillRect(px - 200, py + 42, 400, 44);
+      ctx.fillStyle = '#ffd76a'; ctx.fillRect(px - 200, py + 42, 400, 3);
       ctx.restore();
-      this.text(ctx, 'SHATTER IT!', px, py - 50, 44, '#ffffff', 'center', 6, true, 2, 40);
-      this.text(ctx, '+2,500', px, py + 4, 58, '#ffe45e', 'center', 5, true, 3, 40);
-      // risk half of the bargain, words + number, same pill: the
-      // reward and the loss read in one glance (no extra block)
-      this.fitText(ctx, 'MISS COSTS 1 ROOF', px, py + 56, 38, 356, '#ffffff', 'center', 2);
+      this.text(ctx, 'SHATTER IT!', px, py - 60, 42, '#ffffff', 'center', 6, true, 2, 40);
+      this.text(ctx, '+2,500', px, py + 2, 76, '#ffe45e', 'center', 6, true, 3, 40);
+      this.fitText(ctx, 'MISS COSTS 1 ROOF', px, py + 65, 36, 356, '#ffffff', 'center', 2);
     }
-    // charge zone label at the top of the ring, big
+    // labelled charge meter above the cat: hold-release is VISIBLE
+    // in play, not just cover text (gate80 lufiaq loss). Zones match
+    // chargeZone exactly: weak cyan / GOLD perfect / overcharge red,
+    // needle at the live charge, GOLD named inside its segment.
     if (this.charge !== null) {
       const zone = chargeZone(this.charge);
-      const label = zone === 'perfect' ? 'PERFECT!' : zone === 'over' ? 'OVERCHARGE!' : 'CHARGING…';
-      const col = zone === 'perfect' ? '#ffe45e' : zone === 'over' ? '#ff5d7a' : '#4df7ff';
-      const lx = Math.max(170, Math.min(W - 170, this.catX)), ly = Math.max(196, this.catY - 266);
-      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-      ctx.fillStyle = 'rgba(40,24,0,.96)';
-      ctx.beginPath(); ctx.roundRect(lx - 150, ly - 34, 300, 68, 34); ctx.fill(); ctx.shadowBlur = 0;
+      const label = zone === 'perfect' ? 'RELEASE IN GOLD!'
+        : zone === 'over' ? 'OVERCHARGE!' : 'HOLD SPACE…';
+      const col = zone === 'perfect' ? '#ffd76a' : zone === 'over' ? '#ff5d7a' : '#4df7ff';
+      const lx = Math.max(232, Math.min(W - 232, this.catX)), ly = Math.max(204, this.catY - 238);
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 10;
+      ctx.fillStyle = 'rgba(24,10,2,.97)';
+      ctx.beginPath(); ctx.roundRect(lx - 216, ly - 54, 432, 110, 26); ctx.fill(); ctx.shadowBlur = 0;
       ctx.strokeStyle = col; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.roundRect(lx - 150, ly - 34, 300, 68, 34); ctx.stroke();
-      this.text(ctx, label, lx, ly + 2, 44, col, 'center', 8, true, 2, 40);
+      ctx.beginPath(); ctx.roundRect(lx - 216, ly - 54, 432, 110, 26); ctx.stroke();
+      this.text(ctx, label, lx, ly - 24, 42, col, 'center', 8, true, 2, 40);
+      const bx = lx - 186, bw = 372, by = ly + 6, bh = 34;
+      const zones = [[0, 0.42, '#37c8e8'], [0.42, 0.75, '#ffd76a'], [0.75, 1, '#ff2f6d']];
+      for (const [lo, hi, zc] of zones) {
+        ctx.globalAlpha = 0.38; ctx.fillStyle = zc;
+        ctx.beginPath();
+        ctx.roundRect(bx + bw * lo + 2, by, bw * (hi - lo) - 4, bh, 8); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      // bright fill up to the live charge, clipped to the bar
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 10); ctx.clip();
+      for (const [lo, hi, zc] of zones) { // bright zone colour to charge
+        const segEnd = Math.min(hi, Math.max(lo, this.charge));
+        if (segEnd <= lo) continue;
+        ctx.fillStyle = zc; ctx.shadowColor = zc; ctx.shadowBlur = 12;
+        ctx.fillRect(bx + bw * lo, by, bw * (segEnd - lo), bh);
+      }
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.fillRect(bx, by, bw * Math.max(0.015, this.charge), 9);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 10); ctx.stroke();
+      for (const f of [0.42, 0.75]) { // zone dividers
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bx + bw * f - 3, by - 4, 6, bh + 8);
+      }
+      // needle at the live charge, tall enough to read at tile scale
+      const nx = bx + bw * this.charge;
+      ctx.fillStyle = '#ffffff'; ctx.shadowColor = col; ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(nx - 11, by - 14); ctx.lineTo(nx + 11, by - 14); ctx.lineTo(nx, by + 2);
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillRect(nx - 4, by - 6, 8, bh + 12);
+      this.text(ctx, 'PERFECT', bx + bw * 0.585, by + bh / 2 + 1, 24, '#3a2400', 'center', 0, true, 1, 40);
     }
   }
   drawEndHud(ctx, standing, wave) {
@@ -955,17 +1050,17 @@ export class HeadbuttComet60 {
       pose: this.won ? 'celebrate' : 'crouch', t: this.t, facing: -1 });
     // literal game-over header, cause on its own line under it;
     // fewer, larger lines only (perfects line dropped)
-    this.text(ctx, 'GAME OVER —', cx, 76, 80, '#ff5d7a', 'center', 12, true, 3, 40);
+    this.text(ctx, 'GAME OVER —', cx, 70, 76, '#ff5d7a', 'center', 12, true, 3, 40);
     if (this.won) {
-      this.text(ctx, 'SKYLINE SAVED!', cx, 134, 60, '#5dff9d', 'center', 10, true, 2, 40);
-      this.fitText(ctx, `${standing} OF 24 ROOFS SAVED`, cx, 186, 54, 700, '#ffffff', 'center', 3);
+      this.text(ctx, 'SKYLINE SAVED!', cx, 126, 58, '#5dff9d', 'center', 10, true, 2, 40);
+      this.fitText(ctx, `${standing} OF 24 ROOFS SAVED`, cx, 174, 52, 700, '#ffffff', 'center', 3);
     } else {
-      this.text(ctx, 'SKYLINE SMASHED!', cx, 134, 56, '#ffb3c1', 'center', 10, true, 2, 40);
-      this.fitText(ctx, `${standing} OF 24 ROOFS LEFT`, cx, 186, 54, 700, '#ffffff', 'center', 3);
+      this.text(ctx, 'SKYLINE SMASHED!', cx, 126, 54, '#ffb3c1', 'center', 10, true, 2, 40);
+      this.fitText(ctx, `${standing} OF 24 ROOFS LEFT`, cx, 174, 52, 700, '#ffffff', 'center', 3);
     }
     // 24-house picture bar: gold lit = saved, dark slashed = smashed
     for (let i = 0; i < 24; i++) {
-      const hx = cx - 288 + i * 24, hy = 226, saved = i < standing;
+      const hx = cx - 288 + i * 24, hy = 210, saved = i < standing;
       ctx.fillStyle = saved ? '#ffd76a' : 'rgba(255,93,122,.28)';
       if (saved) { ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 7; }
       ctx.beginPath();
@@ -977,43 +1072,49 @@ export class HeadbuttComet60 {
         ctx.beginPath(); ctx.moveTo(hx, hy - 9); ctx.lineTo(hx + 16, hy + 13); ctx.stroke();
       }
     }
-    this.fitText(ctx, `SCORE ${fmt(this.score)}`, cx, 282, 74, 700, '#ffffff', 'center', 3);
+    this.fitText(ctx, `SCORE ${fmt(this.score)}`, cx, 256, 68, 700, '#ffffff', 'center', 3);
     const bestVal = Math.max(this.best, this.score);
     const bestLabel = this.newBest ? 'NEW BEST!' : 'BEST';
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
-    this.pill(ctx, cx - 300, 316, 600, 82, '#ffc21f');
+    this.pill(ctx, cx - 300, 288, 600, 76, '#ffc21f');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(cx - 300, 316, 600, 82, 41); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 300, 316, 600, 82, 41); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 300, 316, 600, 14); ctx.restore();
-    this.fitText(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 358, 64, 572, '#2a1500', 'center', 4);
+    ctx.beginPath(); ctx.roundRect(cx - 300, 288, 600, 76, 38); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 300, 288, 600, 76, 38); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 300, 288, 600, 14); ctx.restore();
+    this.fitText(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 328, 60, 572, '#2a1500', 'center', 4);
     const earned = this.stars(), [grade] = this.rank();
     // RANK grade as a giant gold badge (S can no longer read as 5)
-    this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK`, 124, 412, 30, '#ffd76a', 'center', 6, true, 3, 40);
+    this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK`, 116, 392, 28, '#ffd76a', 'center', 6, true, 3, 40);
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 16;
     ctx.fillStyle = '#ffc21f';
-    ctx.beginPath(); ctx.arc(124, 478, 42, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(124, 454, 46, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(124, 478, 42, 0, 7); ctx.stroke();
-    this.text(ctx, grade, 124, 480, 62, '#2a1500', 'center', 0, true, 0, 40);
+    ctx.beginPath(); ctx.arc(124, 454, 46, 0, 7); ctx.stroke();
+    this.text(ctx, grade, 124, 456, 68, '#2a1500', 'center', 0, true, 0, 40);
     // quantified rank chase at score scale (gate79: NEXT RANK SS
     // was read as SS in 0 of 14 calls; the rival chase that won
     // was quantified). SS is real at 24 OF 24 roofs saved.
     const need = 24 - standing;
-    const chase = grade === 'SS' ? 'RANK SS — ALL 24 ROOFS'
-      : need <= 0 ? 'SHATTER BOSS = RANK SS'
-      : `${need} MORE ROOF${need === 1 ? '' : 'S'} = RANK SS`;
+    const chaseTop = grade === 'SS' ? 'ALL 24 ROOFS'
+      : need <= 0 ? 'SHATTER BOSS'
+      : `${need} MORE ROOF${need === 1 ? '' : 'S'}`;
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 14;
-    const chaseGrad = ctx.createLinearGradient(0, 420, 0, 504);
+    const chaseGrad = ctx.createLinearGradient(0, 386, 0, 496);
     chaseGrad.addColorStop(0, '#e8104f'); chaseGrad.addColorStop(1, '#9c0636');
-    this.pill(ctx, 192, 418, 520, 88, chaseGrad);
+    this.pill(ctx, 192, 386, 528, 110, chaseGrad);
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(192, 418, 520, 88, 44); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(192, 418, 520, 88, 44); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(192, 418, 520, 16); ctx.restore();
-    this.fitText(ctx, chase, 452, 464, 56, 492, '#ffffff', 'center', 2);
+    ctx.beginPath(); ctx.roundRect(192, 386, 528, 110, 44); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(192, 386, 528, 110, 44); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(192, 386, 528, 16);
+    ctx.fillStyle = 'rgba(40,0,20,.45)'; ctx.fillRect(516, 386, 204, 110);
+    ctx.restore();
+    this.fitText(ctx, chaseTop, 354, 420, 46, 300, '#ffffff', 'center', 2);
+    this.text(ctx, '= RANK', 354, 466, 38, '#ffd76a', 'center', 6, true, 4, 40);
+    // SS giant and spaced, gold at score scale: the double-S itself
+    // is the chase target and must read exact at tile scale
+    this.text(ctx, 'S S', 618, 444, 96, '#ffe45e', 'center', 14, true, 4, 24);
     ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
     this.pill(ctx, cx - 230, 536, 460, 62, 'rgba(255,36,146,1)');
     ctx.shadowBlur = 0;

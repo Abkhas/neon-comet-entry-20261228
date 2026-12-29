@@ -4,7 +4,8 @@
 [![rank](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/Abkhas/neon-comet-entry-20261228/rank.svg)](https://make.fun/c/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 [![reward](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/Abkhas/neon-comet-entry-20261228/reward.svg)](https://make.fun/c/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 
-**HOLD. RELEASE. SHATTER! 60 SECONDS. EVERY MISS SMASHES 1 OF 24 ROOFS.**
+**HOLD SPACE · DRAG. RELEASE IN GOLD. SHATTER! 60 SECONDS.
+EVERY MISS SMASHES 1 OF 24 ROOFS. 6 WAVES · 3 TOYS · BOSS HP 3.**
 
 A full-body neon cat leaps off a foreground rooftop and headbutts
 falling comets over a lit parallax skyline for **60 seconds**. Hold
@@ -27,10 +28,12 @@ regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
 24** flanked by gold house icons (one house = one roof) — with a
 giant **WAVE 5 OF 6** pill bottom-left fully inside the frame, a red
-risk/reward pill — **SHATTER IT! / +2,500 / MISS COSTS 1 ROOF** — under the
-biggest descending faced comet (red hazard ring, angry eyes and
-fangs on every comet), and the charge ring labelled WEAK /
-PERFECT! / OVERCHARGE! as you hold.
+risk/reward pill — **SHATTER IT! / +2,500** dominant, **MISS COSTS
+1 ROOF** subordinate on a dark band — under the biggest descending
+faced comet (red hazard ring, angry eyes and fangs on every comet),
+and a labelled charge meter as you hold: **RELEASE IN GOLD!** over
+cyan / **PERFECT**-gold / overcharge-red zones with a needle at your
+live charge, above the charge ring around the cat.
 
 Shards bank sparks for priced roof options mid-run: **[1] PATCH
 ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
@@ -40,10 +43,10 @@ boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
 SAVED** over a 24-house picture bar,
 **SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
-with a giant gold **S** badge, and a quantified chase at score
-scale — **3 MORE ROOFS = RANK SS** (SS is real: save all 24
-roofs) — on one full-width panel with the cat celebrating inside
-it, plus a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+with a giant gold **S** badge, and a quantified chase — **3 MORE
+ROOFS = RANK** beside a giant spaced gold **S S** at score scale
+(SS is real: save all 24 roofs) — on one full-width panel with
+the cat celebrating inside it, plus a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
@@ -51,9 +54,12 @@ Original art drawn entirely in canvas code: a lit depth-stack scene
 giant full-body volumetric cat with a giant glossy face, huge
 eye-contact eyes, hard gloss specular streaks, glossy extruded
 title letters with gloss caps and dark bevels, warm comet key-light and
-teal rim, bright parallax lit skyline with haze, giant faced
-cracking boss; the cover carries just four text blocks — title,
-HOLD. RELEASE. SHATTER!, ▶ PLAY 60s, and the red stakes banner) under one WebGL
+teal rim, bright parallax lit skyline with haze, aurora ribbons and
+distant comets filling the sky, giant faced cracking boss; the
+cover carries just four text blocks — title, the HOLD SPACE /
+RELEASE IN GOLD / SHATTER! instruction, ▶ PLAY 60s, and the red
+stakes banner with its 6 WAVES · 3 TOYS · BOSS HP 3 depth band)
+under one WebGL
 fragment post-pass (split-tone, vignette, godray glow from the
 impact point) with the HUD above the pass and a pure-2D fallback.
 Fully offline, no external assets.
