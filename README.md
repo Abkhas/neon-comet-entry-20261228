@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/Abkhas/neon-comet-entry-20261228/rank.svg)](https://make.fun/c/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 [![reward](https://make.fun/badge/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31/Abkhas/neon-comet-entry-20261228/reward.svg)](https://make.fun/c/u-kaji-titi-neon-arcade-sprint-best-60-second-arcade-ff334e31)
 
-**HOLD TO CHARGE. RELEASE TO SHATTER! OVERCHARGE = -1 ROOF.**
+**HOLD. RELEASE. SHATTER! 60 SECONDS. EVERY MISS SMASHES 1 OF 24 ROOFS.**
 
 A full-body neon cat leaps off a foreground rooftop and headbutts
 falling comets over a lit parallax skyline for **60 seconds**. Hold
@@ -25,8 +25,9 @@ COMET** with an **HP bar — 3 perfects to shatter her** (+5,000 per
 hit, **+20,000** and a shard fountain on the shatter), plus two
 regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
-24** — with a giant **WAVE 5 OF 6** pill bottom-left, a red
-**SHATTER IT! / ROOF AT RISK · +2,500** stakes pill under the
+24** flanked by gold house icons (one house = one roof) — with a
+giant **WAVE 5 OF 6** pill bottom-left fully inside the frame, a red
+**SHATTER IT! / +2,500** stakes pill under the
 biggest descending faced comet (red hazard ring, angry eyes and
 fangs on every comet), and the charge ring labelled WEAK /
 PERFECT! / OVERCHARGE! as you hold.
@@ -39,7 +40,7 @@ boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
 SAVED** over a 24-house picture bar,
 **SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
-with a giant gold **S** badge, giant **COMBO × 24**, and a
+with a giant gold **S** badge, giant **COMBO 24**, and a
 giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 

@@ -44,13 +44,13 @@ export class HeadbuttComet60 {
     this.slowUntil = -1; this.lastWave = 1;
     // Cover attract pose: full-body cat mid-leap off the foreground
     // rooftop, forehead meeting the giant cracking MOTHER COMET.
-    this.comets = [{ x: 822, y: 296, vx: -260, vy: 190, r: 160, boss: true,
+    this.comets = [{ x: 798, y: 318, vx: -260, vy: 190, r: 148, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
-    this.shards = [[692, 92], [952, 168], [962, 412], [652, 508]]
+    this.shards = [[656, 104], [942, 146], [936, 428], [612, 506]]
       .map(([x, y], i) => ({ x, y, vx: 0, vy: 0, rot: i * 1.3, life: 9 }));
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 660, y: 300, until: 1e9, big: false, scale: 0.66 };
-    this.shock = { x: 660, y: 300, until: 1e9, scale: 0.55 };
+    this.burst = { x: 656, y: 322, until: 1e9, big: false, scale: 0.66 };
+    this.shock = { x: 656, y: 322, until: 1e9, scale: 0.55 };
     this.message = ''; this.messageUntil = 0;
   }
   stagedShards(cx, cy, n) {
@@ -70,13 +70,16 @@ export class HeadbuttComet60 {
       vy: 70, r: 34, hazard: this.lastWave >= 5, touchCd: 0 };
   }
   // Deterministic staged frames (3 screenshots total):
-  // cover = giant leap impact on the MOTHER COMET, face clear of
-  // the star, two-line rule; play = big centre cat crouched in the
-  // PERFECT charge ring, one giant faced comet hazard descending
-  // centre-frame with ROOF AT RISK stakes pill, HUD 19 SEC / SCORE
-  // 96,400 / 22 OF 24 ROOFS, WAVE 5 OF 6 pill; end = GAME OVER -
-  // SKYLINE SAVED, 21 OF 24 ROOFS SAVED, 186,500 NEW BEST, RANK S
-  // gold badge, COMBO x 24 giant. No slash forms, no perfects line.
+  // cover = giant leap impact on the MOTHER COMET pulled in from
+  // the right edge, title down off the top edge, face clear of the
+  // star, HOLD. RELEASE. SHATTER! + 60 SECONDS lines, red stakes
+  // banner EVERY MISS SMASHES 1 OF 24 ROOFS with house icon; play =
+  // big centre cat crouched in the PERFECT charge ring, one giant
+  // faced comet hazard centre-frame, SHATTER IT! +2,500 pill, HUD
+  // 19 SEC / SCORE 96,400 / house-flanked 22 OF 24 ROOFS, WAVE 5
+  // OF 6 pill fully inside the frame; end = GAME OVER - SKYLINE
+  // SAVED, 21 OF 24 ROOFS SAVED, 186,500 NEW BEST, RANK S gold
+  // badge, COMBO 24 plain digits. No slash forms, no x glyph.
   stageShot(kind) {
     if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
@@ -109,7 +112,7 @@ export class HeadbuttComet60 {
       this.message = ''; this.messageUntil = 0;
     } else { // cover
       this.mode = 'title'; this.elapsed = 0;
-      this.catX = 468; this.catY = 414; this.grounded = false; this.facing = 1;
+      this.catX = 472; this.catY = 428; this.grounded = false; this.facing = 1;
       this.charge = null;
     }
     this.t = 2.4;
@@ -147,7 +150,7 @@ export class HeadbuttComet60 {
     return 'run';
   }
   headCentre() {
-    if (this.mode === 'title') return { x: 569, y: 298, r: 72 };
+    if (this.mode === 'title') return { x: 573, y: 312, r: 72 };
     const s = this.catScale(), h = catHead(this.pose());
     // approximate the drawn tilt so contact matches the forehead
     return { x: this.catX + this.facing * h.x * s, y: this.catY + h.y * s, r: h.r * s };
@@ -430,7 +433,7 @@ export class HeadbuttComet60 {
           this.score += SCORE_BOSS_HIT + bonus;
           this.spawnShards(c.x, c.y, SHARDS_PER_BOSS_HIT);
           this.popupPill(c.x, Math.max(210, c.y - 140),
-            `PERFECT!\n+${fmt(SCORE_BOSS_HIT)}\nCOMBO ×${this.combo}`, '#ffe45e', 54);
+            `PERFECT!\n+${fmt(SCORE_BOSS_HIT)}\nCOMBO ${this.combo}`, '#ffe45e', 54);
           this.say(`MOTHER COMET HP ${this.bossHp} OF ${BOSS_HP}`);
           c.vy = -580; c.vx = (c.x > this.catX ? 1 : -1) * 190; c.y = head.y - c.r - 24;
           this.beep(1180, 0.12);
@@ -439,7 +442,7 @@ export class HeadbuttComet60 {
         this.score += SCORE_PERFECT + bonus;
         this.spawnShards(c.x, c.y, SHARDS_PER_SHATTER);
         this.popupPill(c.x + (c.x > 700 ? -190 : 190), Math.max(215, c.y - 60),
-          `PERFECT!\n+${fmt(SCORE_PERFECT)}\nCOMBO ×${this.combo}`, '#ffe45e', 56);
+          `PERFECT!\n+${fmt(SCORE_PERFECT)}\nCOMBO ${this.combo}`, '#ffe45e', 56);
         c.dead = true; c.respawn = 1.1;
         this.beep(990, 0.1);
       }
@@ -609,7 +612,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,225,255,.4)'); stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(822, 292, 20, 822, 292, 500);
+      const key = ctx.createRadialGradient(798, 314, 20, 798, 314, 500);
       key.addColorStop(0, 'rgba(255,190,90,.5)'); key.addColorStop(0.45, 'rgba(255,110,60,.16)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -629,7 +632,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 124 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 388 : this.catX, shadowY, (cover ? 220 : 150) * shadowScale, (cover ? 20 : 17) * shadowScale, 0, 0, 7);
+    ctx.ellipse(cover ? 382 : this.catX, shadowY, (cover ? 220 : 150) * shadowScale, (cover ? 20 : 17) * shadowScale, 0, 0, 7);
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -654,7 +657,7 @@ export class HeadbuttComet60 {
         ctx.lineWidth = 8 - (i % 3) * 1.6;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 64, sy + 30); ctx.stroke();
       }
-      drawLeapCat(ctx, { x: 468, y: 414, scale: 1.04, pose: 'leap', t, facing: 1 });
+      drawLeapCat(ctx, { x: 472, y: 428, scale: 1.02, pose: 'leap', t, facing: 1 });
     } else if (over) {
       drawLeapCat(ctx, { x: this.catX, y: this.catY, scale: 0.58, pose: 'celebrate', t, facing: this.facing });
     } else {
@@ -737,13 +740,26 @@ export class HeadbuttComet60 {
       ctx.beginPath(); ctx.arc(978, 328, 14, -0.9, 0.9); ctx.stroke();
     }
   }
+  drawHouseIcon(ctx, x, y, s, color = '#ffd76a') {
+    // one house = one roof, the self-evident life unit (hearts-class)
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = color; ctx.strokeStyle = 'rgba(4,0,24,.9)';
+    ctx.lineWidth = 3; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-16, 2); ctx.lineTo(0, -15); ctx.lineTo(16, 2);
+    ctx.lineTo(11, 2); ctx.lineTo(11, 15); ctx.lineTo(-11, 15); ctx.lineTo(-11, 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(4,0,24,.85)';
+    ctx.fillRect(-4, 5, 8, 10);
+    ctx.restore();
+  }
   drawCoverHud(ctx) {
     const scrim = ctx.createLinearGradient(0, 0, 640, 0);
     scrim.addColorStop(0, 'rgba(2,0,18,.92)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.55)');
     scrim.addColorStop(1, 'rgba(2,0,18,0)');
-    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 640, 330);
+    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 640, 360);
     const titleLine = (str, y, top, base, shadow) => {
-      ctx.font = `900 108px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.font = `900 102px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[9, 11, 'rgba(2,0,18,.55)'], [7, 9, shadow], [5, 6, shadow], [3, 4, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 30 + ox, y + oy);
       }
@@ -756,11 +772,12 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 26); ctx.clip();
       ctx.fillText(str, 30, y); ctx.restore();
     };
-    titleLine('HEADBUTT', 64, '#7df9ff', '#00a6ff', '#7a0a6e');
-    titleLine('THE COMET', 166, '#ffb0f0', '#ff2f96', '#0a4a7a');
-    // one rule, TWO lines only: verb sequence, then the cost
-    this.text(ctx, 'HOLD. RELEASE. SHATTER!', 34, 226, 34, '#ffe45e', 'left', 6, true, 1, 40);
-    this.text(ctx, 'OVERCHARGE = -1 ROOF', 34, 266, 32, '#ff8098', 'left', 6, true, 1, 40);
+    // title sits DOWN off the top edge with breathing room
+    titleLine('HEADBUTT', 82, '#7df9ff', '#00a6ff', '#7a0a6e');
+    titleLine('THE COMET', 180, '#ffb0f0', '#ff2f96', '#0a4a7a');
+    // verb sequence, then the explicit run length every rival states
+    this.text(ctx, 'HOLD. RELEASE. SHATTER!', 34, 238, 36, '#ffe45e', 'left', 6, true, 1, 40);
+    this.text(ctx, '60 SECONDS', 34, 286, 46, '#4df7ff', 'left', 8, true, 3, 40);
     // PLAY pill bottom-left, on the rooftop plane
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
     this.pill(ctx, 30, 522, 412, 96, '#ffc21f');
@@ -775,13 +792,27 @@ export class HeadbuttComet60 {
     ctx.restore();
     this.text(ctx, '▶ PLAY 60s', 236, 558, 58, '#2a1500', 'center', 0, true, 1, 40);
     this.fitText(ctx, 'HOLD SPACE · DRAG TO MOVE', 236, 600, 27, 360, '#3a1e00', 'center', 1);
-    // boss nameplate under the Mother Comet
+    // boss nameplate under the Mother Comet (pulled in from the edge)
     ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
     ctx.fillStyle = 'rgba(46,2,18,.95)';
-    ctx.beginPath(); ctx.roundRect(696, 472, 252, 44, 16); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.roundRect(672, 478, 252, 44, 16); ctx.fill(); ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.roundRect(696, 472, 252, 44, 16); ctx.stroke();
-    this.text(ctx, 'MOTHER COMET', 822, 495, 28, '#ffb3c1', 'center', 0, true, 2, 40);
+    ctx.beginPath(); ctx.roundRect(672, 478, 252, 44, 16); ctx.stroke();
+    this.text(ctx, 'MOTHER COMET', 798, 501, 28, '#ffb3c1', 'center', 0, true, 2, 40);
+    // plain-English stakes banner: the loss reads without decoding,
+    // one house icon = one roof (hearts-class self-evidence)
+    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
+    const stakeGrad = ctx.createLinearGradient(0, 540, 0, 618);
+    stakeGrad.addColorStop(0, '#e8104f'); stakeGrad.addColorStop(1, '#9c0636');
+    this.pill(ctx, 458, 540, 536, 78, stakeGrad);
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(458, 540, 536, 78, 39); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(458, 540, 536, 78, 39); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(458, 540, 536, 16);
+    ctx.restore();
+    this.drawHouseIcon(ctx, 496, 579, 1.3);
+    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 758, 580, 34, 436, '#ffffff', 'center', 1);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
@@ -798,16 +829,22 @@ export class HeadbuttComet60 {
       this.fitText(ctx, value, x + w / 2, 92, valSize, w - 28, valCol, 'center', 2);
     };
     seg(14, 252, 'TIME LEFT', `${Math.ceil(remain)} SEC`, low ? '#ff5d7a' : '#ffffff', 66);
-    seg(280, 464, 'SCORE', fmt(this.score), '#ffffff', 82);
-    seg(758, 252, 'ROOFS', `${standing} OF 24`, standing <= 6 ? '#ff5d7a' : '#ffe45e', 62);
+    seg(280, 420, 'SCORE', fmt(this.score), '#ffffff', 82);
+    // ROOFS meter flanked by house icons: the life unit is a house,
+    // self-evident like hearts, no decoding needed
+    seg(714, 296, 'ROOFS', `${standing} OF 24`, standing <= 6 ? '#ff5d7a' : '#ffe45e', 60);
+    this.drawHouseIcon(ctx, 730, 92, 0.85);
+    this.drawHouseIcon(ctx, 994, 92, 0.85);
     // wave pill bottom-left, far from the roofs counter
     ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-    this.pill(ctx, 16, 486, 352, 76, 'rgba(8,2,36,.94)');
+    this.pill(ctx, 24, 478, 404, 84, 'rgba(8,2,36,.94)');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = boss ? '#ff5d7a' : 'rgba(140,240,255,.85)'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(16, 486, 352, 76, 38); ctx.stroke();
-    this.text(ctx, `WAVE ${wave} OF ${WAVES}`, 192, 525, 46,
-      boss ? '#ff8098' : '#4df7ff', 'center', 6, true, 4, 40);
+    ctx.beginPath(); ctx.roundRect(24, 478, 404, 84, 42); ctx.stroke();
+    // fitted inside the pill with clear padding both sides: the final
+    // digit can never clip at the tile edge again
+    this.fitText(ctx, `WAVE ${wave} OF ${WAVES}`, 226, 521, 46, 344,
+      boss ? '#ff8098' : '#4df7ff', 'center', 3);
     // boss HP bar under the strip (wave 6)
     if (boss && !this.bossShattered) {
       const bw = 520, bx = 512 - bw / 2, by = 148;
@@ -836,8 +873,8 @@ export class HeadbuttComet60 {
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(px - 170, py - 46, 340, 92, 30); ctx.stroke();
-      this.text(ctx, 'SHATTER IT!', px, py - 20, 42, '#ffffff', 'center', 6, true, 2, 40);
-      this.text(ctx, 'ROOF AT RISK · +2,500', px, py + 24, 29, '#ffe45e', 'center', 4, true, 1, 40);
+      this.text(ctx, 'SHATTER IT!', px, py - 21, 44, '#ffffff', 'center', 6, true, 2, 40);
+      this.text(ctx, '+2,500', px, py + 25, 40, '#ffe45e', 'center', 5, true, 2, 40);
     }
     // charge zone label at the top of the ring, big
     if (this.charge !== null) {
@@ -926,7 +963,8 @@ export class HeadbuttComet60 {
     ctx.strokeStyle = 'rgba(140,240,255,.45)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cx, 428); ctx.lineTo(cx, 528); ctx.stroke();
     this.text(ctx, 'COMBO', cx + 168, 440, 36, '#4df7ff', 'center', 6, true, 5, 40);
-    this.text(ctx, `× ${this.bestCombo}`, cx + 168, 494, 72, '#4df7ff', 'center', 10, true, 6, 40);
+    // plain digits, no x glyph: reads as COMBO 24 at tile scale
+    this.text(ctx, `${this.bestCombo}`, cx + 168, 494, 80, '#4df7ff', 'center', 10, true, 6, 40);
     ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
     this.pill(ctx, cx - 230, 544, 460, 60, 'rgba(255,36,146,1)');
     ctx.shadowBlur = 0;
