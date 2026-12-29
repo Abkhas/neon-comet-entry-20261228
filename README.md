@@ -55,7 +55,9 @@ Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
 giant full-body volumetric cat with a giant glossy face, huge
 eye-contact eyes, hard gloss specular streaks, glossy extruded
-title letters with gloss caps and dark bevels, warm comet key-light and
+title letters with gloss caps and dark bevels on a darker sky,
+the boss clear of the title over one smashed roof with a glowing
+fissure (the visible hazard), thinner bottom pills, warm comet key-light and
 teal rim, bright parallax lit skyline with haze, aurora ribbons and
 distant comets filling the sky, giant faced cracking boss; the
 cover carries four blocks only — title, HOLD SPACE / RELEASE IN
