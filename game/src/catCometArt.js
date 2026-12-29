@@ -43,7 +43,7 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     : pose === 'celebrate' ? [-hw * 1.26 + wag, 410]
     : [-hw * 1.22 + wag, 442];
   const tailMid = pose === 'leap' ? [-hw * 1.42, 592] : [-hw * 1.38, 534];
-  for (const [wdt, col] of [[42, '#160338'], [32, '#8b2be2']]) { // polish40 cohesion: dark ink tail outline, no cyan sticker rim
+  for (const [wdt, col] of [[42, '#37f4ff'], [32, '#8b2be2']]) {
     ctx.strokeStyle = col; ctx.lineWidth = pose === 'brace' ? wdt + 10 : wdt;
     ctx.shadowColor = col; ctx.shadowBlur = wdt > 36 ? 16 : 0;
     ctx.beginPath();
@@ -90,8 +90,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     const px = raised ? hw * 1.12 : pose === 'brace' ? s * hw * 0.88
       : pose === 'leap' ? s * hw * 0.8 : s * hw * 0.66;
     const py = raised ? cy - 72 : pose === 'brace' ? 594 : pose === 'leap' ? 578 : 586;
-    ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#160338'; ctx.lineWidth = 6; // polish40 ink paw outline
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#a64dff'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
+    ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
     ctx.beginPath(); ctx.ellipse(px, py, raised ? 34 : 48, raised ? 44 : 23, raised ? 0.5 : 0, 0, 7); ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(20,4,60,.75)'; ctx.lineWidth = 4;
     for (const dx of [-16, 0, 16]) {
@@ -114,7 +114,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
     // Polish26 (gate29 snow "face is blobby"): thick DARK ink
     // outline first, cyan rim inside it, glow blur cut — a crisp
     // cartoon silhouette at 384 instead of a soft neon blob.
-    ctx.strokeStyle = '#160338'; ctx.lineWidth = 13; ctx.lineJoin = 'round'; ctx.stroke(); // polish40 single ink outline (cyan rim deleted)
+    ctx.strokeStyle = '#160338'; ctx.lineWidth = 13; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8; ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(s * hw * 0.72, top + 20); ctx.lineTo(s * hw * 0.85, earTipY + 30); ctx.lineTo(s * hw * 0.47, top + 4);
     ctx.closePath(); ctx.fillStyle = '#ff7ad9'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12; ctx.fill();
@@ -128,7 +129,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   g.addColorStop(0, '#c44dff'); g.addColorStop(0.38, '#8b2be2'); g.addColorStop(1, '#5518a8');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.ellipse(0, cy, hw, ry - squash * 8, 0, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#160338'; ctx.lineWidth = 14; ctx.stroke(); // polish40 single ink outline
+  ctx.strokeStyle = '#160338'; ctx.lineWidth = 14; ctx.stroke();
+  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8; ctx.stroke();
   ctx.shadowBlur = 0;
   // Painted rim light: a hot pink edge down the comet-facing right side
   // of the head + ear, so the silhouette separates from the dark towers.
@@ -167,8 +169,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   ctx.beginPath(); ctx.ellipse(0, cy + 52, hw * 0.44, 46, 0, 0, 7); ctx.stroke();
   // Cheek fur tufts: three painted points each side break the ellipse
   // silhouette so the head reads as fur, not a balloon.
-  ctx.fillStyle = '#7b2ff7'; ctx.strokeStyle = '#160338'; ctx.lineWidth = 5; // polish40 ink tufts
-  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#7b2ff7'; ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 5;
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 6;
   for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
     const ty = cy + 6 + i * 30;
     ctx.beginPath();
@@ -190,8 +192,8 @@ export function drawCat(ctx, x, headHalf, t, squash = 0, blink = 0, lift = 0, dy
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 54, top + 4); ctx.lineTo(s * 72, top + 4); ctx.stroke(); }
   ctx.shadowBlur = 0;
   // Forehead stripes, thick enough to read as markings at thumbnail size.
-  ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 9; ctx.lineCap = 'round'; // polish40 forehead stripes deep violet, palette unity
-  ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#37f4ff'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
   for (const dx of [-58, 58]) { ctx.beginPath(); ctx.moveTo(dx, top + 18); ctx.lineTo(dx * 1.12, top + 48); ctx.stroke(); }
   ctx.shadowBlur = 0;
   // Expressive eyes (polish17, gate20 fix 2 — "blank glowing
