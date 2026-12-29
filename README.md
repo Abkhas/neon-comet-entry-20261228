@@ -63,8 +63,6 @@ glossy cratered comet in its red hazard ring splitting diagonally with molten cu
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
 
-The whole cat and comet sit inside the frame at full size in every shot, with quieter sky/city behind them and the end card's giant lines given the widest spacing — no small print anywhere.
-
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
 (12 hazy back towers + 12 lit front rooftops; on the cover the city
 sits on a deep blue plane under a navy-teal sky so the bright magenta
