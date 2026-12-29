@@ -1,5 +1,7 @@
-// Headbutt the Comet (Node 22, standard library only): slide a giant neon cat with arrow keys to
-// bounce a splitting comet for 60 seconds; every miss smashes one of 24 lit buildings. The game is
+// Headbutt the Comet — CHARGE SHATTER (Node 22, standard library only): hold to charge the
+// full-body neon cat's headbutt, release in the gold PERFECT zone to shatter the comet into
+// collectible shards; overcharge and the landing cracks your own roof. 60 seconds, 24 roofs,
+// wave-6 MOTHER COMET boss with HP 3 perfects to shatter. The game is
 // this directory's game/ folder, plain static files a desktop browser loads offline (game/index.html
 // and its ES modules, no library and no network request), and this program hands it in: it copies
 // game/ and screenshots/ from beside this file to /output and writes /output/dossier.json, the

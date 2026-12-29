@@ -1,19 +1,30 @@
-// Counts reconcile: 6 waves x 10s = 60s. 24 buildings = 12 back + 12 front.
-// Comet speed +15% per wave; splits to 2 comets in wave 4, 3 in wave 6.
-// Score (polish36 x10 scale vs brew/kiarash 5-figure legibility): bounce 100,
-// perfect centre headbutt 250, spark 50 (8 sparks/wave = 48). Bank economy unchanged.
-// Sparks bank funds: PATCH ROOF 120 (+3 buildings), WIDER HEAD 200, SLOW COMET 80.
+// CHARGE SHATTER economy. Counts reconcile: 6 waves x 10s = 60s,
+// 24 buildings = 12 back + 12 front. Score is the x10 WIN scale:
+// weak bounce 1,000, PERFECT shatter 2,500 (+ combo x200 bonus),
+// collectible shard 400, boss hit 5,000, boss shatter 20,000.
+// Shards also bank sparks for the priced roof options.
 export const W = 1024, H = 640;
 export const RUN_SECONDS = 60, WAVES = 6, WAVE_SECONDS = 10;
 export const BUILDINGS_TOTAL = 24, BUILDINGS_PER_ROW = 12;
-export const SCORE_BOUNCE = 100, SCORE_PERFECT = 250, SCORE_SPARK = 50;
-export const SPARKS_PER_WAVE = 8;
+export const SCORE_BOUNCE = 1000, SCORE_PERFECT = 2500, SCORE_SHARD = 400;
+export const SCORE_BOSS_HIT = 5000, SCORE_BOSS_SHATTER = 20000;
+export const COMBO_BONUS_PER = 120; // capped at combo 25 in game60
+export const SHARDS_PER_SHATTER = 6, SHARDS_PER_BOSS_HIT = 8, SHARDS_PER_BOSS_SHATTER = 12;
 export const PRICE_PATCH = 120, PRICE_WIDER = 200, PRICE_SLOW = 80;
+// Hold-to-charge zones (fraction of a full 1.0s hold): release in the
+// gold PERFECT band to shatter; release past it and the landing
+// cracks your own roof (-1 roof by your own greed).
+export const CHARGE_SECONDS = 1.0, CHARGE_PERFECT_LO = 0.42, CHARGE_PERFECT_HI = 0.75;
+export function chargeZone(charge) {
+  if (charge > CHARGE_PERFECT_HI) return 'over';
+  if (charge >= CHARGE_PERFECT_LO) return 'perfect';
+  return 'weak';
+}
+// Concurrent comets per wave; wave 6 = MOTHER COMET boss (HP 3
+// perfects to shatter) plus two regulars.
 export const COMETS_BY_WAVE = [1, 1, 1, 2, 2, 3];
-// Every wave is named on screen; wave 6 is the boss: one giant MOTHER COMET
-// (r44, vs r27 regulars) plus two regulars, announced by name.
 export const WAVE_NAMES = ['FIRST FALL', 'TAILWIND', 'CROSSFIRE', 'TWIN TAILS', 'ROOF RAIN', 'MOTHER COMET'];
-export const BOSS_WAVE = 6, BOSS_RADIUS = 44;
+export const BOSS_WAVE = 6, BOSS_RADIUS = 62, BOSS_HP = 3;
 export function waveOf(elapsed) { return Math.min(WAVES, 1 + Math.floor(elapsed / WAVE_SECONDS)); }
 export function speedFactor(wave) { return 1 + 0.15 * (wave - 1); }
 // Deterministic RNG so screenshot staging and replays are stable.
