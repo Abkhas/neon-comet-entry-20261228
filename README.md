@@ -26,12 +26,13 @@ COMET** with an **HP bar — 3 perfects to shatter her** (+5,000 per
 hit, **+20,000** and a shard fountain on the shatter), plus two
 regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
-24** flanked by gold house icons (one house = one roof) — with a
-giant **WAVE 5 OF 6** pill bottom-left fully inside the frame, a red
-risk/reward pill — **SHATTER IT! / +2,500** dominant, **MISS COSTS
-1 ROOF** subordinate on a dark band — under the biggest descending
-faced comet (red hazard ring, angry eyes and fangs on every comet),
-and a labelled charge meter as you hold: **RELEASE IN GOLD!** over
+24** (gold house icons by the label: one house = one roof) and
+**WAVE 5 OF 6**, all in one labelled top strip so the frame below
+belongs to the sprites: the giant full-body cat crouched centre-left
+facing one giant faced hazard comet centre-right (red hazard ring,
+dotted trajectory to the roof impact point, angry eyes and fangs on
+every comet; wave-5 ROOF RAIN comets spawn giant), and ONE dominant
+prompt — the labelled charge meter as you hold: **RELEASE IN GOLD!** over
 cyan / **PERFECT**-gold / overcharge-red zones (PERFECT enlarged
 inside the gold segment) with a needle at your live charge, above
 the charge ring around the cat.
@@ -60,7 +61,7 @@ dark bevels and a hard ink outline
 over a feathered value pocket (no UI plate — the instruction is
 colour-coded in the scene: cyan HOLD, SPACE keycap, gold GOLD), warm comet key-light and teal rim, dimmed parallax
 skyline with haze, aurora ribbons clear of the title, giant faced
-cracking boss clear of the title with a visible gap; the cover
+cracking boss clear of the title with a visible gap, a small faced comet buried in a split cracked rooftop with debris flying below the boss (the miss penalty in-art, no text); the cover
 carries four blocks only — title, HOLD SPACE / RELEASE IN GOLD
 instruction condensed clear of the cat's ear and giant unburied
 face, ▶ PLAY 60s pill, and the red stakes banner in one thinned

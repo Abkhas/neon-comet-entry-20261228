@@ -38,7 +38,7 @@ export class HeadbuttComet60 {
     this.overcharges = 0; this.bossHp = BOSS_HP; this.bossShattered = false;
     this.newBest = false; this.won = false;
     this.city = buildCity(seed);
-    this.catX = 440; this.catY = ROOF_Y - 124; this.catVy = 0; this.grounded = true;
+    this.catX = 440; this.catY = ROOF_Y - 150; this.catVy = 0; this.grounded = true;
     this.facing = 1; this.charge = null; this.launchZone = null;
     this.squash = 0; this.shake = 0; this.wider = false;
     this.slowUntil = -1; this.lastWave = 1;
@@ -67,7 +67,7 @@ export class HeadbuttComet60 {
       hp: this.bossHp, maxHp: BOSS_HP, crack: (BOSS_HP - this.bossHp + 1) / (BOSS_HP + 1),
       tailAngle: -0.72, hazard: true, touchCd: 0 };
     return { x, y: 92, vx: (this.rng() < 0.5 ? -1 : 1) * (95 + this.rng() * 115),
-      vy: 70, r: 34, hazard: this.lastWave >= 5, touchCd: 0 };
+      vy: 70, r: this.lastWave >= 5 ? 78 : 50, hazard: this.lastWave >= 5, touchCd: 0 };
   }
   // Deterministic staged frames (3 screenshots total):
   // cover = p62 full-body diagonal cat leap impact on the MOTHER
@@ -109,15 +109,15 @@ export class HeadbuttComet60 {
       this.score = 96400; this.bank = 96; this.combo = 14; this.bestCombo = 14;
       this.perfects = 11; this.bounces = 26; this.misses = 2; this.shardsGot = 58;
       for (const sx of [150, 830]) smashNearest(this.city, sx); // 22 of 24
-      this.catX = 452; this.catY = ROOF_Y - 124; this.grounded = true; this.facing = 1;
-      this.charge = 0.68; this.launchZone = null; // needle in gold, clear of PERFECT
-      // one giant faced hazard centre-frame (the wave's second comet
-      // is respawning); cat auto-faces it, head toward the threat
+      this.catX = 368; this.catY = ROOF_Y - 150; this.grounded = true; this.facing = 1;
+      this.charge = 0.72; this.launchZone = null; // needle in gold, clear of PERFECT
+      // polish72 (gate88): ONE giant faced hazard centre-right, cat
+      // large centre-left facing it (wave 5 ROOF RAIN hazard class;
+      // the wave's second comet is respawning) — sprites first, the
+      // charge meter is the only prompt, no SHATTER/+2,500/MISS stack
       this.comets = [
-        { x: 748, y: 292, vx: -82, vy: 470, r: 98, hazard: true, touchCd: 0 }];
-      this.shards = [
-        { x: 945, y: 470, vx: 0, vy: 0, rot: 0.7, life: 9 },
-        { x: 962, y: 530, vx: 0, vy: 0, rot: 2.1, life: 9 }];
+        { x: 775, y: 300, vx: -82, vy: 470, r: 102, hazard: true, touchCd: 0 }];
+      this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
     } else if (kind === 'end') {
@@ -165,7 +165,7 @@ export class HeadbuttComet60 {
     if (s >= 11) return 2;
     return 1;
   }
-  catScale() { return this.wider ? 1.02 : 0.96; }
+  catScale() { return this.wider ? 1.24 : 1.16; }
   pose() {
     if (this.mode === 'title') return 'leap';
     if (this.mode === 'over') return 'celebrate';
@@ -209,11 +209,11 @@ export class HeadbuttComet60 {
       const { x: gx, y: gy } = toGame(e);
       if (this.helpOpen) { this.helpOpen = false; return; }
       if (this.mode === 'playing' || this.mode === 'paused') {
-        if (Math.hypot(gx - 972, gy - 196) < 32) { this.helpOpen = true; return; }
-        if (Math.hypot(gx - 972, gy - 262) < 32) {
+        if (Math.hypot(gx - 836, gy - 604) < 30) { this.helpOpen = true; return; }
+        if (Math.hypot(gx - 902, gy - 604) < 30) {
           this.mode = this.mode === 'playing' ? 'paused' : 'playing'; return;
         }
-        if (Math.hypot(gx - 972, gy - 328) < 32) { this.muted = !this.muted; return; }
+        if (Math.hypot(gx - 968, gy - 604) < 30) { this.muted = !this.muted; return; }
       }
       this.pointerX = gx;
       if (this.mode === 'playing') this.startCharge();
@@ -230,7 +230,7 @@ export class HeadbuttComet60 {
   }
   startRun() {
     this.mode = 'playing'; this.elapsed = 0; this.lastWave = 1;
-    this.catX = 440; this.catY = ROOF_Y - 124; this.catVy = 0; this.grounded = true;
+    this.catX = 440; this.catY = ROOF_Y - 150; this.catVy = 0; this.grounded = true;
     this.charge = null; this.launchZone = null; this.facing = 1;
     this.comets = [this.spawnComet(W * 0.62)];
     this.shards = []; this.popups = []; this.burst = null; this.shock = null;
@@ -354,8 +354,8 @@ export class HeadbuttComet60 {
     if (!this.grounded) {
       this.catVy += 1650 * dt;
       this.catY += this.catVy * dt;
-      if (this.catY >= ROOF_Y - 124) {
-        this.catY = ROOF_Y - 124; this.catVy = 0; this.grounded = true; this.squash = 1;
+      if (this.catY >= ROOF_Y - 150) {
+        this.catY = ROOF_Y - 150; this.catVy = 0; this.grounded = true; this.squash = 1;
         const zone = this.launchZone; this.launchZone = null;
         this.spray(this.catX, ROOF_Y - 6, zone === 'over' ? 30 : 10, zone === 'over' ? '#ff5d7a' : '#aefcff');
         if (zone === 'over') {
@@ -667,6 +667,50 @@ export class HeadbuttComet60 {
     }
     // --- foreground rooftop plane ---
     this.drawRoofPlane(ctx, t, cover);
+    if (cover) {
+      // polish72 (gate88 caizhao: danger "abstract"): literal
+      // roof-smash in-art under the boss — a small faced comet
+      // buried in a cracked, split rooftop, debris flying, no text.
+      const hx = 918, hy = 458; // roof apex the comet has smashed
+      ctx.save(); ctx.translate(hx, hy); ctx.scale(1.32, 1.32); ctx.translate(-hx, -hy);
+      // house body below the roofline (stakes pill overlaps its base)
+      ctx.fillStyle = '#7a1a5e'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.rect(hx - 92, hy + 18, 184, 64); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffe98a';
+      ctx.fillRect(hx - 68, hy + 28, 26, 30); ctx.fillRect(hx + 42, hy + 28, 26, 30);
+      ctx.fillStyle = '#2a0a3a'; ctx.fillRect(hx - 13, hy + 34, 26, 44);
+      // split roof: two slabs tilted apart around the impact crater
+      for (const sd of [-1, 1]) {
+        ctx.save(); ctx.translate(hx + sd * 16, hy + 6); ctx.rotate(sd * 0.34);
+        ctx.fillStyle = '#c21847'; ctx.strokeStyle = '#160338'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -6); ctx.lineTo(sd * 106, 30); ctx.lineTo(sd * 98, 58); ctx.lineTo(sd * 4, 24);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,180,90,.8)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(sd * 14, 8); ctx.lineTo(sd * 88, 38); ctx.stroke();
+        ctx.restore();
+      }
+      // crack lines radiating down the house front
+      ctx.strokeStyle = '#ffcf6a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
+      for (const pts of [[[hx - 8, hy + 16], [hx - 30, hy + 40], [hx - 18, hy + 66]],
+        [[hx + 12, hy + 18], [hx + 34, hy + 44], [hx + 24, hy + 70]]]) {
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      // debris: roof tiles + sparks bursting from the crater
+      for (const [dx, dy, rot, w] of [[-96, -34, 0.6, 26], [-64, -66, -0.4, 20],
+        [70, -58, 0.9, 24], [104, -22, -0.7, 18], [-118, 6, 1.2, 16], [122, 14, 0.3, 15]]) {
+        ctx.save(); ctx.translate(hx + dx, hy + dy); ctx.rotate(rot);
+        ctx.fillStyle = '#5a0e2e'; ctx.strokeStyle = '#ff7a3c'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.rect(-w / 2, -w / 3, w, w * 0.66); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+      // the smashing comet itself, half-buried in the crater
+      drawComet(ctx, { x: hx, y: hy - 30, vx: -60, vy: 320, r: 44, noArc: true }, t);
+    }
     // comet light pools on the roof
     for (const c of this.comets) {
       if (c.dead) continue;
@@ -677,7 +721,7 @@ export class HeadbuttComet60 {
     }
     // cat contact shadow on the roof
     const shadowY = cover ? 548 : ROOF_Y + 8;
-    const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 124 - this.catY) / 420);
+    const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
     ctx.ellipse(cover ? 382 : this.catX, shadowY, (cover ? 220 : 150) * shadowScale, (cover ? 20 : 17) * shadowScale, 0, 0, 7);
@@ -694,7 +738,7 @@ export class HeadbuttComet60 {
     }
     // --- charge ring under the cat (play) ---
     if ((this.mode === 'playing' || this.mode === 'paused') && this.charge !== null)
-      drawChargeRing(ctx, this.catX, this.catY - 38, 192, this.charge, t);
+      drawChargeRing(ctx, this.catX, this.catY - 38, 238, this.charge, t);
     if (this.shock && this.shock.until > t) drawShockwave(ctx, this.shock.x, this.shock.y, t, this.shock.scale);
     // --- the cat ---
     if (cover) {
@@ -778,26 +822,27 @@ export class HeadbuttComet60 {
   }
   drawButtons(ctx) {
     if (this.mode !== 'playing' && this.mode !== 'paused') return; // no cover/end furniture
-    for (const cy of [196, 262, 328]) {
+    // polish72: bottom-right row, clear of the cat/comet centre
+    for (const cx of [836, 902, 968]) {
       ctx.fillStyle = 'rgba(3,0,18,.88)'; ctx.strokeStyle = 'rgba(140,240,255,.8)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(972, cy, 26, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, 604, 24, 0, 7); ctx.fill(); ctx.stroke();
     }
-    this.text(ctx, '?', 972, 198, 34, '#ffffff', 'center', 6, true);
+    this.text(ctx, '?', 836, 606, 32, '#ffffff', 'center', 6, true);
     ctx.fillStyle = '#ffffff';
     if (this.mode === 'paused') {
-      ctx.beginPath(); ctx.moveTo(964, 250); ctx.lineTo(964, 274); ctx.lineTo(984, 262);
+      ctx.beginPath(); ctx.moveTo(894, 592); ctx.lineTo(894, 616); ctx.lineTo(914, 604);
       ctx.closePath(); ctx.fill();
-    } else { ctx.fillRect(963, 250, 6, 24); ctx.fillRect(975, 250, 6, 24); }
-    ctx.fillRect(958, 321, 7, 14);
-    ctx.beginPath(); ctx.moveTo(965, 328); ctx.lineTo(976, 316); ctx.lineTo(976, 340);
+    } else { ctx.fillRect(893, 592, 6, 24); ctx.fillRect(905, 592, 6, 24); }
+    ctx.fillRect(954, 597, 7, 14);
+    ctx.beginPath(); ctx.moveTo(961, 604); ctx.lineTo(972, 592); ctx.lineTo(972, 616);
     ctx.closePath(); ctx.fill();
     if (this.muted) {
       ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(956, 346); ctx.lineTo(992, 310); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(952, 620); ctx.lineTo(984, 588); ctx.stroke();
     } else {
       ctx.strokeStyle = '#aefcff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(978, 328, 8, -0.9, 0.9); ctx.stroke();
-      ctx.beginPath(); ctx.arc(978, 328, 14, -0.9, 0.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(974, 604, 8, -0.9, 0.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(974, 604, 14, -0.9, 0.9); ctx.stroke();
     }
   }
   drawHouseIcon(ctx, x, y, s, color = '#ffd76a') {
@@ -858,8 +903,8 @@ export class HeadbuttComet60 {
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.90, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 80, '#fff3a6', '#ff8a00', '#c2187a');
-    titleLine('THE COMET', 186, '#ffc2e8', '#ff006e', '#3a0a8a');
+    titleLine('HEADBUTT', 94, '#fff3a6', '#ff8a00', '#c2187a');
+    titleLine('THE COMET', 200, '#ffc2e8', '#ff006e', '#3a0a8a');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
@@ -890,8 +935,8 @@ export class HeadbuttComet60 {
     // collided with the cat's ear): the block now ends clear of
     // the ear art on the hard scrim, height/read size unchanged.
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 274, 47);
-    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffe600' }], 36, 330, 47);
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 284, 47);
+    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffe600' }], 36, 340, 47);
     ctx.restore();
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
@@ -931,35 +976,27 @@ export class HeadbuttComet60 {
     // THREE huge labelled numbers only: time / score / roofs.
     // Wave and combo live off the strip (wave pill bottom-left,
     // combo in the PERFECT popup) so nothing crams or collides.
+    // polish72 (gate88): WAVE joins the labelled strip so the whole
+    // lower frame belongs to the cat + comet; strip slimmer (106)
     const seg = (x, w, label, value, valCol, valSize) => {
       ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 10;
-      this.panel(ctx, x, 10, w, 122, 'rgba(3,0,18,.94)');
+      this.panel(ctx, x, 8, w, 106, 'rgba(3,0,18,.94)');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = boss ? 'rgba(255,93,122,.95)' : 'rgba(140,240,255,.7)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(x, 10, w, 122, 20); ctx.stroke();
-      this.text(ctx, label, x + w / 2, 38, 27, '#aefcff', 'center', 0, true, 5, 40);
-      this.fitText(ctx, value, x + w / 2, 92, valSize, w - 28, valCol, 'center', 2);
+      ctx.beginPath(); ctx.roundRect(x, 8, w, 106, 18); ctx.stroke();
+      this.text(ctx, label, x + w / 2, 32, 25, '#aefcff', 'center', 0, true, 4, 40);
+      this.fitText(ctx, value, x + w / 2, 80, valSize, w - 24, valCol, 'center', 2);
     };
-    seg(14, 252, 'TIME LEFT', `${Math.ceil(remain)} SEC`, low ? '#ff5d7a' : '#ffffff', 66);
-    seg(280, 420, 'SCORE', fmt(this.score), '#ffffff', 82);
-    // ROOFS meter flanked by house icons: the life unit is a house,
-    // self-evident like hearts, no decoding needed
-    seg(714, 296, 'ROOFS', `${standing} OF 24`, standing <= 6 ? '#ff5d7a' : '#ffe45e', 60);
-    this.drawHouseIcon(ctx, 730, 92, 0.85);
-    this.drawHouseIcon(ctx, 994, 92, 0.85);
-    // wave pill bottom-left, far from the roofs counter
-    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-    this.pill(ctx, 24, 478, 404, 84, 'rgba(8,2,36,.94)');
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = boss ? '#ff5d7a' : 'rgba(140,240,255,.85)'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(24, 478, 404, 84, 42); ctx.stroke();
-    // fitted inside the pill with clear padding both sides: the final
-    // digit can never clip at the tile edge again
-    this.fitText(ctx, `WAVE ${wave} OF ${WAVES}`, 226, 521, 46, 344,
-      boss ? '#ff8098' : '#4df7ff', 'center', 3);
+    seg(12, 218, 'TIME LEFT', `${Math.ceil(remain)} SEC`, low ? '#ff5d7a' : '#ffffff', 58);
+    seg(242, 348, 'SCORE', fmt(this.score), '#ffffff', 72);
+    // ROOFS flanked by house icons: one house = one roof
+    seg(602, 252, 'ROOFS', `${standing} OF 24`, standing <= 6 ? '#ff5d7a' : '#ffe45e', 54);
+    this.drawHouseIcon(ctx, 664, 32, 0.55);
+    this.drawHouseIcon(ctx, 792, 32, 0.55);
+    seg(866, 146, 'WAVE', `${wave} OF ${WAVES}`, boss ? '#ff8098' : '#4df7ff', 50);
     // boss HP bar under the strip (wave 6)
     if (boss && !this.bossShattered) {
-      const bw = 520, bx = 512 - bw / 2, by = 148;
+      const bw = 520, bx = 512 - bw / 2, by = 126;
       ctx.fillStyle = 'rgba(46,2,18,.94)';
       ctx.beginPath(); ctx.roundRect(bx - 14, by - 8, bw + 28, 62, 16); ctx.fill();
       ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 3; ctx.stroke();
@@ -971,31 +1008,11 @@ export class HeadbuttComet60 {
         ctx.beginPath(); ctx.roundRect(sx, by + 30, sw, 16, 8); ctx.fill(); ctx.shadowBlur = 0;
       }
     }
-    // red hazard warning under the biggest descending comet:
-    // the hazard names its verb, like a LOCK warning
-    const threat = this.comets.filter(c => !c.dead && !c.boss && c.vy > 0)
-      .sort((a, b) => b.r - a.r)[0];
-    if (threat && threat.r >= 44) {
-      // hazard verb + explicit stakes in ONE pill (no extra clutter):
-      // perfect pays +2,500, a miss costs a roof
-      const px = Math.max(212, Math.min(W - 212, threat.x + 56));
-      const py = Math.min(492, threat.y + threat.r + 118);
-      ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-      this.pill(ctx, px - 200, py - 86, 400, 172, '#d9043d');
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(px - 200, py - 86, 400, 172, 38); ctx.stroke();
-      ctx.save(); ctx.beginPath(); ctx.roundRect(px - 200, py - 86, 400, 172, 38); ctx.clip();
-      ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fillRect(px - 200, py - 86, 400, 18);
-      // risk on its own dark band, subordinate: gate80 the risk line
-      // in the same zone crowded +2,500 out of every verdict (0/14)
-      ctx.fillStyle = 'rgba(40,0,20,.72)'; ctx.fillRect(px - 200, py + 42, 400, 44);
-      ctx.fillStyle = '#ffd76a'; ctx.fillRect(px - 200, py + 42, 400, 3);
-      ctx.restore();
-      this.text(ctx, 'SHATTER IT!', px, py - 60, 42, '#ffffff', 'center', 6, true, 2, 40);
-      this.text(ctx, '+2,500', px, py + 2, 76, '#ffe45e', 'center', 6, true, 3, 40);
-      this.fitText(ctx, 'MISS COSTS 1 ROOF', px, py + 65, 36, 356, '#ffffff', 'center', 2);
-    }
+    // polish72 (gate88): SHATTER IT! / +2,500 / MISS COSTS 1 ROOF
+    // stack DELETED — it dominated the play tile and buried the
+    // sprites (kiencx/kiarash/caizhao). Danger reads in-world: the
+    // giant faced comet, red hazard ring, dotted trajectory to the
+    // roof impact point. The charge meter is the one prompt.
     // labelled charge meter above the cat: hold-release is VISIBLE
     // in play, not just cover text (gate80 lufiaq loss). Zones match
     // chargeZone exactly: weak cyan / GOLD perfect / overcharge red,
@@ -1005,14 +1022,14 @@ export class HeadbuttComet60 {
       const label = zone === 'perfect' ? 'RELEASE IN GOLD!'
         : zone === 'over' ? 'OVERCHARGE!' : 'HOLD SPACE…';
       const col = zone === 'perfect' ? '#ffd76a' : zone === 'over' ? '#ff5d7a' : '#4df7ff';
-      const lx = Math.max(252, Math.min(W - 252, this.catX - 24)), ly = Math.max(210, this.catY - 238);
+      const lx = Math.max(262, Math.min(W - 262, this.catX - 28)), ly = Math.max(186, this.catY - 218);
       ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 10;
       ctx.fillStyle = 'rgba(24,10,2,.97)';
-      ctx.beginPath(); ctx.roundRect(lx - 240, ly - 60, 480, 122, 26); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.roundRect(lx - 250, ly - 60, 500, 122, 26); ctx.fill(); ctx.shadowBlur = 0;
       ctx.strokeStyle = col; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.roundRect(lx - 240, ly - 60, 480, 122, 26); ctx.stroke();
-      this.text(ctx, label, lx, ly - 28, 42, col, 'center', 8, true, 2, 40);
-      const bx = lx - 210, bw = 420, by = ly + 2, bh = 44;
+      ctx.beginPath(); ctx.roundRect(lx - 250, ly - 60, 500, 122, 26); ctx.stroke();
+      this.text(ctx, label, lx, ly - 29, 43, col, 'center', 8, true, 2, 40);
+      const bx = lx - 220, bw = 440, by = ly + 4, bh = 46;
       const zones = [[0, 0.42, '#37c8e8'], [0.42, 0.75, '#ffd76a'], [0.75, 1, '#ff2f6d']];
       for (const [lo, hi, zc] of zones) {
         ctx.globalAlpha = 0.38; ctx.fillStyle = zc;
@@ -1049,7 +1066,7 @@ export class HeadbuttComet60 {
       // PERFECT enlarged to read at 384 (gate81: quoted 0/14 at
       // 24px); white halo keeps it exact over the needle, and the
       // widened gold segment holds it without crossing a divider
-      ctx.font = '900 30px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '900 31px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.92)';
       ctx.strokeText('PERFECT', bx + bw * 0.585, by + bh / 2 + 1);
       ctx.fillStyle = '#3a2400';
@@ -1262,7 +1279,7 @@ export class HeadbuttComet60 {
     if (this.mode === 'paused') this.text(ctx, 'PAUSED — P TO RESUME', 512, 320, 46, '#ffffff', 'center', 18, true);
     // priced roof options bar (real play only; staged shots stay clean)
     if (!this.shot && (this.mode === 'playing' || this.mode === 'paused')) {
-      this.pill(ctx, 40, 584, 944, 52, 'rgba(5,1,28,.96)');
+      this.pill(ctx, 28, 584, 764, 52, 'rgba(5,1,28,.96)');
       const segs = [
         [`✦${this.bank}`, '#ffe45e'],
         [`[1] PATCH +3 · ${PRICE_PATCH}✦`, this.bank >= PRICE_PATCH ? '#ffe45e' : '#8d86b8'],
@@ -1273,10 +1290,10 @@ export class HeadbuttComet60 {
       ctx.font = '900 29px Arial, sans-serif'; ctx.textBaseline = 'middle';
       let widths = segs.map(([s]) => ctx.measureText(s).width);
       const total = widths.reduce((a, b) => a + b, 0) + gap * (segs.length - 1);
-      const size = Math.min(32, Math.floor(32 * 860 / total));
+      const size = Math.min(30, Math.floor(30 * 720 / total));
       ctx.font = `900 ${size}px Arial, sans-serif`;
       widths = segs.map(([s]) => ctx.measureText(s).width);
-      let x = 512 - (widths.reduce((a, b) => a + b, 0) + gap * (segs.length - 1)) / 2;
+      let x = 410 - (widths.reduce((a, b) => a + b, 0) + gap * (segs.length - 1)) / 2;
       segs.forEach(([s, col], i) => {
         this.text(ctx, s, x, 611, size, col, 'left', 0, true);
         x += widths[i] + gap;
