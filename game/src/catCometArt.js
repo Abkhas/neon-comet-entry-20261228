@@ -467,8 +467,8 @@ export function drawComet(ctx, c, t) {
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, r, 0, 7); ctx.fill();
   }
   // Fat dotted trail over the flame, dark under-stroke.
-  ctx.lineCap = 'round'; ctx.setLineDash([1, c.coverGloss ? 34 : 22]);
-  const trailW = Math.max(15, c.r * (c.coverGloss ? 0.20 : 0.38)) * (c.hazard ? 1.35 : 1); // polish31: cover trail is a dotted rebound path, not a stick
+  ctx.lineCap = 'round'; ctx.setLineDash([1, c.coverGloss ? 30 : 22]); // polish47 denser cover trail dots
+  const trailW = Math.max(15, c.r * (c.coverGloss ? 0.27 : 0.38)) * (c.hazard ? 1.35 : 1); // polish47: fatter cover trail (brew one-glance action chain), still dotted
   for (const [wdt, col] of [[trailW + 9, 'rgba(42,5,24,.6)'], [trailW, P.trail]]) {
     ctx.strokeStyle = col; ctx.lineWidth = wdt;
     ctx.shadowColor = P.glow; ctx.shadowBlur = 10;

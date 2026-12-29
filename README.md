@@ -45,7 +45,8 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** over a 24-house
-picture bar (gold lit = saved, dark red slashed = smashed) — with
+picture bar (tall gold lit houses labelled **11 SAVED**, pink slashed
+houses labelled **13 SMASHED**) — with
 **SCORE**, your persistent **BEST 20,000** score giant on a glossy gold
 pill (NEW BEST when you beat it), a giant **`12 PERFECTS`** line, one
 giant **★★☆ RANK B | COMBO ×9** row (best perfect streak), a mini
