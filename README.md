@@ -7,7 +7,7 @@
 Slide a giant neon cat along the rooftops with **◀ ▶** (or drag) and headbutt
 the falling comet back into the sky for 60 seconds. Centre the comet on the
 gold ◎ CENTRE target ring on its forehead for a **perfect headbutt (+250)**
-(stacked giant **PERFECT! / +250 / COMBO x6** pill (the perfect streak, giant beside the cat) + rebound trajectory arc at the
+(stacked giant **PERFECT! / +250 / COMBO ×6** pill (the perfect streak, giant beside the cat) + rebound trajectory arc at the
 contact point, the giant warm comet visibly splitting into two smooth halves
 on the crown, both halves flying apart; in play the whole cat leaps off a
 neon rooftop ledge under giant comets, then braces low and gritted grounded
@@ -32,7 +32,7 @@ trajectory arc into an impact star), so player → comet → building
 reads in one line. Survive all **6 named waves** (FIRST
 FALL → TAILWIND → CROSSFIRE → TWIN TAILS → ROOF RAIN → boss **MOTHER
 COMET**; speed +15% per wave, 2 comets from wave 4, the giant boss comet
-plus 2 regulars in wave 6 under a named **MOTHER COMET** segmented HP bar (6 headbutts break her for +1,000), the sign turning red **WAVE 6 / 6**, hazard-ringed comets streaking in with motion lines, masonry
+plus 2 regulars in wave 6 under a named **MOTHER COMET** segmented HP bar labelled **HP 4/6** (6 headbutts break her for +1,000), the sign turning red **WAVE 6 / 6**, hazard-ringed comets streaking in with motion lines, masonry
 debris in the air and buildings caught mid-collapse) with buildings standing to save the city at dawn.
 
 Spend banked sparks mid-run from the shop bar (your ✦ bank first, then
@@ -46,15 +46,15 @@ on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** — with
 **SCORE**, your persistent **BEST 20,000**
 score giant and spaced on a glossy gold pill (NEW BEST when you beat it), one giant
-**`12 PERFECTS`** line, a **★★☆ RANK** ladder (D C **B** A S chips, the earned grade giant gold), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+**`12 PERFECTS`** line, a giant **★★☆ RANK B** line over its D C **B** A S ladder chips (earned grade gold), and a giant **▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover is three
 ranked lines: glossy title, the one giant gold hook line
 (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**), and a giant gold
 **▶ PLAY 60s** button (the loop demoted small inside it:
-**SLIDE → HEADBUTT → SAVE ROOFS**; controls on one bright line under it:
-**SPACE/DRAG TO SLIDE**) plus a giant **-1 ROOF** badge over a cracked foreground roof — title / hook / PLAY is the whole ranked
+**SLIDE → HEADBUTT → SAVE ROOFS**; controls on a small dark chip under it:
+**SPACE/DRAG TO SLIDE**) plus a **-1 ROOF** badge over a cracked foreground roof — title / hook / PLAY is the whole ranked
 cover stack, the giant cat leaping into the headbutt at full size, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
