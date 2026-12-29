@@ -32,21 +32,23 @@ risk/reward pill — **SHATTER IT! / +2,500** dominant, **MISS COSTS
 1 ROOF** subordinate on a dark band — under the biggest descending
 faced comet (red hazard ring, angry eyes and fangs on every comet),
 and a labelled charge meter as you hold: **RELEASE IN GOLD!** over
-cyan / **PERFECT**-gold / overcharge-red zones with a needle at your
-live charge, above the charge ring around the cat.
+cyan / **PERFECT**-gold / overcharge-red zones (PERFECT enlarged
+inside the gold segment) with a needle at your live charge, above
+the charge ring around the cat.
 
 Shards bank sparks for priced roof options mid-run: **[1] PATCH
 ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
 200**, **[3] SLOW COMET 80** (8 seconds). Score: bounce 1,000 ·
 perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
 boss shatter 20,000. Survive with roofs standing for the dawn
-game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
-SAVED** over a 24-house picture bar,
-**SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
-with a giant gold **S** badge, and a quantified chase — **3 MORE
-ROOFS = RANK** beside a giant spaced gold **S S** at score scale
-(SS is real: save all 24 roofs) — on one full-width panel with
-the cat celebrating inside it, plus a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+game-over card — **GAME OVER** eyebrow over a **SKYLINE SAVED!**
+headline, **21 OF 24 ROOFS SAVED** over a 24-house picture bar,
+**NEW BEST! 186,500** once on a gold pill (no duplicate score
+line), **★★★ RANK** with a giant gold **S** badge, and a
+quantified chase — giant **3 MORE ROOFS** beside **RANK S S** in
+giant spaced gold (SS is real: save all 24 roofs) — on one
+full-width panel with the cat celebrating inside it, plus a
+giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
@@ -56,9 +58,10 @@ eye-contact eyes, hard gloss specular streaks, glossy extruded
 title letters with gloss caps and dark bevels, warm comet key-light and
 teal rim, bright parallax lit skyline with haze, aurora ribbons and
 distant comets filling the sky, giant faced cracking boss; the
-cover carries just four text blocks — title, the HOLD SPACE /
-RELEASE IN GOLD / SHATTER! instruction, ▶ PLAY 60s, and the red
-stakes banner with its 6 WAVES · 3 TOYS · BOSS HP 3 depth band)
+cover carries the title and giant unburied face above ONE bottom
+dock — a single HOLD SPACE · RELEASE IN GOLD · SHATTER!
+instruction line, ▶ PLAY 60s, and the red stakes banner with its
+6 WAVES · 3 TOYS · BOSS HP 3 depth band inside it)
 under one WebGL
 fragment post-pass (split-tone, vignette, godray glow from the
 impact point) with the HUD above the pass and a pure-2D fallback.
