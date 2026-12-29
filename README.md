@@ -45,10 +45,11 @@ game-over card — **GAME OVER** eyebrow over a **SKYLINE SAVED!**
 headline, **21 OF 24 ROOFS SAVED** over a 24-house picture bar,
 **NEW BEST! 186,500** once on a gold pill (no duplicate score
 line), and a quantified chase in ONE pill — giant **3 MORE
-ROOFS → RANK SS** on one baseline, RANK SS in gold (SS is real:
-save all 24 roofs) — on one full-width panel with the cat
-celebrating inside it, clear of the giant **▶ PLAY AGAIN**
-pill. **R** restarts, **P** pauses, **M**
+ROOFS → RANK SS** on one baseline, RANK SS in gold with the two
+S glyphs spaced and underlined so SS never reads as S5 (SS is
+real: save all 24 roofs) — on one decluttered full-width panel
+with the cat celebrating inside it, clear of the chase pill and
+the giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene

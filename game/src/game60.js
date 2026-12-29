@@ -71,9 +71,11 @@ export class HeadbuttComet60 {
   }
   // Deterministic staged frames (3 screenshots total):
   // cover = p62 full-body diagonal cat leap impact on the MOTHER
-  // COMET (boss right/down, clear gap from COMET), hard-outline
-  // glossy title on a hard scrim, instruction condensed clear of
-  // the cat's ear, one thinned bottom pill band, NO hazard lump
+  // COMET (boss right/down, clear gap from COMET), taller
+  // hard-outline glossy title on a hard scrim (polish69 poster
+  // punch vs kiarash/brew90), instruction on a solid dark plate
+  // clear of the cat's ear with a gold-meter glyph beside GOLD,
+  // one thinned bottom pill band, NO hazard lump
   // (gate84: invisible at 384/192, dropped for calm), giant glossy
   // face UNBURIED, FOUR blocks:
   // title / HOLD SPACE keycap + RELEASE IN GOLD instruction in the
@@ -94,7 +96,8 @@ export class HeadbuttComet60 {
   // ONCE (no duplicate SCORE line, gate81 invented inconsistency),
   // chase as ONE pill: giant 3 MORE ROOFS -> RANK SS, no S badge
   // or RANK micro-labels (gate82: exact SS quoted 0/16 as badges),
-  // mascot clear of PLAY AGAIN.
+  // S glyphs spaced + underlined (gate85: RANK S5 7/18), panel
+  // decluttered, mascot clear of chase pill and PLAY AGAIN.
   stageShot(kind) {
     if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
@@ -801,7 +804,7 @@ export class HeadbuttComet60 {
     ctx.restore();
   }
   drawCoverHud(ctx) {
-    // FOUR blocks only (gate84 polish68 subtraction, p66 base):
+    // FOUR blocks only (polish68 subtraction + polish69 punch):
     // title / instruction / PLAY / stakes+depth, one thinned
     // bottom band. The p65 full-width dock is deleted: it
     // sliced across the cat (caizhao 0.35 floor breach, both orders)
@@ -814,31 +817,35 @@ export class HeadbuttComet60 {
     scrim.addColorStop(0, 'rgba(2,0,18,.90)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.48)');
     scrim.addColorStop(1, 'rgba(2,0,18,0)');
     ctx.fillStyle = scrim; ctx.fillRect(0, 0, 580, 345);
-    const titleLine = (str, y, top, base, shadow) => {
-      ctx.font = `900 106px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
-        [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
+    const titleLine = (str, y, size, top, base, shadow) => {
+      // polish69 (gate85 kiarash/brew90 poster punch): taller caps
+      // at 0.90x condense - same footprint/boss gap, more mass;
+      // deeper hard extrusion + thicker ink outline, gloss kept
+      ctx.save(); ctx.translate(24, 0); ctx.scale(0.90, 1); ctx.translate(-24, 0);
+      ctx.font = `900 ${size}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (const [ox, oy, col] of [[16, 20, 'rgba(2,0,18,.8)'], [14, 17, shadow], [12, 15, shadow],
+        [10, 12, shadow], [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
-      ctx.lineWidth = 18; ctx.strokeStyle = 'rgba(4,0,24,.95)'; ctx.strokeText(str, 28, y);
-      const tg = ctx.createLinearGradient(0, y - 55, 0, y + 55);
+      ctx.lineWidth = 21; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
+      const tg = ctx.createLinearGradient(0, y - size * 0.52, 0, y + size * 0.52);
       tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.30, top); tg.addColorStop(0.72, base); tg.addColorStop(1, base);
-      ctx.shadowColor = base; ctx.shadowBlur = 18;
+      ctx.shadowColor = base; ctx.shadowBlur = 20;
       ctx.fillStyle = tg; ctx.fillText(str, 28, y); ctx.shadowBlur = 0;
-      // hard gloss cap + dark lower bevel: letters read as glossy objects
       ctx.fillStyle = 'rgba(255,255,255,.98)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 57, 720, 35); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - size * 0.54, 760, size * 0.33); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(10,0,40,.38)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y + 31, 720, 28); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y + size * 0.29, 760, size * 0.27); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 57, 720, 9); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - size * 0.54, 760, 9); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
       ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.strokeText(str, 28, y);
+      ctx.restore();
     };
-    titleLine('HEADBUTT', 80, '#a5fbff', '#0087ff', '#8a0a7d');
-    titleLine('THE COMET', 178, '#ffc7f4', '#ff0f8f', '#063a8a');
+    titleLine('HEADBUTT', 76, 124, '#a5fbff', '#0087ff', '#8a0a7d');
+    titleLine('THE COMET', 184, 114, '#ffc7f4', '#ff0f8f', '#063a8a');
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
     // gold, SPACE as a filled keycap. Two short left-column lines,
@@ -864,13 +871,37 @@ export class HeadbuttComet60 {
       }
       return x;
     };
-    // Condensed 0.80x at full 40px height (gate84 lufiaq: GOLD
-    // collided with the cat's ear): the block now ends clear of
-    // the ear art on the hard scrim, height/read size unchanged.
-    ctx.save(); ctx.translate(24, 0); ctx.scale(0.80, 1); ctx.translate(-24, 0);
-    segLine([{ t: 'HOLD ', col: '#ffffff' }, { t: 'SPACE', key: true }], 24, 242, 40);
-    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffd76a' }], 24, 292, 40);
+    // polish69 (gate85: instruction "lower-contrast and busier",
+    // RELEASE IN GOLD "less immediately self-evident" vs brew90):
+    // solid dark knockout plate (tight, no glow) + bigger 44px
+    // text at 0.74x condense + mini charge-meter glyph BESIDE
+    // GOLD - cyan|gold|red zones, needle parked in gold, the
+    // exact play-meter colours - so GOLD names a visible target.
+    // Plate ends clear of the ear/face; no new text zone.
+    ctx.fillStyle = 'rgba(2,0,22,.94)';
+    ctx.beginPath(); ctx.roundRect(14, 234, 418, 104, 18); ctx.fill();
+    ctx.strokeStyle = 'rgba(140,240,255,.55)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(14, 234, 418, 104, 18); ctx.stroke();
+    ctx.save(); ctx.translate(30, 0); ctx.scale(0.74, 1); ctx.translate(-30, 0);
+    segLine([{ t: 'HOLD ', col: '#ffffff' }, { t: 'SPACE', key: true }], 30, 264, 44);
+    const goldEnd = segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffd76a' }], 30, 312, 44);
     ctx.restore();
+    // meter glyph beside GOLD (uncondensed coords)
+    const mx = 30 + (goldEnd - 30) * 0.74 + 12, my = 312, mw = 64, mh = 28;
+    const zones = [[0, 0.42, '#37c8e8'], [0.42, 0.75, '#ffd76a'], [0.75, 1, '#ff2f6d']];
+    for (const [lo, hi, zc] of zones) {
+      ctx.fillStyle = zc;
+      ctx.beginPath();
+      ctx.roundRect(mx + mw * lo + 1, my - mh / 2, mw * (hi - lo) - 2, mh, 6); ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(mx, my - mh / 2, mw, mh, 7); ctx.stroke();
+    const nx = mx + mw * 0.585; // needle in gold, as staged in play
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(nx - 7, my - mh / 2 - 9); ctx.lineTo(nx + 7, my - mh / 2 - 9);
+    ctx.lineTo(nx, my - mh / 2 + 1); ctx.closePath(); ctx.fill();
+    ctx.fillRect(nx - 3, my - mh / 2 - 2, 6, mh + 4);
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
     this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
@@ -1045,7 +1076,7 @@ export class HeadbuttComet60 {
     pg.addColorStop(0, '#1c0a52'); pg.addColorStop(0.55, '#3d1166'); pg.addColorStop(1, '#7a1a50');
     ctx.fillStyle = pg; ctx.fillRect(px, py, pw, ph);
     const sun = ctx.createRadialGradient(852, py + ph + 30, 30, 852, py + ph + 30, 520);
-    sun.addColorStop(0, 'rgba(255,190,80,.75)'); sun.addColorStop(0.5, 'rgba(255,110,140,.3)');
+    sun.addColorStop(0, 'rgba(255,190,80,.45)'); sun.addColorStop(0.5, 'rgba(255,110,140,.18)');
     sun.addColorStop(1, 'rgba(255,110,140,0)');
     ctx.fillStyle = sun; ctx.fillRect(px, py, pw, ph);
     const skyRng = makeRng(31);
@@ -1055,16 +1086,16 @@ export class HeadbuttComet60 {
       ctx.fillRect(bx, py + ph - bh, bw, bh);
       for (let i = 0; i < 10; i++) {
         if (skyRng() < 0.4) continue;
-        ctx.fillStyle = skyRng() > 0.5 ? 'rgba(255,224,110,.95)' : 'rgba(150,248,255,.9)';
+        ctx.fillStyle = skyRng() > 0.5 ? 'rgba(255,224,110,.5)' : 'rgba(150,248,255,.45)';
         ctx.fillRect(bx + 4 + skyRng() * (bw - 10), py + ph - bh + 8 + skyRng() * (bh - 20), 5, 7);
       }
     }
     if (this.won) { // confetti inside the panel, over the skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
-      for (let i = 0; i < 70; i++) {
+      for (let i = 0; i < 26; i++) {
         const x = px + conf() * pw, y = py + conf() * ph;
         ctx.save(); ctx.translate(x, y); ctx.rotate(conf() * 6.28);
-        ctx.fillStyle = cols[i % 4]; ctx.globalAlpha = 0.5;
+        ctx.fillStyle = cols[i % 4]; ctx.globalAlpha = 0.3;
         ctx.fillRect(-5, -2, 10, 4); ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -1075,11 +1106,11 @@ export class HeadbuttComet60 {
     // integrated celebration: burst + shards + cat, all inside the
     // panel border, gaze toward the score column
     if (this.won) {
-      for (const sh of this.stagedShards(856, 188, 6)) drawShard(ctx, sh, this.t);
+      for (const sh of this.stagedShards(868, 176, 3)) drawShard(ctx, sh, this.t);
     }
     // mascot clear of PLAY AGAIN (gate82 overlap fault x2): shifted
     // right/up and PLAY AGAIN narrowed, gap on every side
-    drawLeapCat(ctx, { x: 845, y: 468, scale: 0.52, headScale: 1.18,
+    drawLeapCat(ctx, { x: 878, y: 488, scale: 0.47, headScale: 1.18,
       pose: this.won ? 'celebrate' : 'crouch', t: this.t, facing: -1 });
     // SKYLINE SAVED is the headline, GAME OVER a small eyebrow
     // (gate81: GAME OVER + SKYLINE SAVED at equal weight read as
@@ -1136,26 +1167,34 @@ export class HeadbuttComet60 {
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 14;
     const chaseGrad = ctx.createLinearGradient(0, 386, 0, 496);
     chaseGrad.addColorStop(0, '#e8104f'); chaseGrad.addColorStop(1, '#9c0636');
-    this.pill(ctx, 70, 386, 680, 110, chaseGrad);
+    this.pill(ctx, 52, 386, 698, 110, chaseGrad);
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(70, 386, 680, 110, 44); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(70, 386, 680, 110, 44); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(70, 386, 680, 16);
+    ctx.beginPath(); ctx.roundRect(52, 386, 698, 110, 44); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(52, 386, 698, 110, 44); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(52, 386, 698, 16);
     ctx.restore();
+    // polish69 SS glyph fix (gate85: exact 9/18, RANK S5 7/18):
+    // RANK at 44, then S and S as separate 52px segments with a
+    // real gap + tracking, gold underline grouping SS as one
+    // rank token; mascot moved clear (above) so nothing crowds
+    // the second S. Same words, no badge, no new text zone.
+    const rankSS = [{ t: ' RANK ', size: 44, col: '#ffe45e' },
+      { t: 'S', size: 52, col: '#ffe45e', ss: true },
+      { t: 'S', size: 52, col: '#ffe45e', ss: true, gapBefore: 14 }];
     const chaseSegs = grade === 'SS'
       ? [{ t: '24', size: 80, col: '#ffe45e' }, { t: ' ROOFS SAVED ', size: 40, col: '#ffffff' },
-         { arrow: true }, { t: ' RANK SS', size: 46, col: '#ffe45e' }]
+         { arrow: true }, ...rankSS]
       : need > 0
         ? [{ t: `${need}`, size: 84, col: '#ffe45e' },
-           { t: need === 1 ? ' MORE ROOF ' : ' MORE ROOFS ', size: 44, col: '#ffffff' },
-           { arrow: true }, { t: ' RANK SS', size: 44, col: '#ffe45e' }]
+           { t: need === 1 ? ' MORE ROOF ' : ' MORE ROOFS ', size: 42, col: '#ffffff' },
+           { arrow: true }, ...rankSS]
         : [{ t: 'SHATTER THE BOSS ', size: 40, col: '#ffffff' },
-           { arrow: true }, { t: ' RANK SS', size: 46, col: '#ffe45e' }];
+           { arrow: true }, ...rankSS];
     const segW = seg => {
       if (seg.arrow) return 52;
       ctx.font = `900 ${seg.size}px Arial, sans-serif`;
-      return ctx.measureText(seg.t).width + seg.t.length * 2;
+      return ctx.measureText(seg.t).width + seg.t.length * 2 + (seg.gapBefore || 0);
     };
     let chaseX = 410 - chaseSegs.reduce((a, seg) => a + segW(seg), 0) / 2;
     for (const seg of chaseSegs) {
@@ -1168,7 +1207,12 @@ export class HeadbuttComet60 {
         ctx.lineTo(chaseX + 4, 452); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
         ctx.strokeStyle = 'rgba(4,0,24,.88)'; ctx.lineWidth = 3; ctx.stroke();
       } else {
-        this.text(ctx, seg.t, chaseX + w / 2, 444, seg.size, seg.col, 'center', 10, true, 2, 30);
+        const gx = chaseX + (seg.gapBefore || 0);
+        this.text(ctx, seg.t, gx + (w - (seg.gapBefore || 0)) / 2, 444, seg.size, seg.col, 'center', 10, true, 2, 30);
+        if (seg.ss) { // gold underline under each S, grouping SS
+          ctx.fillStyle = '#ffe45e';
+          ctx.fillRect(gx + 2, 474, w - (seg.gapBefore || 0) - 4, 6);
+        }
       }
       chaseX += w;
     }
