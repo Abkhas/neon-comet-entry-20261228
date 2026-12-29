@@ -963,9 +963,9 @@ export class HeadbuttComet60 {
       // PLAY only, scrim back to 330 tall. Cat/comet art unchanged.
       const scrim = ctx.createLinearGradient(0, 0, 700, 0);
       scrim.addColorStop(0, 'rgba(2,0,18,.95)');
-      scrim.addColorStop(0.72, 'rgba(2,0,18,.64)');
+      scrim.addColorStop(0.72, 'rgba(2,0,18,.72)'); // polish52 hierarchy: hook right end separates from city
       scrim.addColorStop(1, 'rgba(2,0,18,0)');
-      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 364); // polish45: scrim ends under CTA, clear of cat face (declutter)
+      ctx.fillStyle = scrim; ctx.fillRect(0, 0, 700, 392); // polish52: scrim ends 22px under lowered CTA, clear of cat face/badge
       // Polish16 (gate19 fix 4): title punch without clutter — 94px
       // glossy extruded letters (white-hot top, saturated base, dark
       // 3D offset shadow) vs rivals' louder titles; same two lines.
@@ -983,7 +983,7 @@ export class HeadbuttComet60 {
         ctx.lineWidth = 15; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 36, y); // polish35: bold ink restored (gate45: p34 softer title = flatter hook, ahmad/yowl flipped)
         const tg = ctx.createLinearGradient(0, y - 48, 0, y + 48); // polish45
         tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
-        ctx.shadowColor = base; ctx.shadowBlur = 26; // polish45 p44 title glow up
+        ctx.shadowColor = base; ctx.shadowBlur = 14; // polish52 hierarchy: crisper title at 384, stroke/gloss carry neon
         ctx.fillStyle = tg; ctx.fillText(str, 36, y); ctx.shadowBlur = 0;
         ctx.fillStyle = 'rgba(255,255,255,.96)'; // polish45 p44 gloss band brighter/taller
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 50, 640, 24); ctx.clip();
@@ -992,14 +992,14 @@ export class HeadbuttComet60 {
         ctx.save(); ctx.beginPath(); ctx.rect(30, y - 28, 620, 12); ctx.clip();
         ctx.fillText(str, 36, y); ctx.restore();
       };
-      titleLine('HEADBUTT', 72, '#7df9ff', '#00a6ff', '#7a0a6e'); // polish45 p44 brighter ink + top margin (title never clipped)
-      titleLine('THE COMET', 160, '#ffb0f0', '#ff2f96', '#0a4a7a');
+      titleLine('HEADBUTT', 66, '#7df9ff', '#00a6ff', '#7a0a6e'); // polish45 p44 brighter ink + top margin (title never clipped)
+      titleLine('THE COMET', 154, '#ffb0f0', '#ff2f96', '#0a4a7a');
       // Polish35 (gate45: deleting the hook cost ahmad/yowl clean
       // wins -> clean losses, "hook less punchy"; brew/kiencx covers
       // state stakes in one line under the title): hook RESTORED in
       // the brew/kiencx rank — title / gold hook / giant PLAY / loop
       // — bigger than p33's 28px, and it explains the 19/24 counter.
-      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 218, 33, '#ffe45e', 'left', 10, true, 0); // polish45 hook rank kept under punched title
+      this.text(ctx, 'EVERY MISS SMASHES 1 OF 24 BUILDINGS', 36, 222, 33, '#ffe45e', 'left', 6, true, 0); // polish52: hook rank spaced from title/CTA, glow trimmed
     } else if (this.mode !== 'over') {
       // Polish21 (gate24 fixes 1+2+3): the 9-row sign is dead.
       // The clock leaves the sign for its own GIANT timer pill in
@@ -1210,35 +1210,35 @@ export class HeadbuttComet60 {
       // (36,238), clear of the cat's ear tip. Polish30 keeps it
       // as the simplified stack's last rank (strip removed).
       ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
-      this.pill(ctx, 36, 236, 560, 112, '#ffc21f'); // polish36: CTA third rank, loop inside — cover is title/hook/PLAY only (kiarash stacked-lines fault)
+      this.pill(ctx, 36, 258, 560, 112, '#ffc21f'); // polish52: CTA lowered 22px, clear air under hook (kiarash stacked-lines fault)
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(36, 236, 560, 112, 56); ctx.stroke();
-      ctx.save(); ctx.beginPath(); ctx.roundRect(36, 236, 560, 112, 56); ctx.clip();
+      ctx.beginPath(); ctx.roundRect(36, 258, 560, 112, 56); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(36, 258, 560, 112, 56); ctx.clip();
       // Polish31 bevel: bright top gloss, warm mid, dark bottom
       // edge — a moulded glossy button, same size/position/text.
-      const bev = ctx.createLinearGradient(0, 236, 0, 348);
+      const bev = ctx.createLinearGradient(0, 258, 0, 370);
       bev.addColorStop(0, 'rgba(255,255,255,.55)');
       bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
       bev.addColorStop(0.82, 'rgba(160,80,0,.18)');
       bev.addColorStop(1, 'rgba(120,50,0,.48)');
-      ctx.fillStyle = bev; ctx.fillRect(36, 236, 560, 112);
+      ctx.fillStyle = bev; ctx.fillRect(36, 258, 560, 112);
       ctx.fillStyle = 'rgba(255,255,255,.40)';
-      ctx.beginPath(); ctx.ellipse(170, 258, 100, 8, -0.04, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(170, 280, 100, 8, -0.04, 0, 7); ctx.fill();
       ctx.restore();
       // Polish31 (gate38: explicit 60s token missing in 6 calls after
       // the strip removal): ONE 60s token inside the existing PLAY
       // rank — no strip, no bar, no new rank on the cover.
       // Polish34 hierarchy: PLAY 60s giant, controls demoted small
       // under it inside the same pill — one glance, ranked.
-      this.text(ctx, '\u25b6 PLAY 60s', 316, 274, 68, '#2a1500', 'center', 0, true, 1, 40); // polish45 p44 PLAY up
+      this.text(ctx, '\u25b6 PLAY 60s', 316, 296, 68, '#2a1500', 'center', 0, true, 1, 40); // polish45 p44 PLAY up
       // Polish45 chip-cut (p43 proven, clutter 2/34): separate
       // SPACE/DRAG chip deleted, controls merged into the CTA second
       // line. Freed lower-left band carries the brew one-glance
       // tableau instead: -1 ROOF badge (252x76, clear of cat) over a
       // cracked foreground roof — cat/comet/roof consequence in one
       // glance, no text block added beyond the badge itself.
-      this.text(ctx, 'SPACE/DRAG \u2192 SAVE ROOFS', 316, 322, 30, '#5a3200', 'center', 0, true, 1, 40);
+      this.text(ctx, 'SPACE/DRAG \u2192 SAVE ROOFS', 316, 344, 30, '#3a1e00', 'center', 0, true, 1, 40); // polish52: controls ink contrast up on gold
       ctx.fillStyle = '#1c0a44';
       ctx.beginPath();
       ctx.moveTo(28, 640); ctx.lineTo(28, 572); ctx.lineTo(128, 558);
