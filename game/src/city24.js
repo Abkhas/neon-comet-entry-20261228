@@ -52,7 +52,7 @@ export function patchRoofs(city, n) {
 export const patchedCount = (city) =>
   city.filter(b => b.standing && b.patched).length;
 
-function windows(ctx, b, t, back) {
+function windows(ctx, b, t, back, cover = false) { // polish55 cover windows dimmed, play/end exact
   // Polish17 (gate20 fix 2): denser, richer lit windows — 4 cols,
   // more lit, warm/cyan/pink mix — so facades read as a lived-in
   // city at 384 instead of plain flat blocks.
@@ -66,13 +66,14 @@ function windows(ctx, b, t, back) {
     if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
     ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
+    const dim = cover ? 0.55 : 1; // polish55 kiarash clean-cover: lit windows x0.55 cover only, density exact
     ctx.fillStyle = lit > 0.93
-      ? `rgba(255,140,220,${(back ? 0.7 : 0.95) * flicker})`
+      ? `rgba(255,140,220,${(back ? 0.7 : 0.95) * flicker * dim})`
       : lit > 0.76
-        ? `rgba(255,224,110,${(back ? 0.78 : 1) * flicker})`
-        : `rgba(150,248,255,${(back ? 0.6 : 0.95) * flicker})`;
+        ? `rgba(255,224,110,${(back ? 0.78 : 1) * flicker * dim})`
+        : `rgba(150,248,255,${(back ? 0.6 : 0.95) * flicker * dim})`;
     ctx.fillRect(wx, wy, 9, 13);
-    ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
+    ctx.fillStyle = cover ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.4)'; // polish55 glint dimmed cover only
     ctx.fillRect(wx, wy, 3.5, 3.5);
   }
 }
@@ -268,7 +269,7 @@ export function drawCity(ctx, city, t, cover = false) {
         ctx.fillStyle = (Math.sin(t * 3 + b.seed) > 0) ? '#ff4d6d' : '#7a1f33';
         ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.top - 29, 3.5, 0, 7); ctx.fill();
       }
-      windows(ctx, b, t, back);
+      windows(ctx, b, t, back, cover);
       if (b.patched) {
         // Repair plates (polish13): mint-green steel plates bolted over
         // the old crack + a green roof line, so a patched building is
