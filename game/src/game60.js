@@ -71,15 +71,16 @@ export class HeadbuttComet60 {
   }
   // Deterministic staged frames (3 screenshots total):
   // cover = giant leap impact on the MOTHER COMET pulled in from
-  // the right edge, title down off the top edge, face clear of the
-  // star, HOLD. RELEASE. SHATTER! + 60 SECONDS lines, red stakes
-  // banner EVERY MISS SMASHES 1 OF 24 ROOFS with house icon; play =
+  // the right edge, title down off the top edge, giant glossy face
+  // clear of the star, FOUR text blocks only (title, HOLD. RELEASE.
+  // SHATTER!, PLAY 60s, red stakes banner EVERY MISS SMASHES 1 OF
+  // 24 ROOFS with house icon); play =
   // big centre cat crouched in the PERFECT charge ring, one giant
   // faced comet hazard centre-frame, SHATTER IT! +2,500 pill, HUD
   // 19 SEC / SCORE 96,400 / house-flanked 22 OF 24 ROOFS, WAVE 5
   // OF 6 pill fully inside the frame; end = GAME OVER - SKYLINE
   // SAVED, 21 OF 24 ROOFS SAVED, 186,500 NEW BEST, RANK S gold
-  // badge, COMBO 24 plain digits. No slash forms, no x glyph.
+  // badge, NEXT RANK SS chase. No slash forms, no x glyph.
   stageShot(kind) {
     if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
@@ -129,6 +130,7 @@ export class HeadbuttComet60 {
   rank() {
     const s = standingCount(this.city);
     if (!this.won) return ['D', 'THE COMET WINS THIS TIME'];
+    if (s >= 24) return ['SS', 'SKYLINE PERFECT'];
     if (s >= 21) return ['S', 'COMET TAMER'];
     if (s >= 16) return ['A', 'CITY GUARDIAN'];
     if (s >= 11) return ['B', 'ROOF DEFENDER'];
@@ -150,7 +152,7 @@ export class HeadbuttComet60 {
     return 'run';
   }
   headCentre() {
-    if (this.mode === 'title') return { x: 573, y: 312, r: 72 };
+    if (this.mode === 'title') return { x: 547, y: 321, r: 120 };
     const s = this.catScale(), h = catHead(this.pose());
     // approximate the drawn tilt so contact matches the forehead
     return { x: this.catX + this.facing * h.x * s, y: this.catY + h.y * s, r: h.r * s };
@@ -537,8 +539,8 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#010a2e'); sky.addColorStop(0.42, '#06305e');
-      sky.addColorStop(0.74, '#0a4a6e'); sky.addColorStop(0.92, '#5e1a6e'); sky.addColorStop(1, '#9c1e78');
+      sky.addColorStop(0, '#04205e'); sky.addColorStop(0.42, '#0a4a8e');
+      sky.addColorStop(0.74, '#12749e'); sky.addColorStop(0.92, '#7c2686'); sky.addColorStop(1, '#b82a8e');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -576,13 +578,13 @@ export class HeadbuttComet60 {
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(8,34,84,.78)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(18,64,140,.72)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
         if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.6 ? 'rgba(255,224,110,.4)' : 'rgba(150,248,255,.34)';
+        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.75 : 0.4})` : `rgba(150,248,255,${cover ? 0.65 : 0.34})`;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
@@ -605,8 +607,8 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(2,16,52,.16)'); wash.addColorStop(0.55, 'rgba(2,20,58,.5)');
-      wash.addColorStop(1, 'rgba(1,8,38,.68)');
+      wash.addColorStop(0, 'rgba(2,16,52,.08)'); wash.addColorStop(0.55, 'rgba(2,20,58,.30)');
+      wash.addColorStop(1, 'rgba(1,8,38,.48)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
       stage.addColorStop(0, 'rgba(0,225,255,.4)'); stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
@@ -657,7 +659,10 @@ export class HeadbuttComet60 {
         ctx.lineWidth = 8 - (i % 3) * 1.6;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 64, sy + 30); ctx.stroke();
       }
-      drawLeapCat(ctx, { x: 472, y: 428, scale: 1.02, pose: 'leap', t, facing: 1 });
+      const pocket = ctx.createRadialGradient(547, 321, 60, 547, 321, 215);
+      pocket.addColorStop(0, 'rgba(6,0,34,.42)'); pocket.addColorStop(1, 'rgba(6,0,34,0)');
+      ctx.fillStyle = pocket; ctx.fillRect(320, 90, 460, 470);
+      drawLeapCat(ctx, { x: 442, y: 442, scale: 1.08, headScale: 1.24, pose: 'leap', t, facing: 1 });
     } else if (over) {
       drawLeapCat(ctx, { x: this.catX, y: this.catY, scale: 0.58, pose: 'celebrate', t, facing: this.facing });
     } else {
@@ -754,10 +759,10 @@ export class HeadbuttComet60 {
     ctx.restore();
   }
   drawCoverHud(ctx) {
-    const scrim = ctx.createLinearGradient(0, 0, 640, 0);
-    scrim.addColorStop(0, 'rgba(2,0,18,.92)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.55)');
+    const scrim = ctx.createLinearGradient(0, 0, 560, 0);
+    scrim.addColorStop(0, 'rgba(2,0,18,.86)'); scrim.addColorStop(0.72, 'rgba(2,0,18,.40)');
     scrim.addColorStop(1, 'rgba(2,0,18,0)');
-    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 640, 360);
+    ctx.fillStyle = scrim; ctx.fillRect(0, 0, 560, 330);
     const titleLine = (str, y, top, base, shadow) => {
       ctx.font = `900 102px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[9, 11, 'rgba(2,0,18,.55)'], [7, 9, shadow], [5, 6, shadow], [3, 4, shadow]]) {
@@ -775,9 +780,10 @@ export class HeadbuttComet60 {
     // title sits DOWN off the top edge with breathing room
     titleLine('HEADBUTT', 82, '#7df9ff', '#00a6ff', '#7a0a6e');
     titleLine('THE COMET', 180, '#ffb0f0', '#ff2f96', '#0a4a7a');
-    // verb sequence, then the explicit run length every rival states
-    this.text(ctx, 'HOLD. RELEASE. SHATTER!', 34, 238, 36, '#ffe45e', 'left', 6, true, 1, 40);
-    this.text(ctx, '60 SECONDS', 34, 286, 46, '#4df7ff', 'left', 8, true, 3, 40);
+    // ONE verb line only (polish62 de-text: the separate 60 SECONDS
+    // line, PLAY subline and MOTHER COMET nameplate are cut; the run
+    // length rides in the PLAY pill at full cap height)
+    this.fitText(ctx, 'HOLD. RELEASE. SHATTER!', 34, 240, 44, 488, '#ffe45e', 'left', 1);
     // PLAY pill bottom-left, on the rooftop plane
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
     this.pill(ctx, 30, 522, 412, 96, '#ffc21f');
@@ -790,15 +796,7 @@ export class HeadbuttComet60 {
     bev.addColorStop(0.82, 'rgba(160,80,0,.18)'); bev.addColorStop(1, 'rgba(120,50,0,.48)');
     ctx.fillStyle = bev; ctx.fillRect(30, 522, 412, 96);
     ctx.restore();
-    this.text(ctx, '▶ PLAY 60s', 236, 558, 58, '#2a1500', 'center', 0, true, 1, 40);
-    this.fitText(ctx, 'HOLD SPACE · DRAG TO MOVE', 236, 600, 27, 360, '#3a1e00', 'center', 1);
-    // boss nameplate under the Mother Comet (pulled in from the edge)
-    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-    ctx.fillStyle = 'rgba(46,2,18,.95)';
-    ctx.beginPath(); ctx.roundRect(672, 478, 252, 44, 16); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#ff5d7a'; ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.roundRect(672, 478, 252, 44, 16); ctx.stroke();
-    this.text(ctx, 'MOTHER COMET', 798, 501, 28, '#ffb3c1', 'center', 0, true, 2, 40);
+    this.fitText(ctx, '▶ PLAY 60s', 236, 572, 64, 384, '#2a1500', 'center', 1);
     // plain-English stakes banner: the loss reads without decoding,
     // one house icon = one roof (hearts-class self-evidence)
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
@@ -866,15 +864,15 @@ export class HeadbuttComet60 {
     if (threat && threat.r >= 44) {
       // hazard verb + explicit stakes in ONE pill (no extra clutter):
       // perfect pays +2,500, a miss costs a roof
-      const px = Math.max(190, Math.min(W - 190, threat.x + 20));
-      const py = Math.min(492, threat.y + threat.r + 96);
+      const px = Math.max(200, Math.min(W - 200, threat.x + 56));
+      const py = Math.min(502, threat.y + threat.r + 112);
       ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-      this.pill(ctx, px - 170, py - 46, 340, 92, '#d9043d');
+      this.pill(ctx, px - 190, py - 52, 380, 104, '#d9043d');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(px - 170, py - 46, 340, 92, 30); ctx.stroke();
-      this.text(ctx, 'SHATTER IT!', px, py - 21, 44, '#ffffff', 'center', 6, true, 2, 40);
-      this.text(ctx, '+2,500', px, py + 25, 40, '#ffe45e', 'center', 5, true, 2, 40);
+      ctx.beginPath(); ctx.roundRect(px - 190, py - 52, 380, 104, 34); ctx.stroke();
+      this.text(ctx, 'SHATTER IT!', px, py - 26, 46, '#ffffff', 'center', 6, true, 2, 40);
+      this.text(ctx, '+2,500', px, py + 28, 58, '#ffe45e', 'center', 5, true, 3, 40);
     }
     // charge zone label at the top of the ring, big
     if (this.charge !== null) {
@@ -962,9 +960,10 @@ export class HeadbuttComet60 {
     this.text(ctx, grade, cx - 168, 494, 62, '#2a1500', 'center', 0, true, 0, 40);
     ctx.strokeStyle = 'rgba(140,240,255,.45)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cx, 428); ctx.lineTo(cx, 528); ctx.stroke();
-    this.text(ctx, 'COMBO', cx + 168, 440, 36, '#4df7ff', 'center', 6, true, 5, 40);
-    // plain digits, no x glyph: reads as COMBO 24 at tile scale
-    this.text(ctx, `${this.bestCombo}`, cx + 168, 494, 80, '#4df7ff', 'center', 10, true, 6, 40);
+    // rank-chase instead of COMBO digits (never read correctly at
+    // tile scale in gate78): SS is real at 24 OF 24 roofs saved
+    this.text(ctx, grade === 'SS' ? 'TOP RANK' : 'NEXT RANK', cx + 168, 440, 36, '#4df7ff', 'center', 6, true, 5, 40);
+    this.text(ctx, 'SS', cx + 168, 494, 84, '#ffe45e', 'center', 12, true, 4, 40);
     ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
     this.pill(ctx, cx - 230, 544, 460, 60, 'rgba(255,36,146,1)');
     ctx.shadowBlur = 0;

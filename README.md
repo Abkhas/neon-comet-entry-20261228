@@ -40,15 +40,17 @@ boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
 SAVED** over a 24-house picture bar,
 **SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
-with a giant gold **S** badge, giant **COMBO 24**, and a
-giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+with a giant gold **S** badge, a **NEXT RANK SS** chase (SS is
+real: save all 24 roofs), and a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
-giant full-body volumetric cat with big eye-contact eyes, gloss
-speculars, warm comet key-light and teal rim, parallax lit skyline
-with haze, giant faced cracking boss) under one WebGL
+giant full-body volumetric cat with a giant glossy face, huge
+eye-contact eyes, hard gloss speculars, warm comet key-light and
+teal rim, bright parallax lit skyline with haze, giant faced
+cracking boss; the cover carries just four text blocks — title,
+HOLD. RELEASE. SHATTER!, ▶ PLAY 60s, and the red stakes banner) under one WebGL
 fragment post-pass (split-tone, vignette, godray glow from the
 impact point) with the HUD above the pass and a pure-2D fallback.
 Fully offline, no external assets.

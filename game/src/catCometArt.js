@@ -37,7 +37,7 @@ function limb(ctx, pts, w, fur, pawAtEnd = true) {
 }
 
 export function drawLeapCat(ctx, o) {
-  const { x, y, scale = 1, pose = 'leap', t = 0, facing = 1 } = o;
+  const { x, y, scale = 1, pose = 'leap', t = 0, facing = 1, headScale = 1 } = o;
   const head = catHead(pose);
   ctx.save(); ctx.translate(x, y); ctx.scale(facing * scale, scale);
   const tilt = pose === 'leap' ? -0.30 : pose === 'crouch' ? 0.10 : pose === 'celebrate' ? -0.16 : -0.04;
@@ -148,7 +148,7 @@ export function drawLeapCat(ctx, o) {
     limb(ctx, [[94, 50], [122 + trot, 106], [152 + trot * 1.4, 146]], 41, '#cf6bff');
   }
   // ---- head (3/4 view, looking at the comet) ----
-  ctx.save(); ctx.translate(head.x, head.y);
+  ctx.save(); ctx.translate(head.x, head.y); ctx.scale(headScale, headScale);
   ctx.rotate(pose === 'crouch' ? 0.22 : pose === 'leap' ? -0.10 : 0);
   const hr = head.r;
   // ears (far darker, near bright), pink inners, tufts
@@ -173,7 +173,7 @@ export function drawLeapCat(ctx, o) {
     ctx.lineTo(-hr * 0.84, 22 + i * 26); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   const hg = ctx.createLinearGradient(-hr, -hr, hr, hr);
-  hg.addColorStop(0, '#ec7dff'); hg.addColorStop(0.4, '#ad45ff');
+  hg.addColorStop(0, '#f58dff'); hg.addColorStop(0.4, '#b84dff');
   hg.addColorStop(0.78, '#6d24cc'); hg.addColorStop(1, '#48148f');
   ctx.beginPath(); ctx.ellipse(0, 0, hr, hr * 0.92, 0, 0, 7);
   ctx.fillStyle = hg; ctx.fill();
@@ -190,10 +190,12 @@ export function drawLeapCat(ctx, o) {
   wrap.addColorStop(0, 'rgba(12,0,44,.6)'); wrap.addColorStop(1, 'rgba(12,0,44,0)');
   ctx.fillStyle = wrap; ctx.fillRect(-hr, -hr, hr * 1.5, hr * 2);
   // gloss specular
-  ctx.fillStyle = 'rgba(255,255,255,.62)';
-  ctx.beginPath(); ctx.ellipse(-hr * 0.32, -hr * 0.56, hr * 0.5, hr * 0.18, -0.45, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.95)';
-  ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.64, hr * 0.26, hr * 0.1, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.72)';
+  ctx.beginPath(); ctx.ellipse(-hr * 0.30, -hr * 0.58, hr * 0.58, hr * 0.22, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,1)';
+  ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.66, hr * 0.32, hr * 0.13, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.beginPath(); ctx.ellipse(-hr * 0.62, hr * 0.08, hr * 0.2, hr * 0.34, 0.25, 0, 7); ctx.fill();
   // rosy cheek + cream muzzle
   ctx.fillStyle = 'rgba(255,110,190,.55)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.52, hr * 0.34, 24, 14, 0, 0, 7); ctx.fill();
@@ -233,23 +235,23 @@ export function drawLeapCat(ctx, o) {
     ctx.moveTo(ex - 28 * s, ey - 52 * s); ctx.lineTo(ex + 30 * s, ey - (pose === 'crouch' ? 42 : 54) * s);
     ctx.stroke();
     ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
-    ctx.beginPath(); ctx.ellipse(ex, ey, 30 * s, blink ? 5 : 40 * s, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ex, ey, 33 * s, blink ? 5 : 44 * s, 0, 0, 7); ctx.fill();
     ctx.shadowBlur = 0;
     ctx.strokeStyle = INK; ctx.lineWidth = 6 * s; ctx.stroke();
     if (!blink) {
       // iris + pupil centred: direct eye contact with the viewer
       ctx.fillStyle = '#0b6fa8';
-      ctx.beginPath(); ctx.ellipse(ex, ey - 1 * s, 19 * s, 30 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 1 * s, 21 * s, 33 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#37c8e8';
-      ctx.beginPath(); ctx.ellipse(ex, ey - 9 * s, 13 * s, 18 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 10 * s, 14 * s, 20 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#0a0220';
-      ctx.beginPath(); ctx.ellipse(ex, ey - 2 * s, 10 * s, 23 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex, ey - 2 * s, 11 * s, 26 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(ex - 7 * s, ey - 18 * s, 7.5 * s, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(ex + 8 * s, ey + 10 * s, 4 * s, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex - 8 * s, ey - 20 * s, 9.5 * s, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex + 9 * s, ey + 12 * s, 5 * s, 0, 7); ctx.fill();
     }
     ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 6 * s;
-    ctx.beginPath(); ctx.ellipse(ex, ey, 30 * s, 40 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ex, ey, 33 * s, 44 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ex + 25 * s, ey - 27 * s); ctx.lineTo(ex + 38 * s, ey - 36 * s); ctx.stroke();
   }
   // nose + open mouth + fang
@@ -288,14 +290,15 @@ export function drawLeapCat(ctx, o) {
   // collar + bell at the neck
   ctx.strokeStyle = '#ff2f96'; ctx.lineWidth = 13; ctx.lineCap = 'round';
   ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 12;
-  ctx.beginPath(); ctx.moveTo(head.x - 52, head.y + 58);
-  ctx.quadraticCurveTo(head.x - 6, head.y + 88, head.x + 44, head.y + 62); ctx.stroke();
+  const collarDy = (headScale - 1) * 84;
+  ctx.beginPath(); ctx.moveTo(head.x - 52, head.y + 58 + collarDy);
+  ctx.quadraticCurveTo(head.x - 6, head.y + 88 + collarDy, head.x + 44, head.y + 62 + collarDy); ctx.stroke();
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#ffe45e'; ctx.shadowColor = '#ffe45e'; ctx.shadowBlur = 16;
-  ctx.beginPath(); ctx.arc(head.x - 2, head.y + 88, 17, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.arc(head.x - 2, head.y + 88 + collarDy, 17, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
   ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 3.5;
-  ctx.beginPath(); ctx.arc(head.x - 2, head.y + 88, 17, 0, 7); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(head.x - 13, head.y + 94); ctx.lineTo(head.x + 9, head.y + 94); ctx.stroke();
+  ctx.beginPath(); ctx.arc(head.x - 2, head.y + 88 + collarDy, 17, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(head.x - 13, head.y + 94 + collarDy); ctx.lineTo(head.x + 9, head.y + 94 + collarDy); ctx.stroke();
   ctx.restore();
 }
 
