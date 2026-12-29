@@ -41,15 +41,14 @@ ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
 200**, **[3] SLOW COMET 80** (8 seconds). Score: bounce 1,000 ·
 perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
 boss shatter 20,000. Survive with roofs standing for the dawn
-game-over card — **GAME OVER** eyebrow over a **SKYLINE SAVED!**
-headline, **21 OF 24 ROOFS SAVED** over a 24-house picture bar,
-**NEW BEST! 186,500** once on a gold pill (no duplicate score
-line), and a quantified chase in ONE pill — giant **3 MORE
-ROOFS → RANK SS** on one baseline, RANK SS in gold with the two
-S glyphs spaced and underlined so SS never reads as S5 (SS is
-real: save all 24 roofs) — on one decluttered full-width panel
-with the cat celebrating inside it, clear of the chase pill and
-the giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+game-over card — ONE clean line **SKYLINE SAVED — 21 OF 24
+ROOFS** over a 24-house picture bar, **NEW BEST! 186,500** once
+on a gold pill (no duplicate score line), and a quantified chase
+in ONE pill — giant **3 MORE ROOFS → RANK: SS** on one baseline,
+SS one big solid gold token (SS is real: save all 24 roofs) —
+on one full-width panel with the cat
+celebrating inside it, clear of the giant **▶ PLAY AGAIN**
+pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
@@ -57,7 +56,8 @@ Original art drawn entirely in canvas code: a lit depth-stack scene
 giant full-body volumetric cat with a giant glossy face, huge
 eye-contact eyes, hard gloss specular streaks, glossy extruded
 title letters with gloss caps, dark bevels and a hard ink outline
-on a hard scrim, warm comet key-light and teal rim, dimmed parallax
+over a feathered value pocket (no UI plate — the instruction is
+colour-coded in the scene: cyan HOLD, SPACE keycap, gold GOLD), warm comet key-light and teal rim, dimmed parallax
 skyline with haze, aurora ribbons clear of the title, giant faced
 cracking boss clear of the title with a visible gap; the cover
 carries four blocks only — title, HOLD SPACE / RELEASE IN GOLD
