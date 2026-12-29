@@ -27,7 +27,7 @@ regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
 24** flanked by gold house icons (one house = one roof) — with a
 giant **WAVE 5 OF 6** pill bottom-left fully inside the frame, a red
-**SHATTER IT! / +2,500** stakes pill under the
+risk/reward pill — **SHATTER IT! / +2,500 / MISS COSTS 1 ROOF** — under the
 biggest descending faced comet (red hazard ring, angry eyes and
 fangs on every comet), and the charge ring labelled WEAK /
 PERFECT! / OVERCHARGE! as you hold.
@@ -40,14 +40,17 @@ boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
 SAVED** over a 24-house picture bar,
 **SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
-with a giant gold **S** badge, a **NEXT RANK SS** chase (SS is
-real: save all 24 roofs), and a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+with a giant gold **S** badge, and a quantified chase at score
+scale — **3 MORE ROOFS = RANK SS** (SS is real: save all 24
+roofs) — on one full-width panel with the cat celebrating inside
+it, plus a giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
 giant full-body volumetric cat with a giant glossy face, huge
-eye-contact eyes, hard gloss speculars, warm comet key-light and
+eye-contact eyes, hard gloss specular streaks, glossy extruded
+title letters with gloss caps and dark bevels, warm comet key-light and
 teal rim, bright parallax lit skyline with haze, giant faced
 cracking boss; the cover carries just four text blocks — title,
 HOLD. RELEASE. SHATTER!, ▶ PLAY 60s, and the red stakes banner) under one WebGL

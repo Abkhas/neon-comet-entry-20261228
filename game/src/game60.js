@@ -78,9 +78,12 @@ export class HeadbuttComet60 {
   // big centre cat crouched in the PERFECT charge ring, one giant
   // faced comet hazard centre-frame, SHATTER IT! +2,500 pill, HUD
   // 19 SEC / SCORE 96,400 / house-flanked 22 OF 24 ROOFS, WAVE 5
-  // OF 6 pill fully inside the frame; end = GAME OVER - SKYLINE
-  // SAVED, 21 OF 24 ROOFS SAVED, 186,500 NEW BEST, RANK S gold
-  // badge, NEXT RANK SS chase. No slash forms, no x glyph.
+  // OF 6 pill fully inside the frame, risk/reward in ONE pill
+  // (SHATTER IT! +2,500 / MISS COSTS 1 ROOF, no +400 clutter);
+  // end = ONE full-width panel (cat integrated inside it, never a
+  // separate thumb), GAME OVER - SKYLINE SAVED, 21 OF 24 ROOFS
+  // SAVED, 186,500 NEW BEST, RANK S gold badge, quantified chase
+  // 3 MORE ROOFS = RANK SS at score scale. No slash, no x glyph.
   stageShot(kind) {
     if (kind === 'play') {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
@@ -96,7 +99,7 @@ export class HeadbuttComet60 {
       this.shards = [
         { x: 945, y: 470, vx: 0, vy: 0, rot: 0.7, life: 9 },
         { x: 962, y: 530, vx: 0, vy: 0, rot: 2.1, life: 9 }];
-      this.popups = [{ x: 918, y: 388, text: '+400', color: '#ffe45e', until: 1e9, size: 40 }];
+      this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.lastWave = 6; this.won = true;
@@ -664,7 +667,8 @@ export class HeadbuttComet60 {
       ctx.fillStyle = pocket; ctx.fillRect(320, 90, 460, 470);
       drawLeapCat(ctx, { x: 442, y: 442, scale: 1.08, headScale: 1.24, pose: 'leap', t, facing: 1 });
     } else if (over) {
-      drawLeapCat(ctx, { x: this.catX, y: this.catY, scale: 0.58, pose: 'celebrate', t, facing: this.facing });
+      // no scene cat: drawEndHud draws her INSIDE the single panel,
+      // so the end frame can never split into panel + narrow thumb
     } else {
       drawLeapCat(ctx, { x: this.catX, y: this.catY + this.squash * 7, scale: this.catScale(),
         pose: this.pose(), t, facing: this.facing });
@@ -765,7 +769,8 @@ export class HeadbuttComet60 {
     ctx.fillStyle = scrim; ctx.fillRect(0, 0, 560, 330);
     const titleLine = (str, y, top, base, shadow) => {
       ctx.font = `900 102px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      for (const [ox, oy, col] of [[9, 11, 'rgba(2,0,18,.55)'], [7, 9, shadow], [5, 6, shadow], [3, 4, shadow]]) {
+      for (const [ox, oy, col] of [[13, 16, 'rgba(2,0,18,.6)'], [11, 13, shadow], [9, 11, shadow],
+        [7, 9, shadow], [5, 6, shadow], [3, 4, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 30 + ox, y + oy);
       }
       ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(4,0,24,.92)'; ctx.strokeText(str, 30, y);
@@ -773,9 +778,17 @@ export class HeadbuttComet60 {
       tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.38, top); tg.addColorStop(1, base);
       ctx.shadowColor = base; ctx.shadowBlur = 14;
       ctx.fillStyle = tg; ctx.fillText(str, 30, y); ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255,255,255,.95)';
-      ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 26); ctx.clip();
+      // hard gloss cap + dark lower bevel: letters read as glossy
+      // objects with depth, not flat type (no new text added)
+      ctx.fillStyle = 'rgba(255,255,255,.98)';
+      ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 34); ctx.clip();
       ctx.fillText(str, 30, y); ctx.restore();
+      ctx.fillStyle = 'rgba(10,0,40,.38)';
+      ctx.save(); ctx.beginPath(); ctx.rect(24, y + 30, 660, 28); ctx.clip();
+      ctx.fillText(str, 30, y); ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.save(); ctx.beginPath(); ctx.rect(24, y - 56, 660, 9); ctx.clip();
+      ctx.fillText(str, 30, y - 2); ctx.restore();
     };
     // title sits DOWN off the top edge with breathing room
     titleLine('HEADBUTT', 82, '#7df9ff', '#00a6ff', '#7a0a6e');
@@ -783,7 +796,7 @@ export class HeadbuttComet60 {
     // ONE verb line only (polish62 de-text: the separate 60 SECONDS
     // line, PLAY subline and MOTHER COMET nameplate are cut; the run
     // length rides in the PLAY pill at full cap height)
-    this.fitText(ctx, 'HOLD. RELEASE. SHATTER!', 34, 240, 44, 488, '#ffe45e', 'left', 1);
+    this.fitText(ctx, 'HOLD. RELEASE. SHATTER!', 34, 240, 44, 430, '#ffe45e', 'left', 1);
     // PLAY pill bottom-left, on the rooftop plane
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
     this.pill(ctx, 30, 522, 412, 96, '#ffc21f');
@@ -810,7 +823,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(458, 540, 536, 16);
     ctx.restore();
     this.drawHouseIcon(ctx, 496, 579, 1.3);
-    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 758, 580, 34, 436, '#ffffff', 'center', 1);
+    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 762, 580, 34, 404, '#ffffff', 'center', 1);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
@@ -864,15 +877,22 @@ export class HeadbuttComet60 {
     if (threat && threat.r >= 44) {
       // hazard verb + explicit stakes in ONE pill (no extra clutter):
       // perfect pays +2,500, a miss costs a roof
-      const px = Math.max(200, Math.min(W - 200, threat.x + 56));
-      const py = Math.min(502, threat.y + threat.r + 112);
+      const px = Math.max(212, Math.min(W - 212, threat.x + 56));
+      const py = Math.min(500, threat.y + threat.r + 118);
       ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-      this.pill(ctx, px - 190, py - 52, 380, 104, '#d9043d');
+      this.pill(ctx, px - 200, py - 78, 400, 156, '#d9043d');
       ctx.shadowBlur = 0;
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(px - 190, py - 52, 380, 104, 34); ctx.stroke();
-      this.text(ctx, 'SHATTER IT!', px, py - 26, 46, '#ffffff', 'center', 6, true, 2, 40);
-      this.text(ctx, '+2,500', px, py + 28, 58, '#ffe45e', 'center', 5, true, 3, 40);
+      ctx.beginPath(); ctx.roundRect(px - 200, py - 78, 400, 156, 38); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(px - 200, py - 78, 400, 156, 38); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.26)'; ctx.fillRect(px - 200, py - 78, 400, 18);
+      ctx.fillStyle = 'rgba(60,0,24,.55)'; ctx.fillRect(px - 200, py + 34, 400, 44);
+      ctx.restore();
+      this.text(ctx, 'SHATTER IT!', px, py - 50, 44, '#ffffff', 'center', 6, true, 2, 40);
+      this.text(ctx, '+2,500', px, py + 4, 58, '#ffe45e', 'center', 5, true, 3, 40);
+      // risk half of the bargain, words + number, same pill: the
+      // reward and the loss read in one glance (no extra block)
+      this.fitText(ctx, 'MISS COSTS 1 ROOF', px, py + 56, 38, 356, '#ffffff', 'center', 2);
     }
     // charge zone label at the top of the ring, big
     if (this.charge !== null) {
@@ -889,14 +909,17 @@ export class HeadbuttComet60 {
     }
   }
   drawEndHud(ctx, standing, wave) {
-    const px = 24, py = 28, pw = 660, ph = 584, cx = px + pw / 2;
+    // ONE panel dominates the whole frame; the cat celebrates
+    // INSIDE it on the right, so the tile never splits into a
+    // panel plus a narrow separate thumb (gate79 h2h misread).
+    const px = 24, py = 24, pw = 976, ph = 592, cx = 410;
     ctx.save();
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 22); ctx.clip();
     const pg = ctx.createLinearGradient(0, py, 0, py + ph);
     pg.addColorStop(0, '#1c0a52'); pg.addColorStop(0.55, '#3d1166'); pg.addColorStop(1, '#7a1a50');
     ctx.fillStyle = pg; ctx.fillRect(px, py, pw, ph);
-    const sun = ctx.createRadialGradient(cx, py + ph + 30, 30, cx, py + ph + 30, 480);
-    sun.addColorStop(0, 'rgba(255,190,80,.7)'); sun.addColorStop(0.5, 'rgba(255,110,140,.28)');
+    const sun = ctx.createRadialGradient(852, py + ph + 30, 30, 852, py + ph + 30, 520);
+    sun.addColorStop(0, 'rgba(255,190,80,.75)'); sun.addColorStop(0.5, 'rgba(255,110,140,.3)');
     sun.addColorStop(1, 'rgba(255,110,140,0)');
     ctx.fillStyle = sun; ctx.fillRect(px, py, pw, ph);
     const skyRng = makeRng(31);
@@ -910,22 +933,39 @@ export class HeadbuttComet60 {
         ctx.fillRect(bx + 4 + skyRng() * (bw - 10), py + ph - bh + 8 + skyRng() * (bh - 20), 5, 7);
       }
     }
+    if (this.won) { // confetti inside the panel, over the skyline
+      const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
+      for (let i = 0; i < 70; i++) {
+        const x = px + conf() * pw, y = py + conf() * ph;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(conf() * 6.28);
+        ctx.fillStyle = cols[i % 4]; ctx.globalAlpha = 0.5;
+        ctx.fillRect(-5, -2, 10, 4); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
     ctx.restore();
     ctx.strokeStyle = 'rgba(140,240,255,.9)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 22); ctx.stroke();
+    // integrated celebration: burst + shards + cat, all inside the
+    // panel border, gaze toward the score column
+    if (this.won) {
+      for (const sh of this.stagedShards(856, 188, 6)) drawShard(ctx, sh, this.t);
+    }
+    drawLeapCat(ctx, { x: 838, y: 486, scale: 0.58, headScale: 1.18,
+      pose: this.won ? 'celebrate' : 'crouch', t: this.t, facing: -1 });
     // literal game-over header, cause on its own line under it;
     // fewer, larger lines only (perfects line dropped)
-    this.text(ctx, 'GAME OVER —', cx, 80, 84, '#ff5d7a', 'center', 12, true, 3, 40);
+    this.text(ctx, 'GAME OVER —', cx, 76, 80, '#ff5d7a', 'center', 12, true, 3, 40);
     if (this.won) {
-      this.text(ctx, 'SKYLINE SAVED!', cx, 142, 62, '#5dff9d', 'center', 10, true, 2, 40);
-      this.fitText(ctx, `${standing} OF 24 ROOFS SAVED`, cx, 196, 56, 612, '#ffffff', 'center', 3);
+      this.text(ctx, 'SKYLINE SAVED!', cx, 134, 60, '#5dff9d', 'center', 10, true, 2, 40);
+      this.fitText(ctx, `${standing} OF 24 ROOFS SAVED`, cx, 186, 54, 700, '#ffffff', 'center', 3);
     } else {
-      this.text(ctx, 'SKYLINE SMASHED!', cx, 142, 58, '#ffb3c1', 'center', 10, true, 2, 40);
-      this.fitText(ctx, `${standing} OF 24 ROOFS LEFT`, cx, 196, 56, 612, '#ffffff', 'center', 3);
+      this.text(ctx, 'SKYLINE SMASHED!', cx, 134, 56, '#ffb3c1', 'center', 10, true, 2, 40);
+      this.fitText(ctx, `${standing} OF 24 ROOFS LEFT`, cx, 186, 54, 700, '#ffffff', 'center', 3);
     }
     // 24-house picture bar: gold lit = saved, dark slashed = smashed
     for (let i = 0; i < 24; i++) {
-      const hx = cx - 288 + i * 24, hy = 238, saved = i < standing;
+      const hx = cx - 288 + i * 24, hy = 226, saved = i < standing;
       ctx.fillStyle = saved ? '#ffd76a' : 'rgba(255,93,122,.28)';
       if (saved) { ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 7; }
       ctx.beginPath();
@@ -937,39 +977,49 @@ export class HeadbuttComet60 {
         ctx.beginPath(); ctx.moveTo(hx, hy - 9); ctx.lineTo(hx + 16, hy + 13); ctx.stroke();
       }
     }
-    this.fitText(ctx, `SCORE ${fmt(this.score)}`, cx, 292, 76, 612, '#ffffff', 'center', 3);
+    this.fitText(ctx, `SCORE ${fmt(this.score)}`, cx, 282, 74, 700, '#ffffff', 'center', 3);
     const bestVal = Math.max(this.best, this.score);
     const bestLabel = this.newBest ? 'NEW BEST!' : 'BEST';
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
-    this.pill(ctx, cx - 300, 326, 600, 82, '#ffc21f');
+    this.pill(ctx, cx - 300, 316, 600, 82, '#ffc21f');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(cx - 300, 326, 600, 82, 41); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 300, 326, 600, 82, 41); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 300, 326, 600, 14); ctx.restore();
-    this.fitText(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 368, 64, 572, '#2a1500', 'center', 4);
+    ctx.beginPath(); ctx.roundRect(cx - 300, 316, 600, 82, 41); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx - 300, 316, 600, 82, 41); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(cx - 300, 316, 600, 14); ctx.restore();
+    this.fitText(ctx, `${bestLabel} ${fmt(bestVal)}`, cx, 358, 64, 572, '#2a1500', 'center', 4);
     const earned = this.stars(), [grade] = this.rank();
-    // RANK grade as a giant gold badge (S can no longer read as 5),
-    // COMBO digits giant and spaced (x24 can no longer read as x4)
-    this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK`, cx - 168, 440, 36, '#ffd76a', 'center', 6, true, 3, 40);
+    // RANK grade as a giant gold badge (S can no longer read as 5)
+    this.text(ctx, `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)} RANK`, 124, 412, 30, '#ffd76a', 'center', 6, true, 3, 40);
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 16;
     ctx.fillStyle = '#ffc21f';
-    ctx.beginPath(); ctx.arc(cx - 168, 492, 40, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(124, 478, 42, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(cx - 168, 492, 40, 0, 7); ctx.stroke();
-    this.text(ctx, grade, cx - 168, 494, 62, '#2a1500', 'center', 0, true, 0, 40);
-    ctx.strokeStyle = 'rgba(140,240,255,.45)'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(cx, 428); ctx.lineTo(cx, 528); ctx.stroke();
-    // rank-chase instead of COMBO digits (never read correctly at
-    // tile scale in gate78): SS is real at 24 OF 24 roofs saved
-    this.text(ctx, grade === 'SS' ? 'TOP RANK' : 'NEXT RANK', cx + 168, 440, 36, '#4df7ff', 'center', 6, true, 5, 40);
-    this.text(ctx, 'SS', cx + 168, 494, 84, '#ffe45e', 'center', 12, true, 4, 40);
-    ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
-    this.pill(ctx, cx - 230, 544, 460, 60, 'rgba(255,36,146,1)');
+    ctx.beginPath(); ctx.arc(124, 478, 42, 0, 7); ctx.stroke();
+    this.text(ctx, grade, 124, 480, 62, '#2a1500', 'center', 0, true, 0, 40);
+    // quantified rank chase at score scale (gate79: NEXT RANK SS
+    // was read as SS in 0 of 14 calls; the rival chase that won
+    // was quantified). SS is real at 24 OF 24 roofs saved.
+    const need = 24 - standing;
+    const chase = grade === 'SS' ? 'RANK SS — ALL 24 ROOFS'
+      : need <= 0 ? 'SHATTER BOSS = RANK SS'
+      : `${need} MORE ROOF${need === 1 ? '' : 'S'} = RANK SS`;
+    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 14;
+    const chaseGrad = ctx.createLinearGradient(0, 420, 0, 504);
+    chaseGrad.addColorStop(0, '#e8104f'); chaseGrad.addColorStop(1, '#9c0636');
+    this.pill(ctx, 192, 418, 520, 88, chaseGrad);
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(cx - 230, 544, 460, 60, 30); ctx.stroke();
-    this.text(ctx, '▶ PLAY AGAIN', cx, 575, 46, '#ffffff', 'center', 5, true, 2);
+    ctx.beginPath(); ctx.roundRect(192, 418, 520, 88, 44); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(192, 418, 520, 88, 44); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(192, 418, 520, 16); ctx.restore();
+    this.fitText(ctx, chase, 452, 464, 56, 492, '#ffffff', 'center', 2);
+    ctx.shadowColor = '#ff2f96'; ctx.shadowBlur = 12;
+    this.pill(ctx, cx - 230, 536, 460, 62, 'rgba(255,36,146,1)');
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(cx - 230, 536, 460, 62, 31); ctx.stroke();
+    this.text(ctx, '▶ PLAY AGAIN', cx, 568, 46, '#ffffff', 'center', 5, true, 2);
   }
   drawHud() {
     const ctx = this.hud, t = this.t;

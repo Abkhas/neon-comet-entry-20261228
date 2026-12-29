@@ -120,6 +120,8 @@ export function drawLeapCat(ctx, o) {
   ctx.beginPath(); ctx.ellipse(40, -66, 34, 10, -0.42, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.55)';
   ctx.beginPath(); ctx.ellipse(-52, -62, 44, 13, -0.3, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.beginPath(); ctx.ellipse(28, -72, 30, 6, -0.42, 0, 7); ctx.fill();
   ctx.restore();
   bodyPath(); ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.stroke();
   // rim lights: teal along back, warm along chest/belly front
@@ -196,6 +198,13 @@ export function drawLeapCat(ctx, o) {
   ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.66, hr * 0.32, hr * 0.13, -0.45, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.5)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.62, hr * 0.08, hr * 0.2, hr * 0.34, 0.25, 0, 7); ctx.fill();
+  // hard specular streaks: glossy-object finish, not soft shading
+  ctx.fillStyle = 'rgba(255,255,255,.98)';
+  ctx.beginPath(); ctx.ellipse(-hr * 0.46, -hr * 0.70, hr * 0.20, hr * 0.055, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.beginPath(); ctx.ellipse(hr * 0.30, hr * 0.20, hr * 0.16, hr * 0.05, -0.35, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  ctx.beginPath(); ctx.arc(-hr * 0.70, -hr * 0.28, hr * 0.07, 0, 7); ctx.fill();
   // rosy cheek + cream muzzle
   ctx.fillStyle = 'rgba(255,110,190,.55)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.52, hr * 0.34, 24, 14, 0, 0, 7); ctx.fill();
