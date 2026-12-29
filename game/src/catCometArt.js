@@ -558,7 +558,7 @@ export function drawStarburst(ctx, x, y, t, big = false) {
   ctx.save(); ctx.translate(x, y);
   // Mid-headbutt impact ring on the crown: an expanding gold shockwave
   // ellipse at the contact point, readable in a still frame.
-  const ringR = (big ? 94 : 64) * (1 + Math.sin(t * 6) * 0.06);
+  const ringR = (big ? 116 : 64) * (1 + Math.sin(t * 6) * 0.06); // polish42 impact frame
   ctx.strokeStyle = 'rgba(255,228,94,.9)'; ctx.lineWidth = 7;
   ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 0, ringR, ringR * 0.42, 0, 0, 7); ctx.stroke();
@@ -567,10 +567,10 @@ export function drawStarburst(ctx, x, y, t, big = false) {
   // Short ticks OUTSIDE the ring only — long rays through the CENTRE ring
   // read as a gold scribble over the crown at sheet size (polish8 eye).
   ctx.strokeStyle = '#ffe45e'; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
-  const n = 8, R = big ? 108 : 78;
+  const n = 10, R = big ? 140 : 78; // polish42 starburst at contact
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2 + t * 0.7, r1 = R * 0.68, r2 = R * (i % 2 ? 0.86 : 1);
-    ctx.lineWidth = i % 2 ? 4 : 6;
+    ctx.lineWidth = i % 2 ? 5 : 8; // polish42
     ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
     ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
   }

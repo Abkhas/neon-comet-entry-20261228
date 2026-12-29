@@ -60,18 +60,18 @@ function windows(ctx, b, t, back) {
   const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < 0.30) continue;
+    if (lit < 0.20) continue; // polish42 more lit windows
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
     const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
     if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
-    ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
+    ctx.fillRect(wx - 1.5, wy - 1.5, 14, 18); // polish42
     ctx.fillStyle = lit > 0.93
       ? `rgba(255,140,220,${(back ? 0.7 : 0.95) * flicker})`
       : lit > 0.76
         ? `rgba(255,224,110,${(back ? 0.78 : 1) * flicker})`
         : `rgba(150,248,255,${(back ? 0.6 : 0.95) * flicker})`;
-    ctx.fillRect(wx, wy, 9, 13);
+    ctx.fillRect(wx, wy, 11, 15); // polish42 bigger lit windows
     ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
     ctx.fillRect(wx, wy, 3.5, 3.5);
   }
@@ -131,9 +131,9 @@ export function drawCity(ctx, city, t, cover = false) {
           ctx.restore();
         }
         for (let e = 0; e < 5; e++) {
-          ctx.fillStyle = `rgba(210,190,240,${0.34 - e * 0.05})`;
+          ctx.fillStyle = `rgba(225,205,250,${0.52 - e * 0.07})`; // polish42 dust reads
           ctx.beginPath();
-          ctx.ellipse(cxB - 40 + e * 24, base - 16 - (e % 2) * 26, 44, 20, 0, 0, 7); ctx.fill();
+          ctx.ellipse(cxB - 48 + e * 26, base - 18 - (e % 2) * 30, 56, 26, 0, 0, 7); ctx.fill(); // polish42
         }
         const ember = ctx.createRadialGradient(cxB, base, 4, cxB, base, 90);
         ember.addColorStop(0, 'rgba(255,110,60,.55)'); ember.addColorStop(1, 'rgba(255,110,60,0)');
