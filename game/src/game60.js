@@ -59,8 +59,15 @@ export class HeadbuttComet60 {
     // airborne dy -48, and the warm comet rebounds up-right OFF the
     // crown (x810, clear of the title/rule/CTA stack ending x<=615) —
     // no title-comet collision, comet not sitting on the face.
+    // Polish41 (ahmad leg: his cover is a loud poster promising variety/depth,
+    // ours read darker + text-menu): the cover now SHOWS the escalation instead
+    // of adding menu text (variety strip cost brew at p30) — two smaller
+    // incoming comets behind the rebounding giant = the 3-comet finale, in
+    // clear sky clear of title/CTA/cat face. Text stack unchanged.
     this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
-       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
+       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true },
+      { x: 664, y: 104, vx: -140, vy: 120, r: 31, trailFloor: 300, noArc: true, split: true, coverGloss: true },
+      { x: 702, y: 262, vx: -110, vy: 140, r: 21, trailFloor: 330, noArc: true, split: true, coverGloss: true }]; // polish41 incoming pair, r2 clear of hook text
     this.sparks = []; this.particles = []; this.popups = []; this.debris = [];
     this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
     this.spawnSparks(1);
@@ -94,8 +101,15 @@ export class HeadbuttComet60 {
       // the cracked smoking tower at the right edge (the stakes). No
       // rule pill needed to parse cat → comet → building.
       this.catX = 745; this.squash = 0.2; // polish38: p36 cover cat restored
-      this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
-       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true }]; // polish38 p36 cover comet, hazard ring kept
+      // Polish41 (ahmad leg: his cover is a loud poster promising variety/depth,
+    // ours read darker + text-menu): the cover now SHOWS the escalation instead
+    // of adding menu text (variety strip cost brew at p30) — two smaller
+    // incoming comets behind the rebounding giant = the 3-comet finale, in
+    // clear sky clear of title/CTA/cat face. Text stack unchanged.
+    this.comets = [{ x: 872, y: 164, vx: 390, vy: -310, r: 68, // polish39 comet lifted clear of ear/title (brew: jammed over head)
+       trailFloor: 380, noArc: true, split: true, coverGloss: true, hazard: true },
+      { x: 664, y: 104, vx: -140, vy: 120, r: 31, trailFloor: 300, noArc: true, split: true, coverGloss: true },
+      { x: 702, y: 262, vx: -110, vy: 140, r: 21, trailFloor: 330, noArc: true, split: true, coverGloss: true }]; // polish41 incoming pair, r2 clear of hook text
       this.burst = { x: 788, y: 344, until: 1e9, big: true }; // polish38 p36 crown contact
       this.popups = [];
       // The cracked tower the arc threatens: a tall back-row tower at
@@ -564,8 +578,8 @@ export class HeadbuttComet60 {
       // sky leaves the cat's hue family entirely — deep navy-teal
       // planes behind a bright magenta cat + warm comet, magenta
       // kept only as a thin horizon band. Play/end sky unchanged.
-      sky.addColorStop(0, '#1a0a5e'); sky.addColorStop(0.42, '#2b1280'); // polish40 violet-navy cover sky = cat hue family (brew cohesion), still bright
-      sky.addColorStop(0.74, '#4a1a8e'); sky.addColorStop(0.92, '#7e1a7e');
+      sky.addColorStop(0, '#25106e'); sky.addColorStop(0.42, '#3a1896'); // polish41 brighter violet poster sky (ahmad: ours darker), cat hue family kept (brew)
+      sky.addColorStop(0.74, '#5c219e'); sky.addColorStop(0.92, '#8e1e86');
       sky.addColorStop(1, '#9c1e78');
     } else {
       // Polish11 (gate14 fix 1): play/late/end sky lifted so the small
@@ -733,6 +747,21 @@ export class HeadbuttComet60 {
       // full-bright city, no dim wash (p25 dim/gloss lost the
       // brew90 + snowflower legs p24 won); p25 WAVE OF / gold
       // BEST / sign / timer / hazard kept outside the cover.
+      // Polish41 poster sunburst: low-alpha gold rays fanning from the giant
+      // comet (ahmad cover grabs hardest = poster energy), violet-family
+      // wedges alternating, behind cat/city focal, title scrim still on top
+      // in the HUD pass so text stays crisp.
+      ctx.save(); ctx.translate(872, 164);
+      for (let i = 0; i < 12; i++) {
+        if (i % 2) continue;
+        const a = i / 12 * Math.PI * 2 + 0.26;
+        ctx.fillStyle = 'rgba(255,176,42,.10)';
+        ctx.beginPath(); ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * 560, Math.sin(a) * 560);
+        ctx.lineTo(Math.cos(a + 0.24) * 560, Math.sin(a + 0.24) * 560);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
       const halo = ctx.createRadialGradient(720, 470, 40, 720, 470, 330); // polish38 p36
       halo.addColorStop(0, 'rgba(255,150,70,.32)'); halo.addColorStop(0.55, 'rgba(255,60,170,.14)');
       halo.addColorStop(1, 'rgba(255,60,170,0)');
