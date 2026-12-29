@@ -25,9 +25,11 @@ COMET** with an **HP bar — 3 perfects to shatter her** (+5,000 per
 hit, **+20,000** and a shard fountain on the shatter), plus two
 regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
-24** — with a **WAVE 5 OF 6** pill bottom-left, a red **SHATTER
-IT!** warning under the biggest descending comet, and the charge
-ring labelled WEAK / PERFECT! / OVERCHARGE! as you hold.
+24** — with a giant **WAVE 5 OF 6** pill bottom-left, a red
+**SHATTER IT! / ROOF AT RISK · +2,500** stakes pill under the
+biggest descending faced comet (red hazard ring, angry eyes and
+fangs on every comet), and the charge ring labelled WEAK /
+PERFECT! / OVERCHARGE! as you hold.
 
 Shards bank sparks for priced roof options mid-run: **[1] PATCH
 ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
@@ -36,15 +38,16 @@ perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
 boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
 SAVED** over a 24-house picture bar,
-**SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK S ·
-COMBO ×24**, **18 PERFECTS**, **MOTHER COMET SHATTERED**, and a
+**SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK**
+with a giant gold **S** badge, giant **COMBO × 24**, and a
 giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
-full-body volumetric cat with warm comet key-light and teal rim,
-parallax lit skyline with haze, faced cracking boss) under one WebGL
+giant full-body volumetric cat with big eye-contact eyes, gloss
+speculars, warm comet key-light and teal rim, parallax lit skyline
+with haze, giant faced cracking boss) under one WebGL
 fragment post-pass (split-tone, vignette, godray glow from the
 impact point) with the HUD above the pass and a pure-2D fallback.
 Fully offline, no external assets.

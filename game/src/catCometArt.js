@@ -89,8 +89,8 @@ export function drawLeapCat(ctx, o) {
   };
   // (back kept smooth; cheek tufts carry the fur silhouette)
   const bg = ctx.createLinearGradient(-120, -100, 130, 95);
-  bg.addColorStop(0, '#b45cff'); bg.addColorStop(0.38, '#7b2ff7');
-  bg.addColorStop(0.72, '#5518a8'); bg.addColorStop(1, '#320a6e');
+  bg.addColorStop(0, '#d06bff'); bg.addColorStop(0.38, '#9338ff');
+  bg.addColorStop(0.72, '#641ec0'); bg.addColorStop(1, '#3d0f7a');
   bodyPath(); ctx.fillStyle = bg; ctx.fill();
   ctx.save(); bodyPath(); ctx.clip();
   // cream belly + chest
@@ -114,16 +114,16 @@ export function drawLeapCat(ctx, o) {
     ctx.quadraticCurveTo(sx + 14, -40, sx + 4, 2); ctx.stroke();
   }
   // specular sweep on the shoulder
-  ctx.fillStyle = 'rgba(255,255,255,.5)';
-  ctx.beginPath(); ctx.ellipse(66, -58, 58, 17, -0.42, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  ctx.fillStyle = 'rgba(255,255,255,.68)';
+  ctx.beginPath(); ctx.ellipse(66, -58, 64, 19, -0.42, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
   ctx.beginPath(); ctx.ellipse(48, -66, 26, 8, -0.42, 0, 7); ctx.fill();
   ctx.restore();
   bodyPath(); ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.stroke();
   // rim lights: teal along back, warm along chest/belly front
   ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(140,250,255,.95)'; ctx.lineWidth = 7;
-  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 13;
+  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.lineWidth = 10;
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 19;
   ctx.beginPath(); ctx.moveTo(-146, -6);
   ctx.bezierCurveTo(-140, -64, -70, -94, 22, -90); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,196,110,.95)';
@@ -133,24 +133,24 @@ export function drawLeapCat(ctx, o) {
   ctx.shadowBlur = 0;
   // ---- near legs (bright, in front) ----
   if (pose === 'leap') {
-    limb(ctx, [[-70, 58], [-150, 128], [-228, 118]], 45, '#a64dff'); // hind driving back-down
-    limb(ctx, [[96, 40], [168, 78], [196, 34]], 41, '#b45cff'); // front reaching for the comet
+    limb(ctx, [[-70, 58], [-150, 128], [-228, 118]], 45, '#c05cff'); // hind driving back-down
+    limb(ctx, [[96, 40], [168, 78], [196, 34]], 41, '#cf6bff'); // front reaching for the comet
   } else if (pose === 'crouch') {
-    limb(ctx, [[-64, 62], [-128, 116], [-70, 142]], 47, '#a64dff'); // hind coiled
-    limb(ctx, [[92, 54], [104, 114], [132, 138]], 41, '#b45cff'); // front planted, braced
+    limb(ctx, [[-64, 62], [-128, 116], [-70, 142]], 47, '#c05cff'); // hind coiled
+    limb(ctx, [[92, 54], [104, 114], [132, 138]], 41, '#cf6bff'); // front planted, braced
   } else if (pose === 'celebrate') {
-    limb(ctx, [[-62, 60], [-116, 120], [-64, 148]], 47, '#a64dff');
-    limb(ctx, [[92, 30], [168, -34], [186, -104]], 41, '#b45cff'); // paw raised high
+    limb(ctx, [[-62, 60], [-116, 120], [-64, 148]], 47, '#c05cff');
+    limb(ctx, [[92, 30], [168, -34], [186, -104]], 41, '#cf6bff'); // paw raised high
   } else {
-    limb(ctx, [[-66, 56], [-96 - trot, 112], [-64 - trot * 1.4, 148]], 45, '#a64dff');
-    limb(ctx, [[94, 50], [122 + trot, 106], [152 + trot * 1.4, 146]], 41, '#b45cff');
+    limb(ctx, [[-66, 56], [-96 - trot, 112], [-64 - trot * 1.4, 148]], 45, '#c05cff');
+    limb(ctx, [[94, 50], [122 + trot, 106], [152 + trot * 1.4, 146]], 41, '#cf6bff');
   }
   // ---- head (3/4 view, looking at the comet) ----
   ctx.save(); ctx.translate(head.x, head.y);
   ctx.rotate(pose === 'crouch' ? 0.22 : pose === 'leap' ? -0.10 : 0);
   const hr = head.r;
   // ears (far darker, near bright), pink inners, tufts
-  for (const [ex, ey, s, col] of [[-46, -52, 0.86, '#6d1fd0'], [30, -62, 1, '#a64dff']]) {
+  for (const [ex, ey, s, col] of [[-46, -52, 0.86, '#6d1fd0'], [30, -62, 1, '#c05cff']]) {
     ctx.save(); ctx.translate(ex, ey); ctx.scale(s, s); ctx.rotate(ex < 0 ? -0.34 : 0.16);
     ctx.beginPath(); ctx.moveTo(-34, 26); ctx.lineTo(-6, -66); ctx.lineTo(38, 14); ctx.closePath();
     const eg = ctx.createLinearGradient(0, -66, 0, 26);
@@ -171,8 +171,8 @@ export function drawLeapCat(ctx, o) {
     ctx.lineTo(-hr * 0.84, 22 + i * 26); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   const hg = ctx.createLinearGradient(-hr, -hr, hr, hr);
-  hg.addColorStop(0, '#c44dff'); hg.addColorStop(0.4, '#8b2be2');
-  hg.addColorStop(0.78, '#621fc0'); hg.addColorStop(1, '#42108c');
+  hg.addColorStop(0, '#dc6bff'); hg.addColorStop(0.4, '#9b3dff');
+  hg.addColorStop(0.78, '#6d24cc'); hg.addColorStop(1, '#48148f');
   ctx.beginPath(); ctx.ellipse(0, 0, hr, hr * 0.92, 0, 0, 7);
   ctx.fillStyle = hg; ctx.fill();
   ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.stroke();
@@ -188,10 +188,10 @@ export function drawLeapCat(ctx, o) {
   wrap.addColorStop(0, 'rgba(12,0,44,.6)'); wrap.addColorStop(1, 'rgba(12,0,44,0)');
   ctx.fillStyle = wrap; ctx.fillRect(-hr, -hr, hr * 1.5, hr * 2);
   // gloss specular
-  ctx.fillStyle = 'rgba(255,255,255,.30)';
+  ctx.fillStyle = 'rgba(255,255,255,.48)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.34, -hr * 0.58, hr * 0.42, hr * 0.15, -0.45, 0, 7); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.55)';
-  ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.64, hr * 0.18, hr * 0.07, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.8)';
+  ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.64, hr * 0.2, hr * 0.08, -0.45, 0, 7); ctx.fill();
   // rosy cheek + cream muzzle
   ctx.fillStyle = 'rgba(255,110,190,.55)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.52, hr * 0.34, 24, 14, 0, 0, 7); ctx.fill();
@@ -204,8 +204,8 @@ export function drawLeapCat(ctx, o) {
   ctx.strokeStyle = 'rgba(22,3,56,.85)'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.ellipse(hr * 0.42, hr * 0.42, hr * 0.52, hr * 0.4, 0, 0, 7); ctx.stroke();
   // rim: teal back/top, warm front
-  ctx.lineCap = 'round'; ctx.lineWidth = 7;
-  ctx.strokeStyle = 'rgba(140,250,255,.95)'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 12;
+  ctx.lineCap = 'round'; ctx.lineWidth = 10;
+  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 3, hr * 0.92 - 3, 0, Math.PI * 0.72, Math.PI * 1.52); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,205,120,.98)'; ctx.shadowColor = '#ffb02a';
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 3, hr * 0.92 - 3, 0, -Math.PI * 0.42, Math.PI * 0.30); ctx.stroke();
@@ -226,28 +226,28 @@ export function drawLeapCat(ctx, o) {
   // eyes looking up-forward at the comet; determined brows
   const blink = Math.sin(t * 0.9) > 0.985;
   for (const [ex, ey, s] of [[-30, -14, 0.88], [30, -18, 1]]) {
-    ctx.strokeStyle = INK; ctx.lineWidth = 8 * s; ctx.lineCap = 'round';
+    ctx.strokeStyle = INK; ctx.lineWidth = 9 * s; ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(ex - 24 * s, ey - 42 * s); ctx.lineTo(ex + 26 * s, ey - (pose === 'crouch' ? 32 : 48) * s);
+    ctx.moveTo(ex - 28 * s, ey - 50 * s); ctx.lineTo(ex + 30 * s, ey - (pose === 'crouch' ? 38 : 56) * s);
     ctx.stroke();
-    ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 8;
-    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * s, blink ? 4 : 31 * s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f4feff'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.ellipse(ex, ey, 28 * s, blink ? 5 : 38 * s, 0, 0, 7); ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = INK; ctx.lineWidth = 5 * s; ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 6 * s; ctx.stroke();
     if (!blink) {
       ctx.fillStyle = '#0b6fa8';
-      ctx.beginPath(); ctx.ellipse(ex + 7 * s, ey - 7 * s, 14 * s, 22 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex + 3 * s, ey - 3 * s, 17 * s, 27 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#37c8e8';
-      ctx.beginPath(); ctx.ellipse(ex + 8 * s, ey - 13 * s, 10 * s, 13 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex + 4 * s, ey - 10 * s, 12 * s, 16 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#0a0220';
-      ctx.beginPath(); ctx.ellipse(ex + 8 * s, ey - 9 * s, 7.5 * s, 17 * s, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(ex + 4 * s, ey - 5 * s, 9 * s, 21 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(ex + 2 * s, ey - 20 * s, 4.6 * s, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(ex + 13 * s, ey - 1 * s, 2.4 * s, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex - 3 * s, ey - 20 * s, 6 * s, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex + 10 * s, ey + 6 * s, 3.2 * s, 0, 7); ctx.fill();
     }
-    ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 5 * s;
-    ctx.beginPath(); ctx.ellipse(ex, ey, 23 * s, 31 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ex + 19 * s, ey - 20 * s); ctx.lineTo(ex + 30 * s, ey - 28 * s); ctx.stroke();
+    ctx.strokeStyle = '#2a0a52'; ctx.lineWidth = 6 * s;
+    ctx.beginPath(); ctx.ellipse(ex, ey, 28 * s, 38 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex + 23 * s, ey - 25 * s); ctx.lineTo(ex + 35 * s, ey - 34 * s); ctx.stroke();
   }
   // nose + open mouth + fang
   ctx.fillStyle = '#ff2f96'; ctx.shadowColor = '#ff4fd8'; ctx.shadowBlur = 8;
@@ -349,7 +349,7 @@ export function drawMotherComet(ctx, c, t) {
   ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r, 0, 7);
   ctx.strokeStyle = '#2a0518'; ctx.lineWidth = Math.max(7, r * 0.075); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,220,150,.9)'; ctx.lineWidth = Math.max(3, r * 0.032); ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,230,170,1)'; ctx.lineWidth = Math.max(4, r * 0.042); ctx.lineCap = 'round';
   ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 12;
   ctx.beginPath(); ctx.arc(0, 0, r - ctx.lineWidth, Math.PI * 0.78, Math.PI * 1.42); ctx.stroke();
   ctx.shadowBlur = 0;
@@ -357,22 +357,22 @@ export function drawMotherComet(ctx, c, t) {
   for (const s of [-1, 1]) {
     const ex = s * r * 0.34, ey = -r * 0.16;
     ctx.fillStyle = '#fff8e8'; ctx.strokeStyle = '#2a0518'; ctx.lineWidth = Math.max(4, r * 0.04);
-    ctx.beginPath(); ctx.ellipse(ex, ey, r * 0.19, r * 0.23, s * 0.18, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(ex, ey, r * 0.22, r * 0.27, s * 0.18, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#c21430';
-    ctx.beginPath(); ctx.ellipse(ex - r * 0.07, ey + r * 0.05, r * 0.095, r * 0.14, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ex - r * 0.05, ey + r * 0.04, r * 0.11, r * 0.165, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#1a0208';
-    ctx.beginPath(); ctx.ellipse(ex - r * 0.08, ey + r * 0.06, r * 0.045, r * 0.085, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(ex - r * 0.06, ey + r * 0.05, r * 0.055, r * 0.1, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(ex - r * 0.11, ey - r * 0.03, r * 0.032, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex - r * 0.1, ey - r * 0.04, r * 0.042, 0, 7); ctx.fill();
     // heavy angled brow
     ctx.strokeStyle = '#5a0e02'; ctx.lineWidth = r * 0.11; ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(ex - s * r * 0.24, ey - r * 0.30);
-    ctx.lineTo(ex + s * r * 0.22, ey - r * 0.46); ctx.stroke();
+    ctx.moveTo(ex - s * r * 0.26, ey - r * 0.36);
+    ctx.lineTo(ex + s * r * 0.24, ey - r * 0.52); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,190,90,.85)'; ctx.lineWidth = r * 0.035;
     ctx.beginPath();
-    ctx.moveTo(ex - s * r * 0.24, ey - r * 0.345);
-    ctx.lineTo(ex + s * r * 0.22, ey - r * 0.505); ctx.stroke();
+    ctx.moveTo(ex - s * r * 0.26, ey - r * 0.405);
+    ctx.lineTo(ex + s * r * 0.24, ey - r * 0.565); ctx.stroke();
   }
   // fanged roar mouth
   ctx.save(); ctx.translate(-r * 0.05, r * 0.42); ctx.rotate(-0.06);
@@ -527,10 +527,41 @@ export function drawComet(ctx, c, t) {
   ctx.restore();
   ctx.strokeStyle = INK2; ctx.lineWidth = Math.max(6, c.r * 0.1);
   ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 7); ctx.stroke();
+  // angry face on every comet: the hazard is a character, readable
+  // at sheet scale (big eyes, brows, fanged mouth)
+  for (const sd of [-1, 1]) {
+    const ex = c.x + sd * c.r * 0.34, ey = c.y - c.r * 0.2;
+    ctx.fillStyle = '#fff8e8'; ctx.strokeStyle = INK2; ctx.lineWidth = Math.max(3, c.r * 0.045);
+    ctx.beginPath(); ctx.ellipse(ex, ey, c.r * 0.2, c.r * 0.25, sd * 0.15, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c21430';
+    ctx.beginPath(); ctx.ellipse(ex - c.r * 0.04, ey + c.r * 0.05, c.r * 0.1, c.r * 0.15, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1a0208';
+    ctx.beginPath(); ctx.ellipse(ex - c.r * 0.05, ey + c.r * 0.06, c.r * 0.05, c.r * 0.09, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(ex - c.r * 0.08, ey - c.r * 0.04, c.r * 0.04, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#5a0e02'; ctx.lineWidth = c.r * 0.11; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(ex - sd * c.r * 0.24, ey - c.r * 0.34);
+    ctx.lineTo(ex + sd * c.r * 0.22, ey - c.r * 0.5); ctx.stroke();
+  }
+  ctx.save(); ctx.translate(c.x - c.r * 0.04, c.y + c.r * 0.42); ctx.rotate(-0.05);
+  ctx.fillStyle = '#4a0208'; ctx.strokeStyle = INK2; ctx.lineWidth = Math.max(3, c.r * 0.045);
+  ctx.beginPath(); ctx.ellipse(0, 0, c.r * 0.38, c.r * 0.25, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ff5a3c';
+  ctx.beginPath(); ctx.ellipse(0, c.r * 0.12, c.r * 0.24, c.r * 0.11, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff8e8';
+  for (const [fx, fl] of [[-0.28, 0.28], [-0.08, 0.18], [0.12, 0.2], [0.3, 0.3]]) {
+    ctx.beginPath();
+    ctx.moveTo(c.r * fx - c.r * 0.065, -c.r * 0.18); ctx.lineTo(c.r * fx + c.r * 0.065, -c.r * 0.18);
+    ctx.lineTo(c.r * fx, -c.r * 0.18 + c.r * fl); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
   if (c.hazard) {
-    const rr = c.r + 17;
-    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-    ctx.setLineDash([18, 12]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
+    const rr = c.r + 20;
+    ctx.strokeStyle = 'rgba(255,47,109,.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(c.x, c.y, rr + 16, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 14;
+    ctx.setLineDash([22, 13]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 18;
     ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
     ctx.setLineDash([]); ctx.shadowBlur = 0;
   }
