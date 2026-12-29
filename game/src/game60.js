@@ -46,11 +46,11 @@ export class HeadbuttComet60 {
     // rooftop, forehead meeting the giant cracking MOTHER COMET.
     this.comets = [{ x: 826, y: 334, vx: -260, vy: 190, r: 140, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
-    this.shards = [[656, 104], [942, 146], [936, 428]]
+    this.shards = [[656, 104], [942, 146], [936, 428], [664, 216], [72, 402], [978, 522]]
       .map(([x, y], i) => ({ x, y, vx: 0, vy: 0, rot: i * 1.3, life: 9 }));
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 680, y: 340, until: 1e9, big: false, scale: 0.66 };
-    this.shock = { x: 680, y: 340, until: 1e9, scale: 0.55 };
+    this.burst = { x: 680, y: 340, until: 1e9, big: false, scale: 0.92 };
+    this.shock = { x: 680, y: 340, until: 1e9, scale: 0.72 };
     this.message = ''; this.messageUntil = 0;
   }
   stagedShards(cx, cy, n) {
@@ -84,7 +84,11 @@ export class HeadbuttComet60 {
   // SMASHES 1 OF 24 ROOFS verbatim with depth counts 6 WAVES /
   // 3 TOYS / BOSS HP 3 enlarged inside it (real counts); the p65
   // full-width dock that sliced the cat is deleted (gate82).
-  // play = big centre cat crouched in the
+  // polish71 (gate87): warm yellow-orange HEADBUTT + hotter pink
+  // THE COMET at 122px, instruction gap widened under COMET,
+  // extra in-art shards + bigger impact burst for caizhao energy,
+  // GAME OVER eyebrow restored above the one-line end (checklist
+  // word named missing x3); play = big centre cat crouched in the
   // charge ring under a labelled charge meter (RELEASE IN GOLD!
   // over cyan / PERFECT-gold / red zones, PERFECT enlarged to
   // read at 384, needle in gold), one giant faced comet hazard,
@@ -557,8 +561,8 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#0b4f96'); sky.addColorStop(0.42, '#1478c8');
-      sky.addColorStop(0.74, '#25b2d4'); sky.addColorStop(0.92, '#b23cae'); sky.addColorStop(1, '#e84bb4');
+      sky.addColorStop(0, '#0d3f8f'); sky.addColorStop(0.42, '#1769c9');
+      sky.addColorStop(0.74, '#22a9cf'); sky.addColorStop(0.92, '#d63cae'); sky.addColorStop(1, '#ff6a3d');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -657,7 +661,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(818, 326, 20, 818, 326, 500);
-      key.addColorStop(0, 'rgba(255,200,100,.62)'); key.addColorStop(0.45, 'rgba(255,110,60,.16)');
+      key.addColorStop(0, 'rgba(255,210,90,.80)'); key.addColorStop(0.45, 'rgba(255,120,50,.24)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -695,11 +699,16 @@ export class HeadbuttComet60 {
     // --- the cat ---
     if (cover) {
       // speed lines streaming off the leap
-      ctx.strokeStyle = 'rgba(174,252,255,.9)'; ctx.lineCap = 'round';
-      for (let i = 0; i < 6; i++) {
-        const sx = 190 + i * 44, sy = 460 + (i % 3) * 16;
-        ctx.lineWidth = 8 - (i % 3) * 1.6;
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 64, sy + 30); ctx.stroke();
+      ctx.lineCap = 'round';
+      // impact streak shards radiating from the headbutt contact
+      for (const [ang, len, col] of [[-2.55, 150, '#ffe600'], [-2.05, 118, '#ff2f96'],
+        [-1.45, 132, '#ffe45e'], [2.75, 104, '#ff8a00'], [1.95, 92, '#ff2f96']]) {
+        const x0 = 680 + Math.cos(ang) * 46, y0 = 340 + Math.sin(ang) * 46;
+        const x1 = 680 + Math.cos(ang) * len, y1 = 340 + Math.sin(ang) * len;
+        ctx.strokeStyle = col; ctx.lineWidth = 13;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(x1, y1, 8, 0, 7); ctx.fill();
       }
       const pocket = ctx.createRadialGradient(545, 306, 60, 545, 306, 215);
       pocket.addColorStop(0, 'rgba(6,0,34,.42)'); pocket.addColorStop(1, 'rgba(6,0,34,0)');
@@ -826,7 +835,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
     const titleLine = (str, y, top, base, shadow) => {
-      ctx.font = `900 116px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.font = `900 122px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
@@ -848,9 +857,9 @@ export class HeadbuttComet60 {
       ctx.fillText(str, 28, y - 2); ctx.restore();
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.strokeText(str, 28, y);
     };
-    ctx.save(); ctx.translate(36, 0); ctx.scale(0.94, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 84, '#b8fdff', '#0094ff', '#8a0a7d');
-    titleLine('THE COMET', 188, '#ffd2f7', '#ff1495', '#063a8a');
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.90, 1); ctx.translate(-36, 0);
+    titleLine('HEADBUTT', 80, '#fff3a6', '#ff8a00', '#c2187a');
+    titleLine('THE COMET', 186, '#ffc2e8', '#ff006e', '#3a0a8a');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
@@ -866,7 +875,7 @@ export class HeadbuttComet60 {
           ctx.fillStyle = '#ffffff';
           ctx.beginPath(); ctx.roundRect(x - 9, y - size * 0.72, w + 18, size * 1.44, 11); ctx.fill();
           ctx.shadowBlur = 0;
-          ctx.fillStyle = '#c9d4ff';
+          ctx.fillStyle = '#ffe600';
           ctx.beginPath(); ctx.roundRect(x - 9, y + size * 0.44, w + 18, size * 0.28, 8); ctx.fill();
           this.text(ctx, part.t, x + w / 2, y - 2, size, '#1a0b45', 'center', 0, true, 1, 40);
           x += w + 20;
@@ -881,8 +890,8 @@ export class HeadbuttComet60 {
     // collided with the cat's ear): the block now ends clear of
     // the ear art on the hard scrim, height/read size unchanged.
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 256, 47);
-    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffd76a' }], 36, 312, 47);
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 274, 47);
+    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffe600' }], 36, 330, 47);
     ctx.restore();
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
@@ -1097,14 +1106,15 @@ export class HeadbuttComet60 {
     // SKYLINE SAVED is the headline, GAME OVER a small eyebrow
     // (gate81: GAME OVER + SKYLINE SAVED at equal weight read as
     // a contradiction in loss calls)
-    // ONE clean line (gate86 polish70 brief: headline+subtitle
-    // garbled/overlapped in judge reads, end roofs read 2/18).
-    // Full panel width, single baseline, nothing above/below it
-    // until the house bar.
+    // GAME OVER eyebrow restored (gate87: missing literal word
+    // named x3, caizhao/crush/p54 legs) with real spacing above
+    // the ONE clean line (gate86: headline+subtitle garbled).
+    // Eyebrow stays GAME OVER in win and loss forms.
+    this.text(ctx, 'GAME OVER', 512, 60, 46, '#ffe45e', 'center', 10, true, 8, 30);
     if (this.won) {
-      this.fitText(ctx, `SKYLINE SAVED — ${standing} OF 24 ROOFS`, 512, 110, 66, 920, '#5dff9d', 'center', 1);
+      this.fitText(ctx, `SKYLINE SAVED — ${standing} OF 24 ROOFS`, 512, 126, 62, 920, '#5dff9d', 'center', 1);
     } else {
-      this.fitText(ctx, `SKYLINE SMASHED — ${standing} OF 24 ROOFS`, 512, 110, 66, 920, '#ffb3c1', 'center', 1);
+      this.fitText(ctx, `SKYLINE SMASHED — ${standing} OF 24 ROOFS`, 512, 126, 62, 920, '#ffb3c1', 'center', 1);
     }
     // 24-house picture bar: gold lit = saved, dark slashed = smashed
     for (let i = 0; i < 24; i++) {

@@ -41,8 +41,8 @@ ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
 200**, **[3] SLOW COMET 80** (8 seconds). Score: bounce 1,000 ·
 perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
 boss shatter 20,000. Survive with roofs standing for the dawn
-game-over card — ONE clean line **SKYLINE SAVED — 21 OF 24
-ROOFS** over a 24-house picture bar, **NEW BEST! 186,500** once
+game-over card — **GAME OVER** eyebrow over ONE clean line
+**SKYLINE SAVED — 21 OF 24 ROOFS** over a 24-house picture bar, **NEW BEST! 186,500** once
 on a gold pill (no duplicate score line), and a quantified chase
 in ONE pill — giant **3 MORE ROOFS → RANK: SS** on one baseline,
 SS one big solid gold token (SS is real: save all 24 roofs) —
@@ -55,7 +55,8 @@ Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
 giant full-body volumetric cat with a giant glossy face, huge
 eye-contact eyes, hard gloss specular streaks, glossy extruded
-title letters with gloss caps, dark bevels and a hard ink outline
+warm yellow-orange / hot-pink title letters with gloss caps,
+dark bevels and a hard ink outline
 over a feathered value pocket (no UI plate — the instruction is
 colour-coded in the scene: cyan HOLD, SPACE keycap, gold GOLD), warm comet key-light and teal rim, dimmed parallax
 skyline with haze, aurora ribbons clear of the title, giant faced
