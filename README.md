@@ -27,12 +27,12 @@ hit, **+20,000** and a shard fountain on the shatter), plus two
 regular comets. The HUD carries the run in three giant labelled
 numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
 24** (gold house icons by the label: one house = one roof) and
-**WAVE 5 OF 6**, all in one labelled top strip so the frame below
+**WAVE 5 OF 6**, all in one labelled top strip (numerals enlarged) so the frame below
 belongs to the sprites: the giant full-body cat crouched centre-left
 facing one giant faced hazard comet centre-right (red hazard ring,
 dotted trajectory to the roof impact point, angry eyes and fangs on
 every comet; wave-5 ROOF RAIN comets spawn giant), and ONE dominant
-prompt — the labelled charge meter as you hold: **RELEASE IN GOLD!** over
+prompt — the enlarged labelled charge meter as you hold: **RELEASE IN GOLD!** over
 cyan / **PERFECT**-gold / overcharge-red zones (PERFECT enlarged
 inside the gold segment) with a needle at your live charge, above
 the charge ring around the cat.
@@ -42,8 +42,8 @@ ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
 200**, **[3] SLOW COMET 80** (8 seconds). Score: bounce 1,000 ·
 perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
 boss shatter 20,000. Survive with roofs standing for the dawn
-game-over card — **GAME OVER** eyebrow over ONE clean line
-**SKYLINE SAVED — 21 OF 24 ROOFS** over a 24-house picture bar, **NEW BEST! 186,500** once
+game-over card — big **GAME OVER** eyebrow over ONE clean line
+**SKYLINE SAVED — 21 OF 24 ROOFS** over a shrunk 24-house picture bar, **NEW BEST! 186,500** once
 on a gold pill (no duplicate score line), and a quantified chase
 in ONE pill — giant **3 MORE ROOFS → RANK: SS** on one baseline,
 SS one big solid gold token (SS is real: save all 24 roofs) —
@@ -61,11 +61,13 @@ dark bevels and a hard ink outline
 over a feathered value pocket (no UI plate — the instruction is
 colour-coded in the scene: cyan HOLD, SPACE keycap, gold GOLD), warm comet key-light and teal rim, dimmed parallax
 skyline with haze, aurora ribbons clear of the title, giant faced
-cracking boss clear of the title with a visible gap, a small faced comet buried in a split cracked rooftop with debris flying below the boss (the miss penalty in-art, no text); the cover
-carries four blocks only — title, HOLD SPACE / RELEASE IN GOLD
-instruction condensed clear of the cat's ear and giant unburied
-face, ▶ PLAY 60s pill, and the red stakes banner in one thinned
-bottom band with its
+cracking boss clear of the title with a visible gap; the cover is
+decluttered single-focal — title and HOLD SPACE / RELEASE IN GOLD
+instruction sit in open sky clear of the cat's head and ears, no
+scattered sparkles, three impact streaks and one burst at the
+headbutt contact — and carries four blocks only: title,
+instruction, ▶ PLAY 60s pill, and the red stakes banner in one
+thinned bottom band with its
 6 WAVES · 3 TOYS · BOSS HP 3 depth counts enlarged inside it —
 around the full-body diagonal cat, boss clear of the title)
 under one WebGL
