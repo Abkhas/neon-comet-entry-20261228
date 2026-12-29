@@ -45,8 +45,7 @@ Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
 whose headline is one giant line — **`11/24 SAVED!`** over a 24-house
-picture bar (tall gold lit houses labelled **11 SAVED**, pink slashed
-houses labelled **13 SMASHED**) — with
+picture bar (gold lit = saved, dark red slashed = smashed) — with
 **SCORE**, your persistent **BEST 20,000** score giant on a glossy gold
 pill (NEW BEST when you beat it), a giant **`12 PERFECTS`** line, one
 giant **★★☆ RANK B | COMBO ×9** row (best perfect streak), a mini
@@ -63,6 +62,8 @@ comet striking the cracked foreground roof (cause → crack → loss in one glan
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
+
+The whole cat and comet sit inside the frame at full size in every shot, with quieter sky/city behind them and the end card's giant lines given the widest spacing — no small print anywhere.
 
 Original art drawn entirely in canvas code — a 2D depth-stack neon city
 (12 hazy back towers + 12 lit front rooftops; on the cover the city
