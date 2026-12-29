@@ -44,18 +44,21 @@ Score: bounce 100 · perfect 250 · spark 50 (8 sparks per wave, 48 total).
 Finish with buildings standing for a **star rating** (★★★ near-perfect
 save → ☆☆☆ flattened) and a **rank** (S Comet Tamer → C Still Standing)
 on a big lit dawn game-over card (gradient sky, sun glow, lit skyline strip)
-whose headline is one giant line — **`11/24 SAVED!`** — with
-**SCORE**, a giant **`12 PERFECTS`** line, your persistent **BEST 20,000**
-score giant on a glossy gold pill (NEW BEST when you beat it), one giant
-**★★☆ RANK B** line, and a giant **▶ PLAY AGAIN** pill for one-tap restart.
+whose headline is one giant line — **`11/24 SAVED!`** over a 24-house
+picture bar (gold lit = saved, dark red slashed = smashed) — with
+**SCORE**, your persistent **BEST 20,000** score giant on a glossy gold
+pill (NEW BEST when you beat it), a giant **`12 PERFECTS`** line, one
+giant **★★☆ RANK B | COMBO ×9** row (best perfect streak), a mini
+MOTHER COMET medallion with **WAVE 6/6 CLEARED**, and a giant
+**▶ PLAY AGAIN** pill for one-tap restart.
 **Space/tap** starts, **R** restarts, **P** pauses, **M** mutes,
 **H** opens help — the top-right **? / pause / speaker** buttons do the
 same by tap. **◀ ▶** / A·D / drag slides the cat — the cover's single giant
 gold **▶ PLAY 60s** button (controls merged inside it:
 **SPACE/DRAG → SAVE ROOFS**, no separate chip) carries the 60-second token under the glossy
 title and the one giant gold hook line (**EVERY MISS SMASHES 1 OF 24 BUILDINGS**) —
-title / hook / PLAY plus a **-1 ROOF** badge over a cracked foreground roof
-(the miss consequence in one glance) is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
+title / hook / PLAY plus a **-1 ROOF** badge whose arrow points at a mini
+comet striking the cracked foreground roof (cause → crack → loss in one glance) is the whole ranked cover stack, the giant cat leaping into the headbutt at full size, the
 glossy cratered comet in its red hazard ring splitting diagonally with molten cut faces as it
 rebounds clear above its crown ring, dotted trail back to the contact; edge
 headbutts aim the rebound.
