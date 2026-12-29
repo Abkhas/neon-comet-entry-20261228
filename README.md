@@ -23,17 +23,19 @@ TWIN TAILS → ROOF RAIN → **MOTHER COMET**), comet speed +15% per
 wave. Wave 6 is the boss: a giant faced, crowned, cracking **MOTHER
 COMET** with an **HP bar — 3 perfects to shatter her** (+5,000 per
 hit, **+20,000** and a shard fountain on the shatter), plus two
-regular comets. The HUD strip carries the run in giant labelled
-numbers — timer, **WAVE 5 / 6**, **SCORE 96,400**, **22/24 ROOFS**,
-**COMBO ×14** — and the charge ring is labelled WEAK / PERFECT! /
-OVERCHARGE! as you hold.
+regular comets. The HUD carries the run in three giant labelled
+numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
+24** — with a **WAVE 5 OF 6** pill bottom-left, a red **SHATTER
+IT!** warning under the biggest descending comet, and the charge
+ring labelled WEAK / PERFECT! / OVERCHARGE! as you hold.
 
 Shards bank sparks for priced roof options mid-run: **[1] PATCH
 ROOF 120** (+3 buildings, green repair plates), **[2] WIDER CAT
 200**, **[3] SLOW COMET 80** (8 seconds). Score: bounce 1,000 ·
 perfect shatter 2,500 (+ combo bonus) · shard 400 · boss hit 5,000 ·
-boss shatter 20,000. Survive with roofs standing for the dawn WIN
-card — **SKYLINE SAVED! 21/24 ROOFS** over a 24-house picture bar,
+boss shatter 20,000. Survive with roofs standing for the dawn
+game-over card — **GAME OVER — SKYLINE SAVED! 21 OF 24 ROOFS
+SAVED** over a 24-house picture bar,
 **SCORE 186,500**, **NEW BEST!** on a gold pill, **★★★ RANK S ·
 COMBO ×24**, **18 PERFECTS**, **MOTHER COMET SHATTERED**, and a
 giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**

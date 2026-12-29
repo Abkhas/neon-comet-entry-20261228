@@ -625,16 +625,16 @@ export function drawShockwave(ctx, x, y, t, scale = 1) {
   ctx.restore();
 }
 
-export function drawStarburst(ctx, x, y, t, big = false) {
+export function drawStarburst(ctx, x, y, t, big = false, scale = 1) {
   ctx.save(); ctx.translate(x, y);
-  const ringR = (big ? 96 : 64) * (1 + Math.sin(t * 6) * 0.06);
+  const ringR = (big ? 96 : 64) * scale * (1 + Math.sin(t * 6) * 0.06);
   ctx.strokeStyle = 'rgba(255,228,94,.92)'; ctx.lineWidth = 7;
   ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 18;
   ctx.beginPath(); ctx.ellipse(0, 0, ringR, ringR * 0.46, 0, 0, 7); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.78)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.ellipse(0, 0, ringR * 0.68, ringR * 0.32, 0, 0, 7); ctx.stroke();
   ctx.strokeStyle = '#ffe45e'; ctx.lineCap = 'round';
-  const n = 8, R = big ? 112 : 80;
+  const n = 8, R = (big ? 112 : 80) * scale;
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2 + t * 0.7, r1 = R * 0.68, r2 = R * (i % 2 ? 0.86 : 1);
     ctx.lineWidth = i % 2 ? 4 : 6;
