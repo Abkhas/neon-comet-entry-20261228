@@ -55,14 +55,14 @@ Original art drawn entirely in canvas code: a lit depth-stack scene
 (foreground rooftop plane with contact shadow and puddle reflections,
 giant full-body volumetric cat with a giant glossy face, huge
 eye-contact eyes, hard gloss specular streaks, glossy extruded
-title letters with gloss caps and dark bevels on a darker sky,
-the boss clear of the title over one smashed roof with a glowing
-fissure (the visible hazard), thinner bottom pills, warm comet key-light and
-teal rim, bright parallax lit skyline with haze, aurora ribbons and
-distant comets filling the sky, giant faced cracking boss; the
-cover carries four blocks only — title, HOLD SPACE / RELEASE IN
-GOLD instruction in the left column clear of the giant unburied
-face, ▶ PLAY 60s pill, and the red stakes banner with its
+title letters with gloss caps, dark bevels and a hard ink outline
+on a hard scrim, warm comet key-light and teal rim, dimmed parallax
+skyline with haze, aurora ribbons clear of the title, giant faced
+cracking boss clear of the title with a visible gap; the cover
+carries four blocks only — title, HOLD SPACE / RELEASE IN GOLD
+instruction condensed clear of the cat's ear and giant unburied
+face, ▶ PLAY 60s pill, and the red stakes banner in one thinned
+bottom band with its
 6 WAVES · 3 TOYS · BOSS HP 3 depth counts enlarged inside it —
 around the full-body diagonal cat, boss clear of the title)
 under one WebGL
