@@ -44,11 +44,11 @@ boss shatter 20,000. Survive with roofs standing for the dawn
 game-over card — **GAME OVER** eyebrow over a **SKYLINE SAVED!**
 headline, **21 OF 24 ROOFS SAVED** over a 24-house picture bar,
 **NEW BEST! 186,500** once on a gold pill (no duplicate score
-line), **★★★ RANK** with a giant gold **S** badge, and a
-quantified chase — giant **3 MORE ROOFS** beside **RANK S S** in
-giant spaced gold (SS is real: save all 24 roofs) — on one
-full-width panel with the cat celebrating inside it, plus a
-giant **▶ PLAY AGAIN** pill. **R** restarts, **P** pauses, **M**
+line), and a quantified chase in ONE pill — giant **3 MORE
+ROOFS → RANK SS** on one baseline, RANK SS in gold (SS is real:
+save all 24 roofs) — on one full-width panel with the cat
+celebrating inside it, clear of the giant **▶ PLAY AGAIN**
+pill. **R** restarts, **P** pauses, **M**
 mutes, **H** opens help.
 
 Original art drawn entirely in canvas code: a lit depth-stack scene
@@ -58,10 +58,11 @@ eye-contact eyes, hard gloss specular streaks, glossy extruded
 title letters with gloss caps and dark bevels, warm comet key-light and
 teal rim, bright parallax lit skyline with haze, aurora ribbons and
 distant comets filling the sky, giant faced cracking boss; the
-cover carries the title and giant unburied face above ONE bottom
-dock — a single HOLD SPACE · RELEASE IN GOLD · SHATTER!
-instruction line, ▶ PLAY 60s, and the red stakes banner with its
-6 WAVES · 3 TOYS · BOSS HP 3 depth band inside it)
+cover carries four blocks only — title, HOLD SPACE / RELEASE IN
+GOLD instruction in the left column clear of the giant unburied
+face, ▶ PLAY 60s pill, and the red stakes banner with its
+6 WAVES · 3 TOYS · BOSS HP 3 depth counts enlarged inside it —
+around the full-body diagonal cat, boss clear of the title)
 under one WebGL
 fragment post-pass (split-tone, vignette, godray glow from the
 impact point) with the HUD above the pass and a pure-2D fallback.
