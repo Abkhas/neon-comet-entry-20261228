@@ -790,6 +790,24 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
+      // polish86 (gate102): warm radial halo behind the cat+comet focal
+      // pair ONLY (centred on the headbutt contact, feathered ellipse,
+      // screen blend; exact p83 recipe on the p85 4-shot cover) — lifts
+      // the focal off the dark navy field against the flat/dense,
+      // less-cohesive criterion-1 fault vs DON'T POP / LICKVOLT; field
+      // outside the halo and every text element stay exact p85, no
+      // whole-sky sunset wash, no p84 title saturation.
+      ctx.save(); ctx.translate(690, 390); ctx.rotate(-0.10); ctx.scale(340, 260);
+      ctx.globalCompositeOperation = 'screen';
+      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      halo.addColorStop(0, 'rgba(255,217,172,.55)');
+      halo.addColorStop(0.18, 'rgba(255,168,92,.44)');
+      halo.addColorStop(0.42, 'rgba(240,106,44,.26)');
+      halo.addColorStop(0.68, 'rgba(160,54,32,.10)');
+      halo.addColorStop(1, 'rgba(160,54,32,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
+      ctx.restore();
       const key = ctx.createRadialGradient(821, 363, 20, 821, 363, 460); // polish82: key follows scaled comet
       key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
@@ -858,7 +876,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 1 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish80 gloss kept
+      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 2 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish86 gloss 1->2 face rim/gloss lift, cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -871,7 +889,7 @@ export class HeadbuttComet60 {
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 1 : 0; // polish80: focal gloss on cover only
+      c.gloss = cover ? 2 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2 face rim/gloss lift
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
