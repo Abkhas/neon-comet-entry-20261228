@@ -1085,23 +1085,27 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, DE-STACKED (polish76, gate92
-    // kiarash/brew90 "busier… pills crowd the art"): ONE flat
-    // fill, no gold divider, no two-tone gradient — the p75
-    // divider+split made one pill read as two stacked pills.
-    // Stakes verbatim dominant, depth counts subordinate in the
-    // same pill. Real counts: 6 waves, 3 shop toys, boss HP 3.
+    // Stakes pill bottom-right, SINGLE-LINE (polish101, gate117:
+    // binding losing sentence on kiencx/lufiaq/kiarash was cover
+    // text density — "text wall"/"competing text lines"; the one
+    // text block never yet removed on this base is pill line-2
+    // "6 WAVES · 3 TOYS · BOSS HP 3", deleted here; depth evidence
+    // survives in thumbs WAVE 5->6 OF 6 / MOTHER COMET HP 1 OF 3 /
+    // PERFECT +5,000). Pill height shrinks 78->44 top-anchored so
+    // line-1 + house icon keep exact size/position; freed band
+    // y590-624 stays empty skyline, no new element. Named risk
+    // (gate106 p89): line-2 was priced 26/28 + 25/28 in gate117
+    // field verdicts — deletion may rotate caizhao/field down.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
-    this.pill(ctx, 392, 546, 608, 78, '#c20843');
+    this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.clip();
+    ctx.beginPath(); ctx.roundRect(392, 546, 608, 44, 22); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(392, 546, 608, 44, 22); ctx.clip();
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
     this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 726, 570, 38, 538, '#ffffff', 'center', 1);
-    this.fitText(ctx, '6 WAVES · 3 TOYS · BOSS HP 3', 696, 606, 28, 560, '#ffe45e', 'center', 2);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
