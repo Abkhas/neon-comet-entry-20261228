@@ -664,8 +664,10 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#103a9e'); sky.addColorStop(0.42, '#1663c4');
-      sky.addColorStop(0.74, '#1e9fd8'); sky.addColorStop(0.92, '#e83aa8'); sky.addColorStop(1, '#ff5a26');
+      // polish80: dark navy contrast field (gate96 lighter/busier cover
+      // fault); same cool hue family, warm bottom stops removed
+      sky.addColorStop(0, '#050f33'); sky.addColorStop(0.42, '#0a2560');
+      sky.addColorStop(0.74, '#0e3a7d'); sky.addColorStop(0.92, '#0a2a5e'); sky.addColorStop(1, '#071c46');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -678,7 +680,7 @@ export class HeadbuttComet60 {
     const starN = cover ? 22 : over ? 40 : 120;
     for (let i = 0; i < starN; i++) {
       const x = rng() * W, y = rng() * 360, r = rng() * 1.9 + 0.4;
-      const a = (0.35 + 0.6 * Math.abs(Math.sin(t * 1.4 + i))) * (cover ? 0.4 : 1);
+      const a = (0.35 + 0.6 * Math.abs(Math.sin(t * 1.4 + i))) * (cover ? 0.8 : 1); // polish80 starfield cohesion
       ctx.fillStyle = `rgba(200,240,255,${a})`;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
     }
@@ -696,24 +698,24 @@ export class HeadbuttComet60 {
       ctx.fillStyle = alert; ctx.fillRect(0, 0, W, H);
     }
     const horizon = ctx.createRadialGradient(512, 620, 60, 512, 620, 720);
-    horizon.addColorStop(0, cover ? 'rgba(0,210,235,.28)' : 'rgba(255,80,190,.3)');
+    horizon.addColorStop(0, cover ? 'rgba(0,190,225,.16)' : 'rgba(255,80,190,.3)');
     horizon.addColorStop(1, 'rgba(0,210,235,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // --- far parallax skyline + haze ---
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(14,40,100,.64)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(5,16,48,.80)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
         if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.5 : 0.4})` : `rgba(150,248,255,${cover ? 0.42 : 0.34})`;
+        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.30 : 0.4})` : `rgba(150,248,255,${cover ? 0.24 : 0.34})`;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(4,20,64,.24)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(2,9,36,.36)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -732,8 +734,8 @@ export class HeadbuttComet60 {
     }
     if (cover) { // aurora ribbons + distant comets: no empty sky
       ctx.lineCap = 'round';
-      for (const [col, lw, dy] of [['rgba(55,244,255,.13)', 30, 0], ['rgba(255,79,216,.10)', 22, 44],
-        ['rgba(93,255,157,.09)', 18, 82]]) {
+      for (const [col, lw, dy] of [['rgba(55,244,255,.07)', 30, 0], ['rgba(255,79,216,.05)', 22, 44],
+        ['rgba(93,255,157,.04)', 18, 82]]) {
         ctx.strokeStyle = col; ctx.lineWidth = lw;
         ctx.beginPath(); ctx.moveTo(620, 36 + dy);
         ctx.bezierCurveTo(720, -6 + dy, 850, 92 + dy, 1040, 30 + dy); ctx.stroke();
@@ -741,15 +743,15 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(2,14,48,.14)'); wash.addColorStop(0.55, 'rgba(2,18,54,.42)');
-      wash.addColorStop(1, 'rgba(1,6,34,.44)');
+      wash.addColorStop(0, 'rgba(2,10,40,.30)'); wash.addColorStop(0.55, 'rgba(2,13,46,.56)');
+      wash.addColorStop(1, 'rgba(1,5,28,.58)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
       stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(842, 384, 20, 842, 384, 460);
-      key.addColorStop(0, 'rgba(255,205,80,.62)'); key.addColorStop(0.45, 'rgba(255,110,40,.22)');
+      key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -816,7 +818,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1 });
+      drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 1 }); // polish80 cover-only rim/gloss
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -829,6 +831,7 @@ export class HeadbuttComet60 {
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
+      c.gloss = cover ? 1 : 0; // polish80: focal gloss on cover only
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
@@ -971,35 +974,26 @@ export class HeadbuttComet60 {
       let x = x0;
       for (const part of parts) {
         const w = ctx.measureText(part.t).width;
-        if (part.key) { // polish79 (gate95): keycap at rival pill
-          // scale — p78 keycap named 0/22 vs caizhao/brew90 SPACE
-          // pills 8/22 at ~half our visual weight; brew90 floor
-          // 0.30 both-orders credited its clear SPACE pill. ONLY
-          // this element grows (rim 140->260px rendered = 1.86x, legend up,
-          // same left-column zone, right edge clear of ear/face);
-          // rim/lip/radius stay absolute so it still reads as a
-          // physical key, not a banner. Palette/rule/title exact.
-          const ks = size * 1.30;
-          ctx.font = `900 ${ks}px Arial, sans-serif`;
-          const lw = ctx.measureText(part.t).width;
-          const kx = x - 12, ky = y - size * 0.85, kw = lw + 142, kh = size * 1.70;
+        if (part.key) { // polish78: REAL physical keycap (gate94
+          // caizhao: plain white box = unstyled text selection) —
+          // dark navy beveled body, cyan rim, hard bottom lip/shadow
+          // slab, top gloss; reads as a key at 384, not a highlight
+          const kx = x - 16, ky = y - size * 0.78, kw = w + 34, kh = size * 1.56;
           ctx.fillStyle = '#04081c'; // shadow slab / bottom lip
-          ctx.beginPath(); ctx.roundRect(kx, ky + 9, kw, kh, 14); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(kx, ky + 9, kw, kh, 12); ctx.fill();
           const kg = ctx.createLinearGradient(0, ky, 0, ky + kh);
           kg.addColorStop(0, '#35598f'); kg.addColorStop(0.45, '#16294e');
           kg.addColorStop(1, '#0a1730');
           ctx.fillStyle = kg;
-          ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 14); ctx.fill();
-          ctx.strokeStyle = '#7fd8ff'; ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.roundRect(kx + 2, ky + 2, kw - 4, kh - 4, 12); ctx.stroke();
-          ctx.fillStyle = 'rgba(255,255,255,.30)'; // top gloss,
-          // anchored left-of-centre so the wide key keeps a
-          // specular highlight instead of a stretched flat band
-          ctx.beginPath(); ctx.roundRect(kx + 12, ky + 7, kw * 0.58, 11, 6); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 12); ctx.fill();
+          ctx.strokeStyle = '#7fd8ff'; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.roundRect(kx + 2, ky + 2, kw - 4, kh - 4, 10); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,.34)'; // top gloss
+          ctx.beginPath(); ctx.roundRect(kx + 8, ky + 6, kw - 16, 9, 5); ctx.fill();
           ctx.fillStyle = '#ffe600'; // gold bottom edge line
-          ctx.beginPath(); ctx.roundRect(kx + 10, ky + kh - 13, kw - 20, 6, 3); ctx.fill();
-          this.text(ctx, part.t, kx + kw / 2, y - 4, ks, '#ffffff', 'center', 0, true, 1, 40);
-          x = kx + kw + 8;
+          ctx.beginPath(); ctx.roundRect(kx + 8, ky + kh - 11, kw - 16, 5, 3); ctx.fill();
+          this.text(ctx, part.t, x + w / 2, y - 3, size, '#ffffff', 'center', 0, true, 1, 40);
+          x += w + 38;
         } else {
           this.text(ctx, part.t, x, y, size, part.col, 'left',
             opts.glow ?? 6, true, 1, opts.strokeDiv ?? 12);

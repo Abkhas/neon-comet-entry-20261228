@@ -70,8 +70,7 @@ skyline with haze, aurora ribbons clear of the title, giant faced
 cracking boss clear of the title with a visible gap; the cover is
 decluttered single-focal and loud — the cat and crowned boss are
 enlarged inside the clean layout with the skyline darkened behind
-them, title and HOLD SPACE (oversized dark beveled keycap at rival
-SPACE-pill scale, cyan rim and gold lip) / RELEASE GOLD, SAVE ROOFS
+them, title and HOLD SPACE (dark beveled keycap) / RELEASE GOLD, SAVE ROOFS
 instruction sit in open sky clear of the cat's head and ears, no
 scattered sparkles, three impact streaks and one big burst at the
 headbutt contact — and carries four blocks only: title,

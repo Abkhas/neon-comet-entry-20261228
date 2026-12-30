@@ -52,7 +52,7 @@ export function patchRoofs(city, n) {
 export const patchedCount = (city) =>
   city.filter(b => b.standing && b.patched).length;
 
-function windows(ctx, b, t, back) {
+function windows(ctx, b, t, back, cover = false) {
   // Polish17 (gate20 fix 2): denser, richer lit windows — 4 cols,
   // more lit, warm/cyan/pink mix — so facades read as a lived-in
   // city at 384 instead of plain flat blocks.
@@ -60,17 +60,17 @@ function windows(ctx, b, t, back) {
   const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < 0.30) continue;
+    if (lit < (cover ? 0.58 : 0.30)) continue; // polish80: cover windows thinned
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
     const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
     if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
     ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
     ctx.fillStyle = lit > 0.93
-      ? `rgba(255,140,220,${(back ? 0.7 : 0.95) * flicker})`
+      ? `rgba(255,140,220,${(cover ? 0.34 : back ? 0.7 : 0.95) * flicker})`
       : lit > 0.76
-        ? `rgba(255,224,110,${(back ? 0.78 : 1) * flicker})`
-        : `rgba(150,248,255,${(back ? 0.6 : 0.95) * flicker})`;
+        ? `rgba(255,224,110,${(cover ? 0.40 : back ? 0.78 : 1) * flicker})`
+        : `rgba(150,248,255,${(cover ? 0.32 : back ? 0.6 : 0.95) * flicker})`;
     ctx.fillRect(wx, wy, 9, 13);
     ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
     ctx.fillRect(wx, wy, 3.5, 3.5);
@@ -186,8 +186,8 @@ export function drawCity(ctx, city, t, cover = false) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (cover && back) { g.addColorStop(0, '#1e4390'); g.addColorStop(0.55, '#122c66'); g.addColorStop(1, '#0a1a42'); }
-      else if (cover) { g.addColorStop(0, '#2a58b4'); g.addColorStop(0.55, '#1a3e82'); g.addColorStop(1, '#0e224e'); }
+      if (cover && back) { g.addColorStop(0, '#102a5e'); g.addColorStop(0.55, '#0a1c46'); g.addColorStop(1, '#050f2c'); } // polish80 dark navy
+      else if (cover) { g.addColorStop(0, '#173a7c'); g.addColorStop(0.55, '#0f285c'); g.addColorStop(1, '#071838'); }
       else if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
       else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
@@ -200,7 +200,7 @@ export function drawCity(ctx, city, t, cover = false) {
       ctx.fillRect(b.x, b.top, 5, base - b.top);
       // Polish17 facade richness: per-building hue wash, panel
       // seams and floor lines so no facade is one flat fill.
-      ctx.fillStyle = cover ? `hsla(205 90% 60% / ${back ? 0.05 : 0.08})` : `hsla(${b.hue} 90% 60% / ${back ? 0.07 : 0.11})`;
+      ctx.fillStyle = cover ? `hsla(205 90% 60% / ${back ? 0.03 : 0.05})` : `hsla(${b.hue} 90% 60% / ${back ? 0.07 : 0.11})`;
       ctx.fillRect(b.x, b.top, b.w, Math.min(150, base - b.top));
       ctx.strokeStyle = 'rgba(6,0,28,.4)'; ctx.lineWidth = 2;
       for (const fx of [1 / 3, 2 / 3]) {
@@ -230,7 +230,7 @@ export function drawCity(ctx, city, t, cover = false) {
       ctx.fillStyle = 'rgba(2,0,18,.38)'; // cornice shadow
       ctx.fillRect(b.x, b.top + 5, b.w, 9);
       // Roof slab: top face catching sky light, offset toward viewer.
-      ctx.fillStyle = cover ? 'rgba(90,180,255,.34)' : back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
+      ctx.fillStyle = cover ? 'rgba(90,180,255,.18)' : back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
       ctx.beginPath();
       ctx.moveTo(b.x - 2, b.top); ctx.lineTo(b.x + 7, b.top - 9);
       ctx.lineTo(b.x + b.w + 2, b.top - 9); ctx.lineTo(b.x + b.w + 2, b.top);
@@ -238,11 +238,11 @@ export function drawCity(ctx, city, t, cover = false) {
       // Base contact shadow + faint neon reflection on the street.
       ctx.fillStyle = 'rgba(2,0,16,.55)';
       ctx.fillRect(b.x - 3, base - 4, b.w + 6, 8);
-      ctx.fillStyle = `hsla(${b.hue} 100% 65% / ${back ? 0.10 : 0.20})`;
+      ctx.fillStyle = `hsla(${b.hue} 100% 65% / ${cover ? 0.05 : back ? 0.10 : 0.20})`;
       ctx.fillRect(b.x + 4, base + 4, b.w - 8, 10);
       // Neon roof edge — the readable silhouette line at thumbnail size.
-      ctx.fillStyle = `hsl(${b.hue} 100% ${back ? 62 : 72}%)`;
-      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = back ? 6 : 14;
+      ctx.fillStyle = cover ? `hsla(${b.hue} 85% 58% / .42)` : `hsl(${b.hue} 100% ${back ? 62 : 72}%)`; // polish80 cover scatter dimmed
+      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = cover ? 4 : back ? 6 : 14;
       ctx.fillRect(b.x - 1, b.top - 3, b.w + 2, back ? 3 : 5);
       ctx.shadowBlur = 0;
       // Painted neon sign strip down some front facades (no text — a
@@ -250,8 +250,8 @@ export function drawCity(ctx, city, t, cover = false) {
       // level: the front row reads as a lived-in arcade street.
       if ((!back && b.seed % 2 === 0) || (back && b.seed % 5 === 0)) { // polish17: more blade signs
         const sx = b.x + b.w - 13;
-        ctx.fillStyle = `hsla(${b.hue} 100% 68% / .9)`;
-        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;
+        ctx.fillStyle = `hsla(${b.hue} 100% 68% / ${cover ? 0.36 : 0.9})`;
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = cover ? 5 : 14;
         ctx.fillRect(sx, b.top + 16, 7, Math.min(96, base - b.top - 40));
         ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(4,0,22,.8)';
         for (let sg = 0; sg < 5; sg++) ctx.fillRect(sx, b.top + 30 + sg * 18, 7, 3);
@@ -259,7 +259,7 @@ export function drawCity(ctx, city, t, cover = false) {
       if (!back) {
         const awn = ctx.createLinearGradient(0, base - 34, 0, base);
         awn.addColorStop(0, `hsla(${b.hue} 100% 65% / 0)`);
-        awn.addColorStop(1, `hsla(${b.hue} 100% 65% / .22)`);
+        awn.addColorStop(1, `hsla(${b.hue} 100% 65% / ${cover ? 0.08 : 0.22})`);
         ctx.fillStyle = awn; ctx.fillRect(b.x + 3, base - 34, b.w - 6, 34);
       }
       if (b.antenna) {
@@ -268,7 +268,7 @@ export function drawCity(ctx, city, t, cover = false) {
         ctx.fillStyle = (Math.sin(t * 3 + b.seed) > 0) ? '#ff4d6d' : '#7a1f33';
         ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.top - 29, 3.5, 0, 7); ctx.fill();
       }
-      windows(ctx, b, t, back);
+      windows(ctx, b, t, back, cover);
       if (b.patched) {
         // Repair plates (polish13): mint-green steel plates bolted over
         // the old crack + a green roof line, so a patched building is
