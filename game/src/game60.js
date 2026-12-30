@@ -1085,17 +1085,17 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, SINGLE-LINE (polish101, gate117:
-    // binding losing sentence on kiencx/lufiaq/kiarash was cover
-    // text density — "text wall"/"competing text lines"; the one
-    // text block never yet removed on this base is pill line-2
-    // "6 WAVES · 3 TOYS · BOSS HP 3", deleted here; depth evidence
-    // survives in thumbs WAVE 5->6 OF 6 / MOTHER COMET HP 1 OF 3 /
-    // PERFECT +5,000). Pill height shrinks 78->44 top-anchored so
-    // line-1 + house icon keep exact size/position; freed band
-    // y590-624 stays empty skyline, no new element. Named risk
-    // (gate106 p89): line-2 was priced 26/28 + 25/28 in gate117
-    // field verdicts — deletion may rotate caizhao/field down.
+    // Stakes pill bottom-right, SINGLE-LINE (polish102, gate118:
+    // p101 single-line pill won binding ALL-PASS 0.750/0.70/4 but
+    // brew90 floor 0.35 both-loss breach + h2h omission read named
+    // the deleted depth tokens). Depth compressed back into the
+    // ONE h44 pill line, no second line: briefed full text
+    // "EVERY MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3"
+    // only fits at 15-16px (p101 line-1 was 26px) and read muddy/
+    // illegible at 384 in eye rounds, so the task's shorter
+    // variant ships instead: "1 MISS = 1 OF 24 ROOFS" + depth
+    // tokens at 22px spacing 0, house icon kept, same pill
+    // position/size. "3 TOYS" dropped (least-priced token).
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
     this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
@@ -1105,7 +1105,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 726, 570, 38, 538, '#ffffff', 'center', 1);
+    this.fitText(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 22, 538, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
