@@ -704,13 +704,10 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      // polish87 (gate103): cover field-luminance lift outside the halo
-      // only — caizhao second-shown loss was darker/text-heavier vs
-      // brighter YOINK!; sky carries the lift (darkest behind title,
-      // brightest horizon band), same cool navy hue, no sunset wash,
-      // halo stops/focal/text geometry exact p86.
-      sky.addColorStop(0, '#0c285c'); sky.addColorStop(0.42, '#1b54b0');
-      sky.addColorStop(0.74, '#2876d4'); sky.addColorStop(0.92, '#205ca8'); sky.addColorStop(1, '#164684');
+      // polish80: dark navy contrast field (gate96 lighter/busier cover
+      // fault); same cool hue family, warm bottom stops removed
+      sky.addColorStop(0, '#050f33'); sky.addColorStop(0.42, '#0a2560');
+      sky.addColorStop(0.74, '#0e3a7d'); sky.addColorStop(0.92, '#0a2a5e'); sky.addColorStop(1, '#071c46');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -748,17 +745,17 @@ export class HeadbuttComet60 {
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(28,66,134,.74)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(5,16,48,.80)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
         if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.38 : 0.4})` : `rgba(150,248,255,${cover ? 0.32 : 0.34})`;
+        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.30 : 0.4})` : `rgba(150,248,255,${cover ? 0.24 : 0.34})`;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(18,50,118,.12)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(2,9,36,.36)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -786,8 +783,8 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(10,40,104,.12)'); wash.addColorStop(0.55, 'rgba(10,42,110,.26)');
-      wash.addColorStop(1, 'rgba(8,32,86,.28)'); // polish87 field lift: value plane lightened
+      wash.addColorStop(0, 'rgba(2,10,40,.30)'); wash.addColorStop(0.55, 'rgba(2,13,46,.56)');
+      wash.addColorStop(1, 'rgba(1,5,28,.58)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
       stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
@@ -879,7 +876,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 2 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish86 gloss 1->2 face rim/gloss lift, cover only
+      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 3 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish86 gloss 1->2, polish88 gloss 2->3 face saturation lift, cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -892,7 +889,7 @@ export class HeadbuttComet60 {
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 2 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2 face rim/gloss lift
+      c.gloss = cover ? 3 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3 face saturation/contrast lift (gate104)
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
