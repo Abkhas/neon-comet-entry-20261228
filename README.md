@@ -29,9 +29,13 @@ numbers — **TIME LEFT 19 SEC**, **SCORE 96,400**, **ROOFS 22 OF
 24** (gold house icons by the label: one house = one roof) and
 **WAVE 5 OF 6**, all in one labelled top strip (numerals enlarged) so the frame below
 belongs to the sprites: the giant full-body cat crouched centre-left
-facing one giant faced hazard comet centre-right (red hazard ring,
-dotted trajectory to the roof impact point, angry eyes and fangs on
-every comet; wave-5 ROOF RAIN comets spawn giant), and ONE dominant
+in a thick gold charge ring facing one giant faced hazard comet
+centre-right diving on a fat white dotted trajectory into a big
+cracked-roof house drawn at the impact point — split roof halves,
+glowing crack, debris, red target ring (the live telegraph for
+which roof a miss will smash; red hazard ring, angry eyes and
+fangs on every comet; wave-5 ROOF RAIN comets spawn giant), and
+ONE dominant
 prompt — the enlarged labelled charge meter as you hold: **RELEASE IN GOLD!** over
 cyan / **PERFECT**-gold / overcharge-red zones (PERFECT enlarged
 inside the gold segment) with a needle at your live charge, above

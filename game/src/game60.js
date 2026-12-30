@@ -119,15 +119,18 @@ export class HeadbuttComet60 {
       this.mode = 'playing'; this.elapsed = 41; this.lastWave = 5;
       this.score = 96400; this.bank = 96; this.combo = 14; this.bestCombo = 14;
       this.perfects = 11; this.bounces = 26; this.misses = 2; this.shardsGot = 58;
-      for (const sx of [150, 830]) smashNearest(this.city, sx); // 22 of 24
-      this.catX = 368; this.catY = ROOF_Y - 150; this.grounded = true; this.facing = 1;
+      for (const sx of [150, 950]) smashNearest(this.city, sx); // 22 of 24
+      this.catX = 330; this.catY = ROOF_Y - 150; this.grounded = true; this.facing = 1;
       this.charge = 0.72; this.launchZone = null; // needle in gold, clear of PERFECT
-      // polish72 (gate88): ONE giant faced hazard centre-right, cat
-      // large centre-left facing it (wave 5 ROOF RAIN hazard class;
-      // the wave's second comet is respawning) — sprites first, the
-      // charge meter is the only prompt, no SHATTER/+2,500/MISS stack
+      // polish75 (gate91): play-tile concreteness — the hazard is
+      // bigger (r102 -> r112) and dives diagonally so its dotted
+      // trajectory is visible in open sky and terminates on the
+      // big cracked-roof house drawn at the impact point (gate91:
+      // "more abstract… roof mechanic only tiny icons", "implicit
+      // roof-damage hazard"). Cat shifted left so head/meter clear
+      // the house; meter is still the only prompt, no new text.
       this.comets = [
-        { x: 775, y: 300, vx: -82, vy: 470, r: 102, hazard: true, touchCd: 0 }];
+        { x: 792, y: 238, vx: -262, vy: 362, r: 112, hazard: true, touchCd: 0 }];
       this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
@@ -514,6 +517,79 @@ export class HeadbuttComet60 {
     }
     return out;
   }
+  drawImpactRoof(ctx, ix, t) {
+    // polish75 (gate91 concreteness): the roof this comet will
+    // smash, drawn BIG in-world at the trajectory's impact point —
+    // a house silhouette on the parapet with its roof already
+    // split in two tilted halves, one thick glowing crack down
+    // the face, debris chunks and a red target ellipse. This is
+    // the live telegraph for the lowest threatened comet (which
+    // roof is at stake), not staged decoration: no text, the
+    // consequence is the picture. Sized for the 384 squash:
+    // 240x150 source, crack 14px, debris >=24px.
+    const base = ROOF_Y + 4, w = 248, h = 176;
+    const x0 = Math.max(8, Math.min(W - w - 8, ix - w / 2)), cx = x0 + w / 2;
+    const top = base - h;
+    // red target ellipse on the roof plane
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    ctx.setLineDash([34, 20]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.ellipse(cx, base + 10, 138, 24, 0, 0, 7); ctx.stroke();
+    ctx.setLineDash([]); ctx.shadowBlur = 0;
+    // ember glow pooled at the base
+    const ember = ctx.createRadialGradient(cx, base, 6, cx, base, 170);
+    ember.addColorStop(0, 'rgba(255,110,60,.55)'); ember.addColorStop(1, 'rgba(255,110,60,0)');
+    ctx.fillStyle = ember; ctx.fillRect(cx - 170, base - 60, 340, 70);
+    // house body: dark facade, lit windows, thick ink outline
+    const body = ctx.createLinearGradient(x0, top, x0 + w, base);
+    body.addColorStop(0, '#6a34c0'); body.addColorStop(1, '#2a1470');
+    ctx.fillStyle = body; ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 7;
+    ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.roundRect(x0 + 26, top + 62, w - 52, h - 62, 8); ctx.fill(); ctx.stroke();
+    for (const [wx, wy, lit] of [[-72, 84, 1], [-30, 84, 0], [34, 84, 1], [72, 84, 1],
+      [-72, 118, 1], [40, 118, 0], [74, 118, 1]]) {
+      ctx.fillStyle = lit ? 'rgba(255,224,110,.95)' : 'rgba(90,80,140,.55)';
+      ctx.fillRect(cx + wx - 13, top + wy + 18, 26, 30);
+    }
+    // door, split by the crack line
+    ctx.fillStyle = 'rgba(4,0,24,.9)';
+    ctx.fillRect(cx - 17, base - 46, 34, 46);
+    // split roof: two tilted slabs parted at the ridge, jagged
+    // broken edges facing the gap the comet is diving into
+    for (const sd of [-1, 1]) {
+      ctx.save(); ctx.translate(cx, top + 58); ctx.rotate(sd * 0.16);
+      ctx.fillStyle = sd < 0 ? '#8a2a6e' : '#a8325e';
+      ctx.strokeStyle = 'rgba(4,0,24,.95)'; ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(sd * 8, -52);            // broken ridge end
+      ctx.lineTo(sd * 128, 16);           // eave
+      ctx.lineTo(sd * 118, 34);
+      ctx.lineTo(sd * 26, -14);           // underside back to gap
+      ctx.lineTo(sd * 14, -30);           // jagged tooth
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,214,130,.8)'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(sd * 12, -48); ctx.lineTo(sd * 122, 14); ctx.stroke();
+      ctx.restore();
+    }
+    // one thick glowing crack: ridge gap -> door, zigzag
+    ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.lineJoin = 'round'; ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 20;
+    ctx.beginPath();
+    ctx.moveTo(cx, top + 14);
+    ctx.lineTo(cx - 26, top + 56); ctx.lineTo(cx + 20, top + 88);
+    ctx.lineTo(cx - 14, top + 118); ctx.lineTo(cx + 4, base - 40);
+    ctx.stroke(); ctx.shadowBlur = 0;
+    // debris chunks frozen off the broken ridge (>=24px source)
+    for (const [dx, dy, s, rot, col] of [[-96, 6, 30, 0.5, '#8a5ae0'],
+      [88, -6, 26, -0.4, '#ffb02a'], [-52, -26, 24, 0.9, '#a8325e'],
+      [58, 22, 24, 0.3, '#8a5ae0']]) {
+      ctx.save(); ctx.translate(cx + dx, top + dy); ctx.rotate(rot + Math.sin(t * 2 + dx) * 0.04);
+      ctx.fillStyle = col; ctx.strokeStyle = 'rgba(4,0,24,.9)'; ctx.lineWidth = 5;
+      ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 10;
+      ctx.fillRect(-s / 2, -s / 3, s, s * 0.66); ctx.strokeRect(-s / 2, -s / 3, s, s * 0.66);
+      ctx.restore();
+    }
+    ctx.shadowBlur = 0;
+  }
   drawRoofPlane(ctx, t, cover = false) {
     // Foreground rooftop plane (nearest depth layer): perspective
     // surface with tile seams, neon parapet edge, puddle reflections,
@@ -663,6 +739,12 @@ export class HeadbuttComet60 {
     }
     // --- foreground rooftop plane ---
     this.drawRoofPlane(ctx, t, cover);
+    if (this.mode === 'playing' || this.mode === 'paused') {
+      // polish75: cracked-roof consequence at the lowest
+      // threatened comet's impact point (trajectory terminus)
+      const th = this.threatened().sort((a, b) => b.comet.y - a.comet.y)[0];
+      if (th) this.drawImpactRoof(ctx, th.impactX, t);
+    }
     // polish73 (gate89): roof-smash house DROPPED — it sat hidden
     // behind the stakes pill (supporting detail, not a first-screen
     // read) and its slabs/debris read as clutter; stakes pill + play

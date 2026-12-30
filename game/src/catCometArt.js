@@ -481,30 +481,6 @@ export function drawComet(ctx, c, t) {
     }
     ctx.shadowBlur = 0;
   }
-  if (!c.noArc && c.vy > 0) {
-    ctx.lineCap = 'round';
-    let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy;
-    for (const [wdt, col] of [[12, 'rgba(20,2,24,.72)'], [7, 'rgba(255,255,255,.98)']]) {
-      ctx.setLineDash([2, 20]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
-      ctx.beginPath();
-      for (let i = 0; i <= 16; i++) {
-        const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 230 * dt * dt;
-        if (py > (c.arcFloor ?? ROOF_Y) || px < 8 || px > 1016) break;
-        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        ex = px; ey = py; pvx = c.vx; pvy = c.vy + 460 * dt;
-      }
-      ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
-    }
-    const aa = Math.atan2(pvy, pvx);
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK2; ctx.lineWidth = 5; ctx.lineJoin = 'round';
-    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.moveTo(ex + Math.cos(aa) * 24, ey + Math.sin(aa) * 24);
-    ctx.lineTo(ex + Math.cos(aa + 2.5) * 17, ey + Math.sin(aa + 2.5) * 17);
-    ctx.lineTo(ex + Math.cos(aa - 2.5) * 17, ey + Math.sin(aa - 2.5) * 17);
-    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-  }
   const ang = Math.atan2(c.vy, c.vx), fs = c.r / 42;
   for (let i = 0; i < 5; i++) {
     const d = (26 + i * 17 + Math.sin(t * 22 + i * 2) * 5) * fs;
@@ -575,10 +551,40 @@ export function drawComet(ctx, c, t) {
     const rr = c.r + 20;
     ctx.strokeStyle = 'rgba(255,47,109,.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(c.x, c.y, rr + 16, 0, 7); ctx.stroke();
-    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 14;
-    ctx.setLineDash([22, 13]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 18;
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 16;
+    ctx.setLineDash([32, 17]); // polish75: fewer, longer dashes
+    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 18;
     ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
     ctx.setLineDash([]); ctx.shadowBlur = 0;
+  }
+  // polish75 (gate91): trajectory drawn LAST, over halo/flames,
+  // so the dotted path to the cracked roof reads at tile scale
+  if (!c.noArc && c.vy > 0) {
+    ctx.lineCap = 'round';
+    let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy, started = false;
+    // polish75 (gate91): dots fattened (dia ~20px source) so the
+    // trajectory survives the 384 squash to the cracked roof
+    for (const [wdt, col] of [[19, 'rgba(20,2,24,.82)'], [13, 'rgba(255,255,255,.98)']]) {
+      ctx.setLineDash([3, 30]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
+      ctx.beginPath(); started = false;
+      for (let i = 0; i <= 16; i++) {
+        const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 230 * dt * dt;
+        if (py > (c.arcFloor ?? ROOF_Y) || px < 8 || px > 1016) break;
+        if (Math.hypot(px - c.x, py - c.y) < c.r + 16) continue; // polish75: dots start clear of the body
+        started ? ctx.lineTo(px, py) : ctx.moveTo(px, py); started = true;
+        ex = px; ey = py; pvx = c.vx; pvy = c.vy + 460 * dt;
+      }
+      ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+    }
+    const aa = Math.atan2(pvy, pvx);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK2; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(ex + Math.cos(aa) * 32, ey + Math.sin(aa) * 32);
+    ctx.lineTo(ex + Math.cos(aa + 2.5) * 23, ey + Math.sin(aa + 2.5) * 23);
+    ctx.lineTo(ex + Math.cos(aa - 2.5) * 23, ey + Math.sin(aa - 2.5) * 23);
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
   }
   ctx.restore();
 }
@@ -607,31 +613,31 @@ export function drawChargeRing(ctx, x, y, r, charge, t) {
   const a0 = -Math.PI * 0.78, sweep = Math.PI * 1.56;
   const zones = [[0, 0.42, '#37c8e8'], [0.42, 0.75, '#ffd76a'], [0.75, 1, '#ff2f6d']];
   ctx.save(); ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(3,0,18,.72)'; ctx.lineWidth = 27;
+  ctx.strokeStyle = 'rgba(3,0,18,.78)'; ctx.lineWidth = 35; // polish75: charge state obvious at tile scale
   ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + sweep); ctx.stroke();
   for (const [lo, hi, col] of zones) {
-    ctx.strokeStyle = col; ctx.globalAlpha = 0.42; ctx.lineWidth = 19;
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.42; ctx.lineWidth = 26;
     ctx.beginPath(); ctx.arc(x, y, r, a0 + sweep * lo, a0 + sweep * hi); ctx.stroke();
   }
   ctx.globalAlpha = 1;
   const zone = charge > 0.75 ? 'over' : charge >= 0.42 ? 'perfect' : 'weak';
   const fillCol = zone === 'over' ? '#ff2f6d' : zone === 'perfect' ? '#ffe45e' : '#4df7ff';
-  ctx.strokeStyle = fillCol; ctx.lineWidth = 19;
+  ctx.strokeStyle = fillCol; ctx.lineWidth = 26;
   ctx.shadowColor = fillCol; ctx.shadowBlur = zone === 'weak' ? 10 : 24;
   ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + sweep * Math.max(0.012, charge)); ctx.stroke();
   ctx.shadowBlur = 0;
   // zone-boundary ticks
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7;
   for (const f of [0.42, 0.75]) {
     const a = a0 + sweep * f;
     ctx.beginPath();
-    ctx.moveTo(x + Math.cos(a) * (r - 16), y + Math.sin(a) * (r - 16));
-    ctx.lineTo(x + Math.cos(a) * (r + 16), y + Math.sin(a) * (r + 16)); ctx.stroke();
+    ctx.moveTo(x + Math.cos(a) * (r - 21), y + Math.sin(a) * (r - 21));
+    ctx.lineTo(x + Math.cos(a) * (r + 21), y + Math.sin(a) * (r + 21)); ctx.stroke();
   }
   // needle head
   const na = a0 + sweep * charge;
   ctx.fillStyle = '#ffffff'; ctx.shadowColor = fillCol; ctx.shadowBlur = 18;
-  ctx.beginPath(); ctx.arc(x + Math.cos(na) * r, y + Math.sin(na) * r, zone === 'perfect' ? 15 + Math.sin(t * 10) * 2 : 12, 0, 7);
+  ctx.beginPath(); ctx.arc(x + Math.cos(na) * r, y + Math.sin(na) * r, zone === 'perfect' ? 20 + Math.sin(t * 10) * 2 : 16, 0, 7);
   ctx.fill(); ctx.shadowBlur = 0;
   ctx.restore();
   return zone;
