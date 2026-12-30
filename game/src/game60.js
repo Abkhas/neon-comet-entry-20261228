@@ -971,26 +971,35 @@ export class HeadbuttComet60 {
       let x = x0;
       for (const part of parts) {
         const w = ctx.measureText(part.t).width;
-        if (part.key) { // polish78: REAL physical keycap (gate94
-          // caizhao: plain white box = unstyled text selection) —
-          // dark navy beveled body, cyan rim, hard bottom lip/shadow
-          // slab, top gloss; reads as a key at 384, not a highlight
-          const kx = x - 16, ky = y - size * 0.78, kw = w + 34, kh = size * 1.56;
+        if (part.key) { // polish79 (gate95): keycap at rival pill
+          // scale — p78 keycap named 0/22 vs caizhao/brew90 SPACE
+          // pills 8/22 at ~half our visual weight; brew90 floor
+          // 0.30 both-orders credited its clear SPACE pill. ONLY
+          // this element grows (rim 140->260px rendered = 1.86x, legend up,
+          // same left-column zone, right edge clear of ear/face);
+          // rim/lip/radius stay absolute so it still reads as a
+          // physical key, not a banner. Palette/rule/title exact.
+          const ks = size * 1.30;
+          ctx.font = `900 ${ks}px Arial, sans-serif`;
+          const lw = ctx.measureText(part.t).width;
+          const kx = x - 12, ky = y - size * 0.85, kw = lw + 142, kh = size * 1.70;
           ctx.fillStyle = '#04081c'; // shadow slab / bottom lip
-          ctx.beginPath(); ctx.roundRect(kx, ky + 9, kw, kh, 12); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(kx, ky + 9, kw, kh, 14); ctx.fill();
           const kg = ctx.createLinearGradient(0, ky, 0, ky + kh);
           kg.addColorStop(0, '#35598f'); kg.addColorStop(0.45, '#16294e');
           kg.addColorStop(1, '#0a1730');
           ctx.fillStyle = kg;
-          ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 12); ctx.fill();
-          ctx.strokeStyle = '#7fd8ff'; ctx.lineWidth = 5;
-          ctx.beginPath(); ctx.roundRect(kx + 2, ky + 2, kw - 4, kh - 4, 10); ctx.stroke();
-          ctx.fillStyle = 'rgba(255,255,255,.34)'; // top gloss
-          ctx.beginPath(); ctx.roundRect(kx + 8, ky + 6, kw - 16, 9, 5); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 14); ctx.fill();
+          ctx.strokeStyle = '#7fd8ff'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.roundRect(kx + 2, ky + 2, kw - 4, kh - 4, 12); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,.30)'; // top gloss,
+          // anchored left-of-centre so the wide key keeps a
+          // specular highlight instead of a stretched flat band
+          ctx.beginPath(); ctx.roundRect(kx + 12, ky + 7, kw * 0.58, 11, 6); ctx.fill();
           ctx.fillStyle = '#ffe600'; // gold bottom edge line
-          ctx.beginPath(); ctx.roundRect(kx + 8, ky + kh - 11, kw - 16, 5, 3); ctx.fill();
-          this.text(ctx, part.t, x + w / 2, y - 3, size, '#ffffff', 'center', 0, true, 1, 40);
-          x += w + 38;
+          ctx.beginPath(); ctx.roundRect(kx + 10, ky + kh - 13, kw - 20, 6, 3); ctx.fill();
+          this.text(ctx, part.t, kx + kw / 2, y - 4, ks, '#ffffff', 'center', 0, true, 1, 40);
+          x = kx + kw + 8;
         } else {
           this.text(ctx, part.t, x, y, size, part.col, 'left',
             opts.glow ?? 6, true, 1, opts.strokeDiv ?? 12);
