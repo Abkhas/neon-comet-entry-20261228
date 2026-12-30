@@ -809,16 +809,16 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.translate(710, 407); ctx.rotate(-0.10); ctx.scale(326, 250); // polish94 halo follows focal pair 0.96x
       ctx.globalCompositeOperation = 'screen';
       const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      halo.addColorStop(0, 'rgba(255,217,172,.61)'); // polish95 focal halo heat +10% rel, geometry/band unchanged
-      halo.addColorStop(0.18, 'rgba(255,168,92,.48)');
-      halo.addColorStop(0.42, 'rgba(240,106,44,.29)');
-      halo.addColorStop(0.68, 'rgba(160,54,32,.11)');
+      halo.addColorStop(0, 'rgba(255,217,172,.55)');
+      halo.addColorStop(0.18, 'rgba(255,168,92,.44)');
+      halo.addColorStop(0.42, 'rgba(240,106,44,.26)');
+      halo.addColorStop(0.68, 'rgba(160,54,32,.10)');
       halo.addColorStop(1, 'rgba(160,54,32,0)');
       ctx.fillStyle = halo;
       ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
       ctx.restore();
       const key = ctx.createRadialGradient(835, 381, 19, 835, 381, 442); // polish94: key follows half-dose shrunk comet
-      key.addColorStop(0, 'rgba(255,205,80,.55)'); key.addColorStop(0.45, 'rgba(255,110,40,.20)'); // polish95 key heat +10% rel
+      key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -886,7 +886,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 481, y: 517, scale: 1.082, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 5 }); // polish94 geometry 0.96x +8/+12; polish95 gloss 5 focal heat cover only
+      drawLeapCat(ctx, { x: 481, y: 517, scale: 1.082, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 4 }); // polish94 half-dose focal shrink 0.96x anchored bottom-right +8/+12 (was 452,504 scale 1.127); gloss 4 cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -895,11 +895,11 @@ export class HeadbuttComet60 {
         pose: this.pose(), t, facing: this.facing });
     }
     // --- burst at the impact ---
-    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big, this.burst.scale || 1, cover ? 1 : 0); // polish95 burst core hotter cover only
+    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big, this.burst.scale || 1);
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 5 : 0; // polish95 gloss 5 focal heat cover only // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3; polish91 gloss 3->4 face gloss/saturation lift (gate107)
+      c.gloss = cover ? 4 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3; polish91 gloss 3->4 face gloss/saturation lift (gate107)
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
@@ -1080,6 +1080,22 @@ export class HeadbuttComet60 {
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
     // gold, SPACE as a filled keycap. Two short left-column lines,
     // clear of the face/ears; no third verb competing with PLAY.
+    // polish96 (gate112): instruction-block legibility lift ONLY.
+    // Soft local dark pool behind the HOLD SPACE / RELEASE GOLD,
+    // SAVE ROOFS block only (gate112 caizhao 'instruction is
+    // smaller', kiarash 'instruction box on clean dark space
+    // reads instantly'): feathered ellipse centre (238,290)
+    // rx262 ry70, alpha .15 -> 0 at rim, bleeding off the left
+    // edge, zero before the cat hair (x500 at centre height) —
+    // no plate/box edge (p69 lesson), title/pill/focal untouched.
+    ctx.save(); ctx.translate(238, 290); ctx.scale(262 / 70, 1);
+    const pool = ctx.createRadialGradient(0, 0, 8, 0, 0, 70);
+    pool.addColorStop(0, 'rgba(3,0,20,.15)');
+    pool.addColorStop(0.55, 'rgba(3,0,20,.11)');
+    pool.addColorStop(0.82, 'rgba(3,0,20,.05)');
+    pool.addColorStop(1, 'rgba(3,0,20,0)');
+    ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, 70, 0, 7); ctx.fill();
+    ctx.restore();
     const segLine = (parts, x0, y, size, opts = {}) => {
       ctx.font = `900 ${size}px Arial, sans-serif`; ctx.textBaseline = 'middle';
       let x = x0;
@@ -1116,15 +1132,19 @@ export class HeadbuttComet60 {
     // Condensed 0.80x at full 40px height (gate84 lufiaq: GOLD
     // collided with the cat's ear): the block now ends clear of
     // the ear art on the hard scrim, height/read size unchanged.
+    // polish96: instruction type +11% height (HOLD SPACE
+    // 45->50.0px at the same 0.76 condense, keycap top anchored;
+    // RELEASE GOLD, SAVE ROOFS 38->42.2px with condense tightened
+    // 0.76->0.685 so the line's right edge stays at the p94
+    // x~477, clear of the cat hair — height lift, zero width growth
+    // into the focal face; centres +4/+6 restore gaps.
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 45);
-    // polish78 (gate94 isolate): ONLY the rule line ported from p77
-    // onto p76 exact palette (h2h p76 0.70 both-orders credited it;
-    // sunset rejected busy 10/22) — weight fixed vs brew90 "muddy":
-    // 38px (up from 37), no glow blur, thick ink outline (div 7)
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 264, 50.0);
+    ctx.restore();
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.685, 1); ctx.translate(-36, 0);
     segLine([{ t: 'RELEASE ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' },
       { t: ', SAVE ', col: '#ffffff' }, { t: 'ROOFS', col: '#ff6b85' }],
-      36, 314, 38, { glow: 0, strokeDiv: 7 });
+      36, 320, 42.2, { glow: 0, strokeDiv: 7 });
     ctx.restore();
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
