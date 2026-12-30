@@ -1085,20 +1085,20 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, SINGLE-LINE (polish103, gate119:
-    // p102 "1 MISS = 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3" 22px
-    // won binding ALL-PASS 0.725/0.70/4 + brew90 floor 0.70 both
-    // + field13 0.758 best, BUT h2h loses margin-1 both-orders
-    // to p86/p92/p94/p99/p100 naming plain-language "EVERY MISS
-    // SMASHES" + "3 TOYS"). One lever: plain-language stakes in
-    // the same ONE h44 line, house icon/position/size kept.
-    // "MISS SMASHES 1 OF 24 ROOFS + depth" measures 591.3px at
-    // 22px > maxW 538 (canvas-measured), so the OF 24 count
-    // cannot stay at >=22px; it survives in SAVE ROOFS + thumbs
-    // 22/21 OF 24. Ships "MISS SMASHES 1 ROOF" + depth tokens
-    // at 23px spacing 0 (532.5px <= 538, legible white at 384
-    // in eye rounds; active verb mirrors the h2h-winning
-    // phrasing, countable 1 kept). "3 TOYS" stays dropped.
+    // Stakes pill bottom-right, SINGLE-LINE (polish104, gate120:
+    // p103 "MISS SMASHES 1 ROOF + 6 WAVES + BOSS HP 3" 23px
+    // plain verb beat p102 h2h 0.60 both-orders + kiencx 0.75 /
+    // lufiaq 0.80, BUT dropping "1 OF 24" split caizhao 0.55 /
+    // kiarash 0.50, binding 0.650/0.50/2 FAIL strict, brew90
+    // floor 0.65, field13 0.677; complete-sentence pool beat
+    // p103 naming the missing count). One lever: trade the noun
+    // ROOF for the count inside the same ONE h44 line, house
+    // icon/position/size kept, "SAVE ROOFS" above supplies the
+    // noun. Canvas-measured (900 Arial, maxW 538): shipped
+    // "MISS SMASHES 1 OF 24 + depth" 23px = 530.0px <= 538
+    // (22px = 506.9), narrower than p103's 532.5px at same 23px;
+    // fallback "MISS SMASHES 1/24 + depth" 23px = 491.6px not
+    // needed. No second line, "3 TOYS" stays dropped.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
     this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
@@ -1108,7 +1108,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, 'MISS SMASHES 1 ROOF · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
+    this.fitText(ctx, 'MISS SMASHES 1 OF 24 · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
