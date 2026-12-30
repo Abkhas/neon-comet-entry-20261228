@@ -62,9 +62,11 @@ over a feathered value pocket (no UI plate — the instruction is
 colour-coded in the scene: cyan HOLD, SPACE keycap, gold GOLD), warm comet key-light and teal rim, dimmed parallax
 skyline with haze, aurora ribbons clear of the title, giant faced
 cracking boss clear of the title with a visible gap; the cover is
-decluttered single-focal — title and HOLD SPACE / RELEASE IN GOLD
+decluttered single-focal and loud — the cat and crowned boss are
+enlarged inside the clean layout with the skyline darkened behind
+them, title and HOLD SPACE / RELEASE IN GOLD
 instruction sit in open sky clear of the cat's head and ears, no
-scattered sparkles, three impact streaks and one burst at the
+scattered sparkles, three impact streaks and one big burst at the
 headbutt contact — and carries four blocks only: title,
 instruction, ▶ PLAY 60s pill, and the red stakes banner in one
 thinned bottom band with its

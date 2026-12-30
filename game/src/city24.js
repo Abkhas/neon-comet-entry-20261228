@@ -186,8 +186,8 @@ export function drawCity(ctx, city, t, cover = false) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (cover && back) { g.addColorStop(0, '#2a55a8'); g.addColorStop(0.55, '#1a3a7c'); g.addColorStop(1, '#0e2450'); }
-      else if (cover) { g.addColorStop(0, '#3a6fd0'); g.addColorStop(0.55, '#24509c'); g.addColorStop(1, '#122c60'); }
+      if (cover && back) { g.addColorStop(0, '#1e4390'); g.addColorStop(0.55, '#122c66'); g.addColorStop(1, '#0a1a42'); }
+      else if (cover) { g.addColorStop(0, '#2a58b4'); g.addColorStop(0.55, '#1a3e82'); g.addColorStop(1, '#0e224e'); }
       else if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
       else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
@@ -230,7 +230,7 @@ export function drawCity(ctx, city, t, cover = false) {
       ctx.fillStyle = 'rgba(2,0,18,.38)'; // cornice shadow
       ctx.fillRect(b.x, b.top + 5, b.w, 9);
       // Roof slab: top face catching sky light, offset toward viewer.
-      ctx.fillStyle = cover ? 'rgba(90,180,255,.45)' : back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
+      ctx.fillStyle = cover ? 'rgba(90,180,255,.34)' : back ? 'rgba(120,95,220,.5)' : 'rgba(165,125,255,.62)';
       ctx.beginPath();
       ctx.moveTo(b.x - 2, b.top); ctx.lineTo(b.x + 7, b.top - 9);
       ctx.lineTo(b.x + b.w + 2, b.top - 9); ctx.lineTo(b.x + b.w + 2, b.top);

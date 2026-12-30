@@ -44,11 +44,11 @@ export class HeadbuttComet60 {
     this.slowUntil = -1; this.lastWave = 1;
     // Cover attract pose: full-body cat mid-leap off the foreground
     // rooftop, forehead meeting the giant cracking MOTHER COMET.
-    this.comets = [{ x: 840, y: 382, vx: -260, vy: 190, r: 124, boss: true,
+    this.comets = [{ x: 842, y: 384, vx: -260, vy: 190, r: 139, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 684, y: 382, until: 1e9, big: false, scale: 0.82 };
+    this.burst = { x: 702, y: 386, until: 1e9, big: true, scale: 1.05 };
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -83,6 +83,12 @@ export class HeadbuttComet60 {
   // SMASHES 1 OF 24 ROOFS verbatim with depth counts 6 WAVES /
   // 3 TOYS / BOSS HP 3 enlarged inside it (real counts); the p65
   // full-width dock that sliced the cat is deleted (gate82).
+    // polish74 (gate90): loudness inside the clean layout — cat
+    // scale .87->.98 + boss r124->139 (+12%) with ear/text
+    // clearance kept, burst big scale 1.05 + longer streaks, title
+    // 122->134px condensed .84 hotter gloss, warm key/saturation
+    // up, skyline/city darkened behind the focal; declutter/HUD/
+    // end geometry otherwise exact, no new text.
     // polish73 (gate89): cover decluttered single-focal — title/
     // instruction in open sky clear of head/ears, cat shifted
     // down-right + shrunk, boss down with gap, scattered shards /
@@ -566,8 +572,8 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#0d3f8f'); sky.addColorStop(0.42, '#1769c9');
-      sky.addColorStop(0.74, '#22a9cf'); sky.addColorStop(0.92, '#d63cae'); sky.addColorStop(1, '#ff6a3d');
+      sky.addColorStop(0, '#103a9e'); sky.addColorStop(0.42, '#1663c4');
+      sky.addColorStop(0.74, '#1e9fd8'); sky.addColorStop(0.92, '#e83aa8'); sky.addColorStop(1, '#ff5a26');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -605,7 +611,7 @@ export class HeadbuttComet60 {
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(24,66,138,.50)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(14,40,100,.64)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
@@ -615,7 +621,7 @@ export class HeadbuttComet60 {
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(0,120,170,.14)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(4,20,64,.24)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -643,15 +649,15 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(2,16,52,.08)'); wash.addColorStop(0.55, 'rgba(2,20,58,.30)');
-      wash.addColorStop(1, 'rgba(1,8,38,.32)');
+      wash.addColorStop(0, 'rgba(2,14,48,.14)'); wash.addColorStop(0.55, 'rgba(2,18,54,.42)');
+      wash.addColorStop(1, 'rgba(1,6,34,.44)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
-      stage.addColorStop(0, 'rgba(0,235,255,.5)'); stage.addColorStop(0.55, 'rgba(0,170,230,.16)');
+      stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(840, 382, 20, 840, 382, 420);
-      key.addColorStop(0, 'rgba(255,210,90,.52)'); key.addColorStop(0.45, 'rgba(255,120,50,.16)');
+      const key = ctx.createRadialGradient(842, 384, 20, 842, 384, 460);
+      key.addColorStop(0, 'rgba(255,205,80,.62)'); key.addColorStop(0.45, 'rgba(255,110,40,.22)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -674,7 +680,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 430 : this.catX, shadowY, (cover ? 185 : 150) * shadowScale, (cover ? 18 : 17) * shadowScale, 0, 0, 7);
+    ctx.ellipse(cover ? 445 : this.catX, shadowY, (cover ? 208 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7);
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -695,19 +701,19 @@ export class HeadbuttComet60 {
       // speed lines streaming off the leap
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
-      for (const [ang, len, col] of [[-2.35, 98, '#ffe600'],
-        [-1.55, 86, '#ffe45e'], [2.55, 78, '#ff8a00']]) {
-        const x0 = 684 + Math.cos(ang) * 42, y0 = 382 + Math.sin(ang) * 42;
-        const x1 = 684 + Math.cos(ang) * len, y1 = 382 + Math.sin(ang) * len;
-        ctx.strokeStyle = col; ctx.lineWidth = 12;
+      for (const [ang, len, col] of [[-2.35, 130, '#ffe600'],
+        [-1.55, 92, '#ffe45e'], [2.55, 104, '#ff8a00']]) {
+        const x0 = 702 + Math.cos(ang) * 54, y0 = 386 + Math.sin(ang) * 54;
+        const x1 = 702 + Math.cos(ang) * len, y1 = 386 + Math.sin(ang) * len;
+        ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(x1, y1, 8, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x1, y1, 10, 0, 7); ctx.fill();
       }
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 468, y: 474, scale: 0.87, headScale: 1.16, pose: 'leap', t, facing: 1 });
+      drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1 });
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -827,31 +833,31 @@ export class HeadbuttComet60 {
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
     const titleLine = (str, y, top, base, shadow) => {
-      ctx.font = `900 122px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
-      ctx.lineWidth = 20; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
-      const tg = ctx.createLinearGradient(0, y - 55, 0, y + 55);
+      ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
+      const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
       tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.30, top); tg.addColorStop(0.72, base); tg.addColorStop(1, base);
-      ctx.shadowColor = base; ctx.shadowBlur = 24;
+      ctx.shadowColor = base; ctx.shadowBlur = 34;
       ctx.fillStyle = tg; ctx.fillText(str, 28, y); ctx.shadowBlur = 0;
       // hard gloss cap + dark lower bevel: letters read as glossy objects
       ctx.fillStyle = 'rgba(255,255,255,.98)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 57, 720, 35); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 40); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(10,0,40,.38)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y + 31, 720, 28); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.95)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 60, 760, 11); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.strokeText(str, 28, y);
     };
-    ctx.save(); ctx.translate(36, 0); ctx.scale(0.90, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 82, '#fff3a6', '#ff8a00', '#c2187a');
-    titleLine('THE COMET', 184, '#ffc2e8', '#ff006e', '#3a0a8a');
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
+    titleLine('HEADBUTT', 80, '#fff7c0', '#ff7a00', '#c2187a');
+    titleLine('THE COMET', 190, '#ffd0ee', '#ff0055', '#3a0a8a');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
@@ -1014,9 +1020,9 @@ export class HeadbuttComet60 {
       // 24px); white halo keeps it exact over the needle, and the
       // widened gold segment holds it without crossing a divider
       ctx.font = '900 36px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.92)';
+      ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.95)';
       ctx.strokeText('PERFECT', bx + bw * 0.585, by + bh / 2 + 1);
-      ctx.fillStyle = '#3a2400';
+      ctx.fillStyle = '#2a1800';
       ctx.fillText('PERFECT', bx + bw * 0.585, by + bh / 2 + 1);
     }
   }
