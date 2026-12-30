@@ -938,32 +938,49 @@ export class HeadbuttComet60 {
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
-    const titleLine = (str, y, top, base, shadow) => {
+    const titleLine = (str, y, top, mid, base, shadow) => {
       ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
       ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
+      // polish81 (gate97): title luminance pop ONLY — white-hot core
+      // held through the top band, saturated colour pushed to the
+      // lower third so orange/magenta identity survives at 384/192,
+      // wider base bloom + tight white bloom + fat white rim drawn
+      // BEFORE the fill (visible ring, counters stay open). Same
+      // geometry/wording/positions/sizes; cover-only (drawCoverHud).
+      ctx.save(); ctx.globalAlpha = 0.65;
+      ctx.shadowColor = base; ctx.shadowBlur = 44; ctx.fillStyle = base;
+      ctx.fillText(str, 28, y); ctx.restore();
+      ctx.save(); ctx.globalAlpha = 0.50;
+      ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff';
+      ctx.fillText(str, 28, y); ctx.restore();
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 9;
+      ctx.strokeStyle = 'rgba(255,255,255,.90)';
+      ctx.shadowColor = 'rgba(255,255,255,.90)'; ctx.shadowBlur = 10;
+      ctx.strokeText(str, 28, y); ctx.restore();
       const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
-      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.30, top); tg.addColorStop(0.72, base); tg.addColorStop(1, base);
-      ctx.shadowColor = base; ctx.shadowBlur = 34;
-      ctx.fillStyle = tg; ctx.fillText(str, 28, y); ctx.shadowBlur = 0;
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.10, '#ffffff');
+      tg.addColorStop(0.34, top); tg.addColorStop(0.60, mid);
+      tg.addColorStop(0.78, base); tg.addColorStop(1, base);
+      ctx.fillStyle = tg; ctx.fillText(str, 28, y);
       // hard gloss cap + dark lower bevel: letters read as glossy objects
       ctx.fillStyle = 'rgba(255,255,255,.98)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 40); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(10,0,40,.38)';
+      ctx.fillStyle = 'rgba(10,0,40,.28)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(255,255,255,.95)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
-      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.strokeText(str, 28, y);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 80, '#fff7c0', '#ff7a00', '#c2187a');
-    titleLine('THE COMET', 190, '#ffd0ee', '#ff0055', '#3a0a8a');
+    titleLine('HEADBUTT', 80, '#fff7c0', '#ffa81c', '#ff7a00', '#c2187a');
+    titleLine('THE COMET', 190, '#ffd0ee', '#ff5fa0', '#ff0055', '#3a0a8a');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
