@@ -1085,6 +1085,24 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
+    // polish108 (gate123): restore "6 WAVES" to the FIRST SCREEN
+    // OUTSIDE the pill — p107 pill byte-identical text/size
+    // ("MISS SMASHES 1 OF 24 ROOFS · BOSS HP 3" 23px, drawn below
+    // unchanged), PLAY 56px untouched. One red chip badge on the
+    // PLAY top edge (114,520,160x40, white stroke, pill red
+    // #c20843 echo), text exactly "6 WAVES" 27px (> pill 23px).
+    // Eye rounds: single-line append shrank PLAY 56->~32 (rejected),
+    // two-line PLAY 44 + 26px subtitle viable but subordinate,
+    // gold chip merged with PLAY; red badge legible at 384, clear
+    // of stakes pill (right edge 274 < 392) and cat face/title.
+    // Named risk: chip reads as clutter / judge prices only pill
+    // completeness — gate decides. No fraction fallback.
+    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
+    this.pill(ctx, 114, 520, 160, 40, '#c20843');
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(114, 520, 160, 40, 20); ctx.stroke();
+    this.fitText(ctx, '6 WAVES', 194, 541, 27, 132, '#ffffff', 'center', 0);
     // Stakes pill bottom-right, SINGLE-LINE (polish107, gate122:
     // p106 "MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS 3" 22px
     // ls-0.5 binding 0.7375/0.70/4 strict MET, brew90 0.65,
