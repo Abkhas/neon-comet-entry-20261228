@@ -126,8 +126,8 @@ export function drawLeapCat(ctx, o) {
   bodyPath(); ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.stroke();
   // rim lights: teal along back, warm along chest/belly front
   ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.lineWidth = gloss ? 15 : 10;
-  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = gloss ? 34 : 19;
+  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.lineWidth = gloss > 1 ? 18 : gloss ? 15 : 10; // polish83 gloss2 rim lift (cover only)
+  ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = gloss > 1 ? 46 : gloss ? 34 : 19;
   ctx.beginPath(); ctx.moveTo(-146, -6);
   ctx.bezierCurveTo(-140, -64, -70, -94, 22, -90); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,196,110,.95)';
@@ -184,7 +184,8 @@ export function drawLeapCat(ctx, o) {
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 4, hr * 0.92 - 4, 0, 0, 7); ctx.clip();
   // warm comet key-light pool on forehead + cheek (front/top)
   const key = ctx.createRadialGradient(hr * 0.72, -hr * 0.55, 6, hr * 0.72, -hr * 0.55, hr * 1.5);
-  key.addColorStop(0, 'rgba(255,214,130,.34)'); key.addColorStop(0.45, 'rgba(255,150,70,.22)');
+  key.addColorStop(0, gloss > 1 ? 'rgba(255,224,150,.48)' : 'rgba(255,214,130,.34)'); // polish83 gloss2 face key lift
+  key.addColorStop(0.45, gloss > 1 ? 'rgba(255,160,80,.30)' : 'rgba(255,150,70,.22)');
   key.addColorStop(1, 'rgba(255,150,70,0)');
   ctx.fillStyle = key; ctx.fillRect(-hr, -hr, hr * 2, hr * 2);
   // cool shadow wrapping the back of the head
@@ -192,8 +193,8 @@ export function drawLeapCat(ctx, o) {
   wrap.addColorStop(0, 'rgba(12,0,44,.6)'); wrap.addColorStop(1, 'rgba(12,0,44,0)');
   ctx.fillStyle = wrap; ctx.fillRect(-hr, -hr, hr * 1.5, hr * 2);
   // gloss specular
-  ctx.fillStyle = 'rgba(255,255,255,.72)';
-  ctx.beginPath(); ctx.ellipse(-hr * 0.30, -hr * 0.58, hr * 0.58, hr * 0.22, -0.45, 0, 7); ctx.fill();
+  ctx.fillStyle = gloss > 1 ? 'rgba(255,255,255,.84)' : 'rgba(255,255,255,.72)'; // polish83 gloss2 specular lift
+  ctx.beginPath(); ctx.ellipse(-hr * 0.30, -hr * 0.58, hr * (gloss > 1 ? 0.64 : 0.58), hr * (gloss > 1 ? 0.25 : 0.22), -0.45, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,1)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.66, hr * 0.32, hr * 0.13, -0.45, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.5)';
@@ -217,10 +218,10 @@ export function drawLeapCat(ctx, o) {
   ctx.strokeStyle = 'rgba(22,3,56,.85)'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.ellipse(hr * 0.42, hr * 0.42, hr * 0.52, hr * 0.4, 0, 0, 7); ctx.stroke();
   // rim: teal back/top, warm front
-  ctx.lineCap = 'round'; ctx.lineWidth = gloss ? 15 : 10;
-  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = gloss ? 32 : 18;
+  ctx.lineCap = 'round'; ctx.lineWidth = gloss > 1 ? 19 : gloss ? 15 : 10; // polish83 gloss2 head rim lift
+  ctx.strokeStyle = 'rgba(170,252,255,1)'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = gloss > 1 ? 44 : gloss ? 32 : 18;
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 3, hr * 0.92 - 3, 0, Math.PI * 0.72, Math.PI * 1.52); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,205,120,.98)'; ctx.shadowColor = '#ffb02a';
+  ctx.strokeStyle = gloss > 1 ? 'rgba(255,228,170,1)' : 'rgba(255,205,120,.98)'; ctx.shadowColor = '#ffb02a';
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 3, hr * 0.92 - 3, 0, -Math.PI * 0.42, Math.PI * 0.30); ctx.stroke();
   ctx.shadowBlur = 0;
   // forehead stripes + gold CENTRE target ring (the contact point)
@@ -328,7 +329,8 @@ export function drawMotherComet(ctx, c, t) {
   }
   // outer glow halo
   const halo = ctx.createRadialGradient(0, 0, r * 0.5, 0, 0, r * 1.6);
-  halo.addColorStop(0, 'rgba(255,90,42,.55)'); halo.addColorStop(1, 'rgba(255,90,42,0)');
+  halo.addColorStop(0, c.gloss > 1 ? 'rgba(255,110,50,.68)' : 'rgba(255,90,42,.55)'); // polish83 gloss2 comet halo lift
+  halo.addColorStop(1, 'rgba(255,90,42,0)');
   ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, 0, r * 1.6, 0, 7); ctx.fill();
   // rocky sphere, warm key top-left, deep red terminator bottom-right
   const g = ctx.createRadialGradient(-r * 0.34, -r * 0.4, r * 0.08, 0, 0, r * 1.08);
@@ -357,15 +359,15 @@ export function drawMotherComet(ctx, c, t) {
     ctx.beginPath(); ctx.ellipse(cx * r, cy * r, cr * r, cr * r * 0.78, 0.6, Math.PI * 0.9, Math.PI * 1.7); ctx.stroke();
   }
   // gloss
-  ctx.fillStyle = c.gloss ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.75)';
-  ctx.beginPath(); ctx.ellipse(-r * 0.42, -r * 0.56, r * (c.gloss ? 0.38 : 0.3), r * (c.gloss ? 0.18 : 0.14), -0.55, 0, 7); ctx.fill();
+  ctx.fillStyle = c.gloss > 1 ? 'rgba(255,255,255,.96)' : c.gloss ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.75)'; // polish83 gloss2 specular lift
+  ctx.beginPath(); ctx.ellipse(-r * 0.42, -r * 0.56, r * (c.gloss > 1 ? 0.44 : c.gloss ? 0.38 : 0.3), r * (c.gloss > 1 ? 0.21 : c.gloss ? 0.18 : 0.14), -0.55, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.95)';
   ctx.beginPath(); ctx.ellipse(-r * 0.48, -r * 0.62, r * 0.13, r * 0.06, -0.55, 0, 7); ctx.fill();
   ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r, 0, 7);
   ctx.strokeStyle = '#2a0518'; ctx.lineWidth = Math.max(7, r * 0.075); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,230,170,1)'; ctx.lineWidth = Math.max(4, r * (c.gloss ? 0.062 : 0.042)); ctx.lineCap = 'round';
-  ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = c.gloss ? 26 : 12;
+  ctx.strokeStyle = 'rgba(255,230,170,1)'; ctx.lineWidth = Math.max(4, r * (c.gloss > 1 ? 0.078 : c.gloss ? 0.062 : 0.042)); ctx.lineCap = 'round'; // polish83 gloss2 rim lift
+  ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = c.gloss > 1 ? 38 : c.gloss ? 26 : 12;
   ctx.beginPath(); ctx.arc(0, 0, r - ctx.lineWidth, Math.PI * 0.78, Math.PI * 1.42); ctx.stroke();
   ctx.shadowBlur = 0;
   // ---- angry face (eyes glare down-left at the cat) ----
