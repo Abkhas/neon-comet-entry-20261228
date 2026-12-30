@@ -141,6 +141,40 @@ export class HeadbuttComet60 {
       this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
+    } else if (kind === 'play2') {
+      // polish85 (gate101): 4th screenshot — wave-6 MOTHER COMET
+      // boss evidence frame, the instant after the second PERFECT
+      // boss hit (real contact() outcome: bossHp 3->1 over two
+      // perfects, +5,000 popup pill, 8 shards, boss bounces up).
+      // Distinct from play (crouch + charge meter + ROOF IN):
+      // airborne leap, crowned boss face, HP bar 1 OF 3 with two
+      // spent segments, combo pill. Numbers chain play -> play2
+      // -> end: 19 SEC 96,400 22 OF 24 WAVE 5 -> 7 SEC 141,800
+      // 21 OF 24 WAVE 6 -> GAME OVER 186,500 21 OF 24. No -1
+      // ROOF popup here: a miss resets combo to 0 in smashRoof,
+      // so -1 ROOF + COMBO 19 is a state the game cannot
+      // produce; the roof consequence reads in 21 OF 24.
+      // Boss staged r118 (real BOSS_RADIUS 62, same enlargement
+      // precedent as play r106 vs real 78) so the crowned face
+      // reads in the 128x80 small-row thumb.
+      this.mode = 'playing'; this.elapsed = 53; this.lastWave = 6;
+      this.score = 141800; this.bank = 118; this.combo = 19; this.bestCombo = 19;
+      this.perfects = 16; this.bounces = 34; this.misses = 3; this.shardsGot = 82;
+      this.bossHp = 1; this.bossShattered = false;
+      for (const sx of [120, 520, 900]) smashNearest(this.city, sx); // 21 of 24
+      this.catX = 395; this.catY = 385; this.grounded = false; this.facing = 1;
+      this.charge = null; this.launchZone = 'perfect';
+      this.comets = [
+        { x: 760, y: 310, vx: 190, vy: -580, r: 118, boss: true,
+          hp: 1, maxHp: BOSS_HP, crack: 0.75, tailAngle: -0.72,
+          hazard: true, touchCd: 0.5 }];
+      this.shards = this.stagedShards(760, 310, 8); // SHARDS_PER_BOSS_HIT
+      this.popups = [];
+      this.popupPill(242, 312, `PERFECT!\n+${fmt(SCORE_BOSS_HIT)}\nCOMBO ${this.combo}`, '#ffe45e', 54);
+      this.popups[0].until = 1e9;
+      this.burst = { x: 648, y: 302, until: 1e9, big: true, scale: 1.05 };
+      this.shock = { x: 760, y: 310, until: 1e9, scale: 1.05 };
+      this.message = ''; this.messageUntil = 0;
     } else if (kind === 'end') {
       this.mode = 'over'; this.elapsed = 60; this.lastWave = 6; this.won = true;
       this.score = 186500; this.best = 186500; this.newBest = true; this.bank = 132;
@@ -756,22 +790,6 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      // polish83 (gate99): warm radial halo behind the cat+comet focal
-      // pair ONLY (centred on the headbutt contact, feathered ellipse,
-      // screen blend) — lifts the focal off the dark navy field against
-      // the darker/flatter criterion-1 fault; field outside the halo and
-      // every text element stay exact p82, no whole-sky sunset wash.
-      ctx.save(); ctx.translate(690, 390); ctx.rotate(-0.10); ctx.scale(340, 260);
-      ctx.globalCompositeOperation = 'screen';
-      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      halo.addColorStop(0, 'rgba(255,217,172,.55)');
-      halo.addColorStop(0.18, 'rgba(255,168,92,.44)');
-      halo.addColorStop(0.42, 'rgba(240,106,44,.26)');
-      halo.addColorStop(0.68, 'rgba(160,54,32,.10)');
-      halo.addColorStop(1, 'rgba(160,54,32,0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
-      ctx.restore();
       const key = ctx.createRadialGradient(821, 363, 20, 821, 363, 460); // polish82: key follows scaled comet
       key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
@@ -840,7 +858,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 2 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish83 gloss 1->2 face rim/gloss lift, cover only
+      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 1 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish80 gloss kept
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -853,7 +871,7 @@ export class HeadbuttComet60 {
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 2 : 0; // polish80 focal gloss cover only; polish83 gloss 1->2 face rim/gloss lift
+      c.gloss = cover ? 1 : 0; // polish80: focal gloss on cover only
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
@@ -960,57 +978,49 @@ export class HeadbuttComet60 {
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
-    const titleLine = (str, y, top, mid, base, shadow, deep) => {
+    const titleLine = (str, y, top, mid, base, shadow) => {
       ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
       ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
-      // polish84 (gate100): title saturation/bubble-gloss ONLY —
-      // white-hot core hold 10%->5%, saturated orange/magenta stops
-      // reached earlier/deeper, solid white gloss cap replaced by a
-      // fading specular band, white rim replaced by a thicker
-      // saturated rim (bubble gloss vs DON'T POP/YOINK!/LICKVOLT;
-      // gate100 faulted the less saturated white title). Same
+      // polish81 (gate97): title luminance pop ONLY — white-hot core
+      // held through the top band, saturated colour pushed to the
+      // lower third so orange/magenta identity survives at 384/192,
+      // wider base bloom + tight white bloom + fat white rim drawn
+      // BEFORE the fill (visible ring, counters stay open). Same
       // geometry/wording/positions/sizes; cover-only (drawCoverHud).
-      ctx.save(); ctx.globalAlpha = 0.70;
-      ctx.shadowColor = base; ctx.shadowBlur = 40; ctx.fillStyle = base;
+      ctx.save(); ctx.globalAlpha = 0.65;
+      ctx.shadowColor = base; ctx.shadowBlur = 44; ctx.fillStyle = base;
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.globalAlpha = 0.28;
-      ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 10; ctx.fillStyle = '#ffffff';
+      ctx.save(); ctx.globalAlpha = 0.50;
+      ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff';
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 13;
-      ctx.strokeStyle = base;
-      ctx.shadowColor = base; ctx.shadowBlur = 12;
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 9;
+      ctx.strokeStyle = 'rgba(255,255,255,.90)';
+      ctx.shadowColor = 'rgba(255,255,255,.90)'; ctx.shadowBlur = 10;
       ctx.strokeText(str, 28, y); ctx.restore();
       const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
-      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.05, '#ffffff');
-      tg.addColorStop(0.14, top); tg.addColorStop(0.32, mid);
-      tg.addColorStop(0.55, base); tg.addColorStop(0.80, deep);
-      tg.addColorStop(1, deep);
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.10, '#ffffff');
+      tg.addColorStop(0.34, top); tg.addColorStop(0.60, mid);
+      tg.addColorStop(0.78, base); tg.addColorStop(1, base);
       ctx.fillStyle = tg; ctx.fillText(str, 28, y);
-      // glossy specular band fading into the saturated body + dark
-      // lower bevel: letters read as glossy bubble objects
-      const spec = ctx.createLinearGradient(0, y - 62, 0, y - 22);
-      spec.addColorStop(0, 'rgba(255,255,255,.92)');
-      spec.addColorStop(0.55, 'rgba(255,255,255,.44)');
-      spec.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = spec;
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 42); ctx.clip();
+      // hard gloss cap + dark lower bevel: letters read as glossy objects
+      ctx.fillStyle = 'rgba(255,255,255,.98)';
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 40); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(10,0,40,.20)';
+      ctx.fillStyle = 'rgba(10,0,40,.28)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,.75)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 12); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 7; ctx.strokeStyle = deep; ctx.strokeText(str, 28, y);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 80, '#ffd23a', '#ff9500', '#f65a00', '#c2187a', '#e84800');
-    titleLine('THE COMET', 190, '#ff7ac4', '#ff2e9e', '#f00074', '#3a0a8a', '#cc005c');
+    titleLine('HEADBUTT', 80, '#fff7c0', '#ffa81c', '#ff7a00', '#c2187a');
+    titleLine('THE COMET', 190, '#ffd0ee', '#ff5fa0', '#ff0055', '#3a0a8a');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
