@@ -50,21 +50,20 @@ export class HeadbuttComet60 {
     // focal pair smaller than YOINK! faces / LICKVOLT frog).
     // Comet r139->160 anchored right edge 981 / bottom 523 exact;
     // burst at the new left-edge contact, scale 1.05->1.21.
-    // polish93 (gate109): focal-pair negative-space shrink ONLY —
-    // cat+boss pair scaled 0.92x about anchor (981,523) = boss
-    // right edge/bottom, then shifted +16 right / +24 down, so a
-    // dark breathing band opens between RELEASE GOLD, SAVE ROOFS
-    // and the hair/crown (lufiaq FUSEFIN "cleaner first screen" vs
-    // our "busier cover", sole binding fail 0.55; crush/bright-new
-    // second-shown crowded). Boss 821,363 r160 -> 850,400 r147
-    // (right edge 997, bottom 547); burst/streaks/halo/key/shadow/
-    // head centre follow the same transform; title/scrim/pill/
-    // text/skyline geometry unchanged, cover only.
-    this.comets = [{ x: 850, y: 400, vx: -260, vy: 190, r: 147, boss: true,
+    // polish94 (gate110): half-dose focal-pair shrink ONLY — cat+boss
+    // pair scaled 0.96x about anchor (981,523) = boss right edge/bottom,
+    // then shifted +8 right / +12 down (exactly half of polish93's
+    // 0.92x +16/+24, which flipped lufiaq 0.55->0.75 both-orders but
+    // rotated kiencx/caizhao/kiarash to 0.55 splits and lost h2h to
+    // p92 both-orders). Boss 821,363 r160 -> 835,381 r154 (right edge
+    // 989, bottom 535); burst/streaks/halo/key/shadow/head centre
+    // follow the same transform; title/scrim/pill/text/skyline
+    // geometry unchanged, cover only.
+    this.comets = [{ x: 835, y: 381, vx: -260, vy: 190, r: 154, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 711, y: 409, until: 1e9, big: true, scale: 1.113 }; // polish93: burst follows focal transform, scale 1.21*0.92
+    this.burst = { x: 691, y: 391, until: 1e9, big: true, scale: 1.162 }; // polish94: burst follows focal transform, scale 1.21*0.96
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -239,7 +238,7 @@ export class HeadbuttComet60 {
     return 'run';
   }
   headCentre() {
-    if (this.mode === 'title') return { x: 611, y: 414, r: 109 }; // polish93 shrunk cover head (was 561,378 r118)
+    if (this.mode === 'title') return { x: 586, y: 396, r: 113 }; // polish94 half-dose shrunk cover head (was 561,378 r118)
     const s = this.catScale(), h = catHead(this.pose());
     // approximate the drawn tilt so contact matches the forehead
     return { x: this.catX + this.facing * h.x * s, y: this.catY + h.y * s, r: h.r * s };
@@ -807,7 +806,7 @@ export class HeadbuttComet60 {
       // less-cohesive criterion-1 fault vs DON'T POP / LICKVOLT; field
       // outside the halo and every text element stay exact p85, no
       // whole-sky sunset wash, no p84 title saturation.
-      ctx.save(); ctx.translate(729, 425); ctx.rotate(-0.10); ctx.scale(313, 239); // polish93 halo follows focal pair 0.92x
+      ctx.save(); ctx.translate(710, 407); ctx.rotate(-0.10); ctx.scale(326, 250); // polish94 halo follows focal pair 0.96x
       ctx.globalCompositeOperation = 'screen';
       const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
       halo.addColorStop(0, 'rgba(255,217,172,.55)');
@@ -818,7 +817,7 @@ export class HeadbuttComet60 {
       ctx.fillStyle = halo;
       ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
       ctx.restore();
-      const key = ctx.createRadialGradient(850, 400, 18, 850, 400, 423); // polish93: key follows shrunk comet
+      const key = ctx.createRadialGradient(835, 381, 19, 835, 381, 442); // polish94: key follows half-dose shrunk comet
       key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -843,7 +842,7 @@ export class HeadbuttComet60 {
     // comet light pools on the roof
     for (const c of this.comets) {
       if (c.dead) continue;
-      const poolR = cover ? 138 : 150; // polish93 cover pool scales with focal pair
+      const poolR = cover ? 144 : 150; // polish94 cover pool scales with focal pair
       const pool = ctx.createRadialGradient(c.x, ROOF_Y + 16, 6, c.x, ROOF_Y + 16, poolR);
       pool.addColorStop(0, 'rgba(255,150,60,.3)'); pool.addColorStop(1, 'rgba(255,150,60,0)');
       ctx.fillStyle = pool;
@@ -854,7 +853,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 510 : this.catX, shadowY, (cover ? 220 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish93 shadow x/width follow shrunk cat, y re-pinned to roof plane 542
+    ctx.ellipse(cover ? 481 : this.catX, shadowY, (cover ? 229 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish94 shadow x/width follow half-dose cat, y re-pinned to roof plane 542
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -875,10 +874,10 @@ export class HeadbuttComet60 {
       // speed lines streaming off the leap
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
-      for (const [ang, len, col] of [[-2.35, 121, '#ffe600'],
-        [-1.55, 86, '#ffe45e'], [2.55, 98, '#ff8a00']]) { // polish93 streak lengths 0.92x about new contact, stroke width kept
-        const x0 = 711 + Math.cos(ang) * 57, y0 = 409 + Math.sin(ang) * 57;
-        const x1 = 711 + Math.cos(ang) * len, y1 = 409 + Math.sin(ang) * len;
+      for (const [ang, len, col] of [[-2.35, 127, '#ffe600'],
+        [-1.55, 90, '#ffe45e'], [2.55, 102, '#ff8a00']]) { // polish94 streak lengths 0.96x about new contact, stroke width kept
+        const x0 = 691 + Math.cos(ang) * 60, y0 = 391 + Math.sin(ang) * 60;
+        const x1 = 691 + Math.cos(ang) * len, y1 = 391 + Math.sin(ang) * len;
         ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
@@ -887,7 +886,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 510, y: 530, scale: 1.037, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 4 }); // polish93 focal shrink 0.92x anchored bottom-right +16/+24 (was 452,504 scale 1.127); gloss 4 cover only
+      drawLeapCat(ctx, { x: 481, y: 517, scale: 1.082, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 4 }); // polish94 half-dose focal shrink 0.96x anchored bottom-right +8/+12 (was 452,504 scale 1.127); gloss 4 cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
