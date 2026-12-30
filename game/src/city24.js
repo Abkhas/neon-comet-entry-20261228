@@ -186,8 +186,8 @@ export function drawCity(ctx, city, t, cover = false) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (cover && back) { g.addColorStop(0, '#102a5e'); g.addColorStop(0.55, '#0a1c46'); g.addColorStop(1, '#050f2c'); } // polish80 dark navy
-      else if (cover) { g.addColorStop(0, '#173a7c'); g.addColorStop(0.55, '#0f285c'); g.addColorStop(1, '#071838'); }
+      if (cover && back) { g.addColorStop(0, '#2a5aa8'); g.addColorStop(0.55, '#1d4482'); g.addColorStop(1, '#122c5e'); } // polish87 field lift
+      else if (cover) { g.addColorStop(0, '#346cc4'); g.addColorStop(0.55, '#2654a2'); g.addColorStop(1, '#173a70'); } // polish87 field lift
       else if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
       else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
