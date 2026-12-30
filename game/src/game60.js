@@ -960,49 +960,57 @@ export class HeadbuttComet60 {
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
-    const titleLine = (str, y, top, mid, base, shadow) => {
+    const titleLine = (str, y, top, mid, base, shadow, deep) => {
       ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
       ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
-      // polish81 (gate97): title luminance pop ONLY — white-hot core
-      // held through the top band, saturated colour pushed to the
-      // lower third so orange/magenta identity survives at 384/192,
-      // wider base bloom + tight white bloom + fat white rim drawn
-      // BEFORE the fill (visible ring, counters stay open). Same
+      // polish84 (gate100): title saturation/bubble-gloss ONLY —
+      // white-hot core hold 10%->5%, saturated orange/magenta stops
+      // reached earlier/deeper, solid white gloss cap replaced by a
+      // fading specular band, white rim replaced by a thicker
+      // saturated rim (bubble gloss vs DON'T POP/YOINK!/LICKVOLT;
+      // gate100 faulted the less saturated white title). Same
       // geometry/wording/positions/sizes; cover-only (drawCoverHud).
-      ctx.save(); ctx.globalAlpha = 0.65;
-      ctx.shadowColor = base; ctx.shadowBlur = 44; ctx.fillStyle = base;
+      ctx.save(); ctx.globalAlpha = 0.70;
+      ctx.shadowColor = base; ctx.shadowBlur = 40; ctx.fillStyle = base;
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.globalAlpha = 0.50;
-      ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff';
+      ctx.save(); ctx.globalAlpha = 0.28;
+      ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 10; ctx.fillStyle = '#ffffff';
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 9;
-      ctx.strokeStyle = 'rgba(255,255,255,.90)';
-      ctx.shadowColor = 'rgba(255,255,255,.90)'; ctx.shadowBlur = 10;
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 13;
+      ctx.strokeStyle = base;
+      ctx.shadowColor = base; ctx.shadowBlur = 12;
       ctx.strokeText(str, 28, y); ctx.restore();
       const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
-      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.10, '#ffffff');
-      tg.addColorStop(0.34, top); tg.addColorStop(0.60, mid);
-      tg.addColorStop(0.78, base); tg.addColorStop(1, base);
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.05, '#ffffff');
+      tg.addColorStop(0.14, top); tg.addColorStop(0.32, mid);
+      tg.addColorStop(0.55, base); tg.addColorStop(0.80, deep);
+      tg.addColorStop(1, deep);
       ctx.fillStyle = tg; ctx.fillText(str, 28, y);
-      // hard gloss cap + dark lower bevel: letters read as glossy objects
-      ctx.fillStyle = 'rgba(255,255,255,.98)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 40); ctx.clip();
+      // glossy specular band fading into the saturated body + dark
+      // lower bevel: letters read as glossy bubble objects
+      const spec = ctx.createLinearGradient(0, y - 62, 0, y - 22);
+      spec.addColorStop(0, 'rgba(255,255,255,.92)');
+      spec.addColorStop(0.55, 'rgba(255,255,255,.44)');
+      spec.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = spec;
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 42); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(10,0,40,.28)';
+      ctx.fillStyle = 'rgba(10,0,40,.20)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,.95)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 12); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
-      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(str, 28, y);
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 7; ctx.strokeStyle = deep; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 80, '#fff7c0', '#ffa81c', '#ff7a00', '#c2187a');
-    titleLine('THE COMET', 190, '#ffd0ee', '#ff5fa0', '#ff0055', '#3a0a8a');
+    titleLine('HEADBUTT', 80, '#ffd23a', '#ff9500', '#f65a00', '#c2187a', '#e84800');
+    titleLine('THE COMET', 190, '#ff7ac4', '#ff2e9e', '#f00074', '#3a0a8a', '#cc005c');
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
