@@ -44,11 +44,17 @@ export class HeadbuttComet60 {
     this.slowUntil = -1; this.lastWave = 1;
     // Cover attract pose: full-body cat mid-leap off the foreground
     // rooftop, forehead meeting the giant cracking MOTHER COMET.
-    this.comets = [{ x: 842, y: 384, vx: -260, vy: 190, r: 139, boss: true,
+    // polish82 (gate98): cover focal scale-up ONLY — cat + crowned
+    // comet + impact flash ~15% larger, anchored right/bottom so
+    // the faces fill the frame (binding losses: flat/text-driven,
+    // focal pair smaller than YOINK! faces / LICKVOLT frog).
+    // Comet r139->160 anchored right edge 981 / bottom 523 exact;
+    // burst at the new left-edge contact, scale 1.05->1.21.
+    this.comets = [{ x: 821, y: 363, vx: -260, vy: 190, r: 160, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 702, y: 386, until: 1e9, big: true, scale: 1.05 };
+    this.burst = { x: 671, y: 373, until: 1e9, big: true, scale: 1.21 };
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -189,7 +195,7 @@ export class HeadbuttComet60 {
     return 'run';
   }
   headCentre() {
-    if (this.mode === 'title') return { x: 554, y: 378, r: 104 };
+    if (this.mode === 'title') return { x: 561, y: 378, r: 118 }; // polish82 scaled cover head
     const s = this.catScale(), h = catHead(this.pose());
     // approximate the drawn tilt so contact matches the forehead
     return { x: this.catX + this.facing * h.x * s, y: this.catY + h.y * s, r: h.r * s };
@@ -750,7 +756,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(842, 384, 20, 842, 384, 460);
+      const key = ctx.createRadialGradient(821, 363, 20, 821, 363, 460); // polish82: key follows scaled comet
       key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -785,7 +791,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 445 : this.catX, shadowY, (cover ? 208 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7);
+    ctx.ellipse(cover ? 452 : this.catX, shadowY, (cover ? 239 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish82 shadow scales with cat
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -806,10 +812,10 @@ export class HeadbuttComet60 {
       // speed lines streaming off the leap
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
-      for (const [ang, len, col] of [[-2.35, 130, '#ffe600'],
-        [-1.55, 92, '#ffe45e'], [2.55, 104, '#ff8a00']]) {
-        const x0 = 702 + Math.cos(ang) * 54, y0 = 386 + Math.sin(ang) * 54;
-        const x1 = 702 + Math.cos(ang) * len, y1 = 386 + Math.sin(ang) * len;
+      for (const [ang, len, col] of [[-2.35, 132, '#ffe600'],
+        [-1.55, 94, '#ffe45e'], [2.55, 106, '#ff8a00']]) { // polish82 streaks near p81 length (eye: +15% crossed the cat eye)
+        const x0 = 671 + Math.cos(ang) * 62, y0 = 373 + Math.sin(ang) * 62;
+        const x1 = 671 + Math.cos(ang) * len, y1 = 373 + Math.sin(ang) * len;
         ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
@@ -818,7 +824,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 1 }); // polish80 cover-only rim/gloss
+      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 1 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish80 gloss kept
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
