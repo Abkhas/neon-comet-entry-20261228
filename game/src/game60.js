@@ -1026,11 +1026,26 @@ export class HeadbuttComet60 {
     ctx.restore();
     const titleLine = (str, y, top, mid, base, shadow) => {
       ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      // polish98 (gate114): title-wordmark logo treatment ONLY —
+      // gate114 losing sentences priced plain type vs four designed
+      // bubble/candy logos ("plain white/pink title", "cleaner title
+      // treatment", "less immediately punchy"). Same size/position/
+      // line breaks/gradient hues; finish only: warm drop glow under
+      // the extrude, thick dark outline (28, stroke-before-fill so
+      // the visible ring is ~14px), bevel highlight strengthened
+      // below, white rim thinned so the dark outline dominates.
+      // Instruction/pill/focal/scrim/skyline untouched.
+      ctx.save(); ctx.globalAlpha = 0.42;
+      ctx.shadowColor = '#ff6a1f'; ctx.shadowBlur = 28;
+      ctx.shadowOffsetX = -2; ctx.shadowOffsetY = 5; ctx.fillStyle = '#ff6a1f';
+      ctx.fillText(str, 28, y + 3); ctx.restore();
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
-      ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
+      ctx.save(); ctx.lineJoin = 'round';
+      ctx.lineWidth = 28; ctx.strokeStyle = 'rgba(4,0,24,.98)'; ctx.strokeText(str, 28, y);
+      ctx.restore();
       // polish81 (gate97): title luminance pop ONLY — white-hot core
       // held through the top band, saturated colour pushed to the
       // lower third so orange/magenta identity survives at 384/192,
@@ -1047,7 +1062,7 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.globalAlpha = 0.34;
       ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff';
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 7;
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 3; // polish98: rim thinned, dark outline dominates
       ctx.strokeStyle = 'rgba(255,255,255,.96)';
       ctx.shadowColor = 'rgba(255,255,255,.96)'; ctx.shadowBlur = 10;
       ctx.strokeText(str, 28, y); ctx.restore();
@@ -1058,19 +1073,19 @@ export class HeadbuttComet60 {
       ctx.fillStyle = tg; ctx.fillText(str, 28, y);
       // fading gloss specular band + dark lower bevel: glossy objects
       const glossCap = ctx.createLinearGradient(0, y - 62, 0, y - 20);
-      glossCap.addColorStop(0, 'rgba(255,255,255,.95)');
-      glossCap.addColorStop(0.45, 'rgba(255,255,255,.50)');
+      glossCap.addColorStop(0, 'rgba(255,255,255,1)'); // polish98 bevel highlight up
+      glossCap.addColorStop(0.45, 'rgba(255,255,255,.62)');
       glossCap.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = glossCap;
       ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 42); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(10,0,40,.28)';
+      ctx.fillStyle = 'rgba(10,0,40,.34)'; // polish98 lower bevel deepened
       ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,.88)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.96)'; // polish98 bevel top strip taller/brighter
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 16); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
-      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(str, 28, y);
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
     titleLine('HEADBUTT', 80, '#ffec70', '#ffa51c', '#ff6a00', '#c2187a'); // polish91 saturated stops
