@@ -1103,23 +1103,28 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, DE-STACKED (polish76, gate92
-    // kiarash/brew90 "busier… pills crowd the art"): ONE flat
-    // fill, no gold divider, no two-tone gradient — the p75
-    // divider+split made one pill read as two stacked pills.
-    // Stakes verbatim dominant, depth counts subordinate in the
-    // same pill. Real counts: 6 waves, 3 shop toys, boss HP 3.
+    // Stakes pill bottom-right, SINGLE LINE (polish89, gate105
+    // brew90 both-orders + lufiaq "dense red rules banner /
+    // cluttered rule pill / text-heavier"): the second line
+    // (waves/toys/boss counts) is deleted on the cover only —
+    // that evidence already registers from the thumbs. Pill
+    // 44px tall (~56% of 78), bottom-aligned with PLAY at
+    // y624, same x/width/colour; freed strip above stays
+    // empty art. Stakes line larger, house icon kept.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
-    this.pill(ctx, 392, 546, 608, 78, '#c20843');
+    this.pill(ctx, 392, 580, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
+    ctx.beginPath(); ctx.roundRect(392, 580, 608, 44, 22); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(392, 580, 608, 44, 22); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 580, 608, 6);
     ctx.restore();
-    this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 726, 570, 38, 538, '#ffffff', 'center', 1);
-    this.fitText(ctx, '6 WAVES · 3 TOYS · BOSS HP 3', 696, 606, 28, 560, '#ffe45e', 'center', 2);
+    this.drawHouseIcon(ctx, 428, 602, 0.95);
+    // Condensed 0.84x (same treatment as the instruction block)
+    // so the single line can set larger within the pill width.
+    ctx.save(); ctx.translate(718, 0); ctx.scale(0.84, 1); ctx.translate(-718, 0);
+    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 718, 602, 44, 640, '#ffffff', 'center', 0);
+    ctx.restore();
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
