@@ -557,34 +557,46 @@ export function drawComet(ctx, c, t) {
     ctx.beginPath(); ctx.arc(c.x, c.y, rr, t * 1.8, t * 1.8 + 7); ctx.stroke();
     ctx.setLineDash([]); ctx.shadowBlur = 0;
   }
-  // polish75 (gate91): trajectory drawn LAST, over halo/flames,
-  // so the dotted path to the cracked roof reads at tile scale
+  // polish76 (gate92 zoom): trajectory drawn LAST, over halo/
+  // flames, dots dia 32 source (hazard) so the path into the
+  // split roof registers in the 192x80 duel tile (p75 dia ~20
+  // rendered ~4px and 0/22 verdicts mentioned it). Path follows
+  // the real physics (arcSf speed factor) to the ridge floor.
   if (!c.noArc && c.vy > 0) {
-    ctx.lineCap = 'round';
-    let ex = c.x, ey = c.y, pvx = c.vx, pvy = c.vy, started = false;
-    // polish75 (gate91): dots fattened (dia ~20px source) so the
-    // trajectory survives the 384 squash to the cracked roof
-    for (const [wdt, col] of [[19, 'rgba(20,2,24,.82)'], [13, 'rgba(255,255,255,.98)']]) {
-      ctx.setLineDash([3, 30]); ctx.strokeStyle = col; ctx.lineWidth = wdt;
-      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
-      ctx.beginPath(); started = false;
-      for (let i = 0; i <= 16; i++) {
-        const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 230 * dt * dt;
-        if (py > (c.arcFloor ?? ROOF_Y) || px < 8 || px > 1016) break;
-        if (Math.hypot(px - c.x, py - c.y) < c.r + 16) continue; // polish75: dots start clear of the body
-        started ? ctx.lineTo(px, py) : ctx.moveTo(px, py); started = true;
-        ex = px; ey = py; pvx = c.vx; pvy = c.vy + 460 * dt;
-      }
-      ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur = 0;
+    const sf = c.arcSf ?? 1, dia = c.hazard ? 32 : 20;
+    const floor = c.arcFloor ?? ROOF_Y;
+    const pos = dt => [c.x + c.vx * sf * dt,
+      c.y + c.vy * sf * dt + 230 * sf * sf * dt * dt];
+    // time when the path reaches the floor (ridge / rooftops)
+    const aq = 230 * sf * sf, bq = c.vy * sf, cq = c.y - floor;
+    const tEnd = Math.max(0, (-bq + Math.sqrt(Math.max(0, bq * bq - 4 * aq * cq))) / (2 * aq));
+    let tStart = 0;
+    while (tStart < tEnd) {
+      const [px, py] = pos(tStart);
+      if (Math.hypot(px - c.x, py - c.y) >= c.r + 4) break;
+      tStart += 0.01;
     }
-    const aa = Math.atan2(pvy, pvx);
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK2; ctx.lineWidth = 5; ctx.lineJoin = 'round';
-    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.moveTo(ex + Math.cos(aa) * 32, ey + Math.sin(aa) * 32);
-    ctx.lineTo(ex + Math.cos(aa + 2.5) * 23, ey + Math.sin(aa + 2.5) * 23);
-    ctx.lineTo(ex + Math.cos(aa - 2.5) * 23, ey + Math.sin(aa - 2.5) * 23);
-    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+    if (tEnd - tStart > 0.04) {
+      const [sx, sy] = pos(tStart), [ex, ey] = pos(tEnd);
+      const pathLen = Math.hypot(ex - sx, ey - sy);
+      const n = Math.max(c.hazard ? 3 : 2, Math.min(6, Math.round(pathLen / 62)));
+      for (let i = 0; i < n; i++) {
+        const [px, py] = pos(tStart + (tEnd - tStart) * (i + 0.5) / n);
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(20,2,24,.95)';
+        ctx.lineWidth = 7; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(px, py, dia / 2, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+      const aa = Math.atan2((c.vy + 460 * sf * tEnd) * sf, c.vx * sf);
+      const as = c.hazard ? 44 : 30;
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK2; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+      ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.moveTo(ex + Math.cos(aa) * as * 0.7, ey + Math.sin(aa) * as * 0.7);
+      ctx.lineTo(ex + Math.cos(aa + 2.5) * as * 0.62, ey + Math.sin(aa + 2.5) * as * 0.62);
+      ctx.lineTo(ex + Math.cos(aa - 2.5) * as * 0.62, ey + Math.sin(aa - 2.5) * as * 0.62);
+      ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+    }
   }
   ctx.restore();
 }

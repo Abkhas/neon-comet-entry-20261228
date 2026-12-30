@@ -120,17 +120,18 @@ export class HeadbuttComet60 {
       this.score = 96400; this.bank = 96; this.combo = 14; this.bestCombo = 14;
       this.perfects = 11; this.bounces = 26; this.misses = 2; this.shardsGot = 58;
       for (const sx of [150, 950]) smashNearest(this.city, sx); // 22 of 24
-      this.catX = 330; this.catY = ROOF_Y - 150; this.grounded = true; this.facing = 1;
+      this.catX = 228; this.catY = ROOF_Y - 150; this.grounded = true; this.facing = 1;
       this.charge = 0.72; this.launchZone = null; // needle in gold, clear of PERFECT
-      // polish75 (gate91): play-tile concreteness — the hazard is
-      // bigger (r102 -> r112) and dives diagonally so its dotted
-      // trajectory is visible in open sky and terminates on the
-      // big cracked-roof house drawn at the impact point (gate91:
-      // "more abstract… roof mechanic only tiny icons", "implicit
-      // roof-damage hazard"). Cat shifted left so head/meter clear
-      // the house; meter is still the only prompt, no new text.
+      // polish76 (gate92): play-tile ZOOM — gate92 0/22 verdicts
+      // mentioned the p75 house/crack/trajectory because the play
+      // shot renders 192x80 in the duel sheet (248px house = 46px,
+      // 14px crack = 3px). House is now 448 wide (>=1/3 tile),
+      // crack 28, dots dia 32, and the facade carries ONE explicit
+      // impact countdown (ROOF IN 0.5s, real analytic timer —
+      // caizhao "MAMA BITES IN 0.4 SEC" mechanism). Cat shifted
+      // left defending the house edge; meter/HUD unchanged.
       this.comets = [
-        { x: 792, y: 238, vx: -262, vy: 362, r: 112, hazard: true, touchCd: 0 }];
+        { x: 846, y: 196, vx: -176, vy: 258, r: 92, hazard: true, touchCd: 0, arcSf: 1.6 }];
       this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
@@ -393,6 +394,7 @@ export class HeadbuttComet60 {
         continue;
       }
       c.touchCd = Math.max(0, (c.touchCd || 0) - dt);
+      c.arcSf = sf; // trajectory/countdown use the real speed factor
       c.vy += 460 * sf * dt;
       c.x += c.vx * sf * dt; c.y += c.vy * sf * dt;
       if (c.x < c.r) { c.x = c.r; c.vx = Math.abs(c.vx); }
@@ -501,90 +503,104 @@ export class HeadbuttComet60 {
     this.beep(hard ? 240 : 620, 0.08);
   }
   threatened() {
+    // Analytic impact point + countdown under the real physics:
+    // x(t)=x+vx*sf*t, y(t)=y+vy*sf*t+230*sf^2*t^2 (vy += 460*sf).
+    const sf = speedFactor(waveOf(Math.min(this.elapsed, 59.9))) *
+      (this.elapsed < this.slowUntil ? 0.55 : 1);
     const out = [];
     for (const c of this.comets) {
       if (c.dead || c.vy <= 0) continue;
       if (Math.abs(c.x - this.catX) <= 150 && !c.targetRoof) continue;
-      let ix = c.x, iy = c.y;
-      for (let i = 0; i <= 24; i++) {
-        const dt = i * 0.06, px = c.x + c.vx * dt, py = c.y + c.vy * dt + 230 * dt * dt;
-        if (py > ROOF_Y || px < 8 || px > 1016) break;
-        ix = px; iy = py;
-      }
-      const b = [...this.city].sort((a, b2) =>
-        Math.abs(a.x + a.w / 2 - ix) - Math.abs(b2.x + b2.w / 2 - ix))[0];
-      if (b) out.push({ comet: c, building: b, impactX: ix, impactY: iy });
+      const a = 230 * sf * sf, bq = c.vy * sf, cq = c.y - ROOF_Y;
+      const impactIn = Math.max(0, (-bq + Math.sqrt(bq * bq - 4 * a * cq)) / (2 * a));
+      const ix = Math.max(8, Math.min(1016, c.x + c.vx * sf * impactIn));
+      const b = [...this.city].sort((a2, b2) =>
+        Math.abs(a2.x + a2.w / 2 - ix) - Math.abs(b2.x + b2.w / 2 - ix))[0];
+      if (b) out.push({ comet: c, building: b, impactX: ix, impactY: ROOF_Y, impactIn });
     }
     return out;
   }
-  drawImpactRoof(ctx, ix, t) {
-    // polish75 (gate91 concreteness): the roof this comet will
-    // smash, drawn BIG in-world at the trajectory's impact point —
-    // a house silhouette on the parapet with its roof already
-    // split in two tilted halves, one thick glowing crack down
-    // the face, debris chunks and a red target ellipse. This is
-    // the live telegraph for the lowest threatened comet (which
-    // roof is at stake), not staged decoration: no text, the
-    // consequence is the picture. Sized for the 384 squash:
-    // 240x150 source, crack 14px, debris >=24px.
-    const base = ROOF_Y + 4, w = 248, h = 176;
+  drawImpactRoof(ctx, ix, t, impactIn = 9) {
+    // polish76 (gate92 zoom): the roof this comet will smash,
+    // drawn HUGE in-world at the trajectory's impact point so the
+    // consequence registers in the 192x80 duel play tile: house
+    // 448 wide (84px in tile, >1/3), crack 28px (5px+ in tile),
+    // split tilted roof halves, lit windows, debris, red target
+    // ellipse — and ONE explicit impact countdown banner on the
+    // facade (ROOF IN 0.5s, the real analytic timer from
+    // threatened(); caizhao countdown mechanism, no new text
+    // zone). Live telegraph for the lowest threatened comet.
+    const base = ROOF_Y + 4, w = 448, h = 264;
     const x0 = Math.max(8, Math.min(W - w - 8, ix - w / 2)), cx = x0 + w / 2;
     const top = base - h;
     // red target ellipse on the roof plane
-    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-    ctx.setLineDash([34, 20]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 16;
-    ctx.beginPath(); ctx.ellipse(cx, base + 10, 138, 24, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.setLineDash([52, 30]); ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 22;
+    ctx.beginPath(); ctx.ellipse(cx, base + 12, 238, 30, 0, 0, 7); ctx.stroke();
     ctx.setLineDash([]); ctx.shadowBlur = 0;
     // ember glow pooled at the base
-    const ember = ctx.createRadialGradient(cx, base, 6, cx, base, 170);
+    const ember = ctx.createRadialGradient(cx, base, 8, cx, base, 280);
     ember.addColorStop(0, 'rgba(255,110,60,.55)'); ember.addColorStop(1, 'rgba(255,110,60,0)');
-    ctx.fillStyle = ember; ctx.fillRect(cx - 170, base - 60, 340, 70);
-    // house body: dark facade, lit windows, thick ink outline
+    ctx.fillStyle = ember; ctx.fillRect(cx - 280, base - 90, 560, 100);
+    // house body: bright facade, thick gold outline (reads at tile)
     const body = ctx.createLinearGradient(x0, top, x0 + w, base);
-    body.addColorStop(0, '#6a34c0'); body.addColorStop(1, '#2a1470');
-    ctx.fillStyle = body; ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 7;
+    body.addColorStop(0, '#7a3fd0'); body.addColorStop(1, '#33187e');
+    ctx.fillStyle = body; ctx.strokeStyle = '#ffb02a'; ctx.lineWidth = 10;
     ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.roundRect(x0 + 26, top + 62, w - 52, h - 62, 8); ctx.fill(); ctx.stroke();
-    for (const [wx, wy, lit] of [[-72, 84, 1], [-30, 84, 0], [34, 84, 1], [72, 84, 1],
-      [-72, 118, 1], [40, 118, 0], [74, 118, 1]]) {
-      ctx.fillStyle = lit ? 'rgba(255,224,110,.95)' : 'rgba(90,80,140,.55)';
-      ctx.fillRect(cx + wx - 13, top + wy + 18, 26, 30);
-    }
-    // door, split by the crack line
-    ctx.fillStyle = 'rgba(4,0,24,.9)';
-    ctx.fillRect(cx - 17, base - 46, 34, 46);
+    ctx.beginPath(); ctx.roundRect(x0 + 42, top + 104, w - 84, h - 104, 12); ctx.fill(); ctx.stroke();
     // split roof: two tilted slabs parted at the ridge, jagged
     // broken edges facing the gap the comet is diving into
     for (const sd of [-1, 1]) {
-      ctx.save(); ctx.translate(cx, top + 58); ctx.rotate(sd * 0.16);
-      ctx.fillStyle = sd < 0 ? '#8a2a6e' : '#a8325e';
-      ctx.strokeStyle = 'rgba(4,0,24,.95)'; ctx.lineWidth = 8;
+      ctx.save(); ctx.translate(cx, top + 96); ctx.rotate(sd * 0.15);
+      ctx.fillStyle = sd < 0 ? '#9a2f7c' : '#bc3868';
+      ctx.strokeStyle = 'rgba(4,0,24,.95)'; ctx.lineWidth = 12;
       ctx.beginPath();
-      ctx.moveTo(sd * 8, -52);            // broken ridge end
-      ctx.lineTo(sd * 128, 16);           // eave
-      ctx.lineTo(sd * 118, 34);
-      ctx.lineTo(sd * 26, -14);           // underside back to gap
-      ctx.lineTo(sd * 14, -30);           // jagged tooth
+      ctx.moveTo(sd * 14, -90);           // broken ridge end
+      ctx.lineTo(sd * 222, 26);           // eave
+      ctx.lineTo(sd * 204, 56);
+      ctx.lineTo(sd * 44, -22);           // underside back to gap
+      ctx.lineTo(sd * 24, -50);           // jagged tooth
       ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,214,130,.8)'; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.moveTo(sd * 12, -48); ctx.lineTo(sd * 122, 14); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,214,130,.9)'; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(sd * 20, -84); ctx.lineTo(sd * 212, 22); ctx.stroke();
       ctx.restore();
     }
-    // one thick glowing crack: ridge gap -> door, zigzag
-    ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 14; ctx.lineCap = 'round';
-    ctx.lineJoin = 'round'; ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 20;
+    // countdown banner across the facade: the ONE impact readout,
+    // tied to this roof, real seconds to impact (0.1s resolution)
+    const urgent = impactIn <= 0.6;
+    ctx.fillStyle = urgent && Math.sin(t * 14) > 0 ? '#ff1744' : '#d9043d';
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6;
+    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.roundRect(x0 + 30, top + 122, w - 60, 74, 18); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    this.drawHouseIcon(ctx, x0 + 76, top + 159, 1.7, '#ffffff');
+    this.fitText(ctx, `ROOF IN ${impactIn.toFixed(1)}s`, cx + 26, top + 161, 66, w - 170, '#ffffff', 'center', 1);
+    // lit windows + door below the banner
+    for (const [wx, lit] of [[-150, 1], [-92, 1], [92, 1], [150, 0]]) {
+      ctx.fillStyle = lit ? 'rgba(255,224,110,.97)' : 'rgba(90,80,140,.55)';
+      ctx.fillRect(cx + wx - 22, top + 212, 44, 42);
+    }
+    ctx.fillStyle = 'rgba(4,0,24,.92)';
+    ctx.fillRect(cx - 28, base - 66, 56, 66);
+    // one thick glowing crack: ridge gap -> banner, then door
+    ctx.strokeStyle = '#ffd76a'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 26; ctx.lineWidth = 28;
     ctx.beginPath();
     ctx.moveTo(cx, top + 14);
-    ctx.lineTo(cx - 26, top + 56); ctx.lineTo(cx + 20, top + 88);
-    ctx.lineTo(cx - 14, top + 118); ctx.lineTo(cx + 4, base - 40);
+    ctx.lineTo(cx - 13, top + 52); ctx.lineTo(cx + 10, top + 84);
+    ctx.lineTo(cx - 6, top + 124);
+    ctx.stroke();
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, top + 194); ctx.lineTo(cx - 6, top + 228);
+    ctx.lineTo(cx + 4, base - 62);
     ctx.stroke(); ctx.shadowBlur = 0;
-    // debris chunks frozen off the broken ridge (>=24px source)
-    for (const [dx, dy, s, rot, col] of [[-96, 6, 30, 0.5, '#8a5ae0'],
-      [88, -6, 26, -0.4, '#ffb02a'], [-52, -26, 24, 0.9, '#a8325e'],
-      [58, 22, 24, 0.3, '#8a5ae0']]) {
+    // debris chunks frozen off the broken ridge (>=40px source)
+    for (const [dx, dy, s, rot, col] of [[-118, 16, 40, 0.35, '#8a5ae0'],
+      [112, 2, 36, -0.25, '#ffb02a'], [-56, -26, 32, 0.6, '#bc3868']]) {
       ctx.save(); ctx.translate(cx + dx, top + dy); ctx.rotate(rot + Math.sin(t * 2 + dx) * 0.04);
-      ctx.fillStyle = col; ctx.strokeStyle = 'rgba(4,0,24,.9)'; ctx.lineWidth = 5;
-      ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 10;
+      ctx.fillStyle = col; ctx.strokeStyle = 'rgba(4,0,24,.9)'; ctx.lineWidth = 7;
+      ctx.shadowColor = '#ff7a3c'; ctx.shadowBlur = 12;
       ctx.fillRect(-s / 2, -s / 3, s, s * 0.66); ctx.strokeRect(-s / 2, -s / 3, s, s * 0.66);
       ctx.restore();
     }
@@ -740,10 +756,15 @@ export class HeadbuttComet60 {
     // --- foreground rooftop plane ---
     this.drawRoofPlane(ctx, t, cover);
     if (this.mode === 'playing' || this.mode === 'paused') {
-      // polish75: cracked-roof consequence at the lowest
-      // threatened comet's impact point (trajectory terminus)
+      // polish76: zoomed cracked-roof consequence + countdown at
+      // the lowest threatened comet's impact point; its dotted
+      // trajectory terminates at the split ridge, not the base
       const th = this.threatened().sort((a, b) => b.comet.y - a.comet.y)[0];
-      if (th) this.drawImpactRoof(ctx, th.impactX, t);
+      for (const c of this.comets) c.arcFloor = ROOF_Y;
+      if (th) {
+        th.comet.arcFloor = ROOF_Y + 4 - 264 + 42;
+        this.drawImpactRoof(ctx, th.impactX, t, th.impactIn);
+      }
     }
     // polish73 (gate89): roof-smash house DROPPED — it sat hidden
     // behind the stakes pill (supporting detail, not a first-screen
@@ -986,25 +1007,23 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right: stakes verbatim, depth counts
-    // enlarged toward rival cover scale (caizhao 5/7/6 counts are
-    // cover-size; gate82 ours sat small in the stakes band).
-    // Real counts: 6 waves, 3 shop power-ups, boss HP 3 perfects.
+    // Stakes pill bottom-right, DE-STACKED (polish76, gate92
+    // kiarash/brew90 "busier… pills crowd the art"): ONE flat
+    // fill, no gold divider, no two-tone gradient — the p75
+    // divider+split made one pill read as two stacked pills.
+    // Stakes verbatim dominant, depth counts subordinate in the
+    // same pill. Real counts: 6 waves, 3 shop toys, boss HP 3.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
-    const stakeGrad = ctx.createLinearGradient(0, 546, 0, 624);
-    stakeGrad.addColorStop(0, '#e8104f'); stakeGrad.addColorStop(0.5, '#c20843');
-    stakeGrad.addColorStop(0.51, '#140638'); stakeGrad.addColorStop(1, '#1e0a52');
-    this.pill(ctx, 392, 546, 608, 78, stakeGrad);
+    this.pill(ctx, 392, 546, 608, 78, '#c20843');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.roundRect(392, 546, 608, 78, 39); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(392, 546, 608, 10);
-    ctx.fillStyle = '#ffd76a'; ctx.fillRect(392, 585, 608, 4);
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
-    this.drawHouseIcon(ctx, 428, 566, 1.1);
-    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 722, 567, 33, 500, '#ffffff', 'center', 1);
-    this.fitText(ctx, '6 WAVES · 3 TOYS · BOSS HP 3', 696, 607, 40, 560, '#ffe45e', 'center', 2);
+    this.drawHouseIcon(ctx, 428, 570, 1.1);
+    this.fitText(ctx, 'EVERY MISS SMASHES 1 OF 24 ROOFS', 726, 570, 38, 538, '#ffffff', 'center', 1);
+    this.fitText(ctx, '6 WAVES · 3 TOYS · BOSS HP 3', 696, 606, 28, 560, '#ffe45e', 'center', 2);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
