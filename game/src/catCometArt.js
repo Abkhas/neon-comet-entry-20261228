@@ -175,7 +175,8 @@ export function drawLeapCat(ctx, o) {
     ctx.lineTo(-hr * 0.84, 22 + i * 26); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   const hg = ctx.createLinearGradient(-hr, -hr, hr, hr);
-  if (gloss > 2) { hg.addColorStop(0, '#ff6ff5'); hg.addColorStop(0.4, '#cc1aff'); hg.addColorStop(0.78, '#7a00e0'); hg.addColorStop(1, '#4a00a8'); } // polish88 gloss3 saturated fur
+  if (gloss > 3) { hg.addColorStop(0, '#ff7df7'); hg.addColorStop(0.4, '#d61fff'); hg.addColorStop(0.78, '#8500e8'); hg.addColorStop(1, '#5200b8'); } // polish91 gloss4 brighter saturated fur
+  else if (gloss > 2) { hg.addColorStop(0, '#ff6ff5'); hg.addColorStop(0.4, '#cc1aff'); hg.addColorStop(0.78, '#7a00e0'); hg.addColorStop(1, '#4a00a8'); } // polish88 gloss3 saturated fur
   else { hg.addColorStop(0, '#f58dff'); hg.addColorStop(0.4, '#b84dff'); hg.addColorStop(0.78, '#6d24cc'); hg.addColorStop(1, '#48148f'); }
   ctx.beginPath(); ctx.ellipse(0, 0, hr, hr * 0.92, 0, 0, 7);
   ctx.fillStyle = hg; ctx.fill();
@@ -184,8 +185,8 @@ export function drawLeapCat(ctx, o) {
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 4, hr * 0.92 - 4, 0, 0, 7); ctx.clip();
   // warm comet key-light pool on forehead + cheek (front/top)
   const key = ctx.createRadialGradient(hr * 0.72, -hr * 0.55, 6, hr * 0.72, -hr * 0.55, hr * 1.5);
-  key.addColorStop(0, gloss > 2 ? 'rgba(255,195,60,.66)' : gloss > 1 ? 'rgba(255,224,150,.48)' : 'rgba(255,214,130,.34)'); // polish86 gloss2 / polish88 gloss3 saturated key
-  key.addColorStop(0.45, gloss > 2 ? 'rgba(255,120,20,.34)' : gloss > 1 ? 'rgba(255,160,80,.30)' : 'rgba(255,150,70,.22)');
+  key.addColorStop(0, gloss > 3 ? 'rgba(255,190,50,.72)' : gloss > 2 ? 'rgba(255,195,60,.66)' : gloss > 1 ? 'rgba(255,224,150,.48)' : 'rgba(255,214,130,.34)'); // polish86 gloss2 / polish88 gloss3 / polish91 gloss4 saturated key
+  key.addColorStop(0.45, gloss > 3 ? 'rgba(255,110,15,.38)' : gloss > 2 ? 'rgba(255,120,20,.34)' : gloss > 1 ? 'rgba(255,160,80,.30)' : 'rgba(255,150,70,.22)');
   key.addColorStop(1, 'rgba(255,150,70,0)');
   ctx.fillStyle = key; ctx.fillRect(-hr, -hr, hr * 2, hr * 2);
   // cool shadow wrapping the back of the head
@@ -198,8 +199,8 @@ export function drawLeapCat(ctx, o) {
     ctx.globalCompositeOperation = 'source-over';
   }
   // gloss specular
-  ctx.fillStyle = gloss > 1 ? 'rgba(255,255,255,.84)' : 'rgba(255,255,255,.72)'; // polish86 gloss2 specular lift
-  ctx.beginPath(); ctx.ellipse(-hr * 0.30, -hr * 0.58, hr * (gloss > 2 ? 0.42 : gloss > 1 ? 0.64 : 0.58), hr * (gloss > 2 ? 0.17 : gloss > 1 ? 0.25 : 0.22), -0.45, 0, 7); // polish88 gloss3 tighter specular ctx.fill();
+  ctx.fillStyle = gloss > 3 ? 'rgba(255,255,255,.92)' : gloss > 1 ? 'rgba(255,255,255,.84)' : 'rgba(255,255,255,.72)'; // polish86 gloss2 / polish91 gloss4 specular lift
+  ctx.beginPath(); ctx.ellipse(-hr * 0.30, -hr * 0.58, hr * (gloss > 3 ? 0.38 : gloss > 2 ? 0.42 : gloss > 1 ? 0.64 : 0.58), hr * (gloss > 3 ? 0.15 : gloss > 2 ? 0.17 : gloss > 1 ? 0.25 : 0.22), -0.45, 0, 7); // polish88 gloss3 tighter specular ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,1)';
   ctx.beginPath(); ctx.ellipse(-hr * 0.42, -hr * 0.66, hr * 0.32, hr * 0.13, -0.45, 0, 7); ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.5)';
@@ -212,9 +213,9 @@ export function drawLeapCat(ctx, o) {
   ctx.fillStyle = 'rgba(255,255,255,.75)';
   ctx.beginPath(); ctx.arc(-hr * 0.70, -hr * 0.28, hr * 0.07, 0, 7); ctx.fill();
   // rosy cheek + cream muzzle
-  ctx.fillStyle = gloss > 2 ? 'rgba(255,45,170,.62)' : 'rgba(255,110,190,.55)'; // polish88 gloss3 cheek
+  ctx.fillStyle = gloss > 3 ? 'rgba(255,30,165,.70)' : gloss > 2 ? 'rgba(255,45,170,.62)' : 'rgba(255,110,190,.55)'; // polish88 gloss3 / polish91 gloss4 cheek
   ctx.beginPath(); ctx.ellipse(-hr * 0.52, hr * 0.34, 24, 14, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = gloss > 2 ? '#ffc7ec' : '#ffe9f6'; // polish88 gloss3 muzzle
+  ctx.fillStyle = gloss > 3 ? '#ffb8e6' : gloss > 2 ? '#ffc7ec' : '#ffe9f6'; // polish88 gloss3 / polish91 gloss4 muzzle
   ctx.beginPath(); ctx.ellipse(hr * 0.42, hr * 0.42, hr * 0.52, hr * 0.4, 0, 0, 7); ctx.fill();
   const mz = ctx.createLinearGradient(0, hr * 0.1, 0, hr * 0.85);
   mz.addColorStop(0, 'rgba(255,255,255,0)'); mz.addColorStop(1, 'rgba(190,120,190,.38)');
@@ -223,7 +224,7 @@ export function drawLeapCat(ctx, o) {
   ctx.strokeStyle = 'rgba(22,3,56,.85)'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.ellipse(hr * 0.42, hr * 0.42, hr * 0.52, hr * 0.4, 0, 0, 7); ctx.stroke();
   // rim: teal back/top, warm front
-  ctx.lineCap = 'round'; ctx.lineWidth = gloss > 1 ? 19 : gloss ? 15 : 10; // polish86 gloss2 head rim lift
+  ctx.lineCap = 'round'; ctx.lineWidth = gloss > 3 ? 21 : gloss > 1 ? 19 : gloss ? 15 : 10; // polish86 gloss2 / polish91 gloss4 head rim lift
   ctx.strokeStyle = gloss > 2 ? 'rgba(30,230,255,1)' : 'rgba(170,252,255,1)'; ctx.shadowColor = '#37f4ff'; ctx.shadowBlur = gloss > 1 ? 44 : gloss ? 32 : 18; // polish88 gloss3 saturated teal rim
   ctx.beginPath(); ctx.ellipse(0, 0, hr - 3, hr * 0.92 - 3, 0, Math.PI * 0.72, Math.PI * 1.52); ctx.stroke();
   ctx.strokeStyle = gloss > 2 ? 'rgba(255,175,35,1)' : gloss > 1 ? 'rgba(255,228,170,1)' : 'rgba(255,205,120,.98)'; ctx.shadowColor = '#ffb02a'; // polish88 gloss3 saturated warm rim
@@ -255,9 +256,9 @@ export function drawLeapCat(ctx, o) {
     ctx.strokeStyle = INK; ctx.lineWidth = 6 * s; ctx.stroke();
     if (!blink) {
       // iris + pupil centred: direct eye contact with the viewer
-      ctx.fillStyle = '#0b6fa8';
+      ctx.fillStyle = gloss > 3 ? '#0a86c8' : '#0b6fa8'; // polish91 gloss4 iris
       ctx.beginPath(); ctx.ellipse(ex, ey - 1 * s, 21 * s, 33 * s, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#37c8e8';
+      ctx.fillStyle = gloss > 3 ? '#4fe3ff' : '#37c8e8'; // polish91 gloss4 iris gloss
       ctx.beginPath(); ctx.ellipse(ex, ey - 10 * s, 14 * s, 20 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#0a0220';
       ctx.beginPath(); ctx.ellipse(ex, ey - 2 * s, 11 * s, 26 * s, 0, 0, 7); ctx.fill();
@@ -304,7 +305,7 @@ export function drawLeapCat(ctx, o) {
   if (gloss > 2) { // polish88 gloss3 full-face saturation pass (hue+luminance locked, advice: shadow-side chroma, no hue shift); eye whites stay white
     ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, hr, hr * 0.92, 0, 0, 7); ctx.clip();
     ctx.globalCompositeOperation = 'saturation';
-    ctx.fillStyle = 'rgba(255,0,255,.96)'; ctx.fillRect(-hr, -hr, hr * 2, hr * 2);
+    ctx.fillStyle = gloss > 3 ? 'rgba(255,0,255,1)' : 'rgba(255,0,255,.96)'; ctx.fillRect(-hr, -hr, hr * 2, hr * 2); // polish91 gloss4
     ctx.restore();
   }
   ctx.restore(); // head
@@ -345,7 +346,8 @@ export function drawMotherComet(ctx, c, t) {
   ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(0, 0, r * 1.6, 0, 7); ctx.fill();
   // rocky sphere, warm key top-left, deep red terminator bottom-right
   const g = ctx.createRadialGradient(-r * 0.34, -r * 0.4, r * 0.08, 0, 0, r * 1.08);
-  if (c.gloss > 2) { g.addColorStop(0, '#ffec4d'); g.addColorStop(0.30, '#ffaa00'); g.addColorStop(0.62, '#ff5c00'); g.addColorStop(0.86, '#e82e00'); g.addColorStop(1, '#a81400'); } // polish88 gloss3 saturated sphere
+  if (c.gloss > 3) { g.addColorStop(0, '#fff04d'); g.addColorStop(0.30, '#ffb300'); g.addColorStop(0.62, '#ff6600'); g.addColorStop(0.86, '#f03200'); g.addColorStop(1, '#b81a00'); } // polish91 gloss4 brighter saturated sphere
+  else if (c.gloss > 2) { g.addColorStop(0, '#ffec4d'); g.addColorStop(0.30, '#ffaa00'); g.addColorStop(0.62, '#ff5c00'); g.addColorStop(0.86, '#e82e00'); g.addColorStop(1, '#a81400'); } // polish88 gloss3 saturated sphere
   else { g.addColorStop(0, '#fff6d8'); g.addColorStop(0.30, '#ffb02a'); g.addColorStop(0.62, '#ff6a1a'); g.addColorStop(0.86, '#e83a12'); g.addColorStop(1, '#a81e08'); }
   ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = g;
   ctx.shadowColor = '#ff5a2a'; ctx.shadowBlur = 42; ctx.fill(); ctx.shadowBlur = 0;
@@ -375,14 +377,14 @@ export function drawMotherComet(ctx, c, t) {
     ctx.globalCompositeOperation = 'source-over';
   }
   // gloss
-  ctx.fillStyle = c.gloss > 1 ? 'rgba(255,255,255,.96)' : c.gloss ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.75)'; // polish86 gloss2 specular lift
-  ctx.beginPath(); ctx.ellipse(-r * 0.42, -r * 0.56, r * (c.gloss > 2 ? 0.30 : c.gloss > 1 ? 0.44 : c.gloss ? 0.38 : 0.3), r * (c.gloss > 2 ? 0.15 : c.gloss > 1 ? 0.21 : c.gloss ? 0.18 : 0.14), -0.55, 0, 7); // polish88 gloss3 tighter specular ctx.fill();
+  ctx.fillStyle = c.gloss > 3 ? 'rgba(255,255,255,.98)' : c.gloss > 1 ? 'rgba(255,255,255,.96)' : c.gloss ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.75)'; // polish86 gloss2 / polish91 gloss4 specular lift
+  ctx.beginPath(); ctx.ellipse(-r * 0.42, -r * 0.56, r * (c.gloss > 3 ? 0.27 : c.gloss > 2 ? 0.30 : c.gloss > 1 ? 0.44 : c.gloss ? 0.38 : 0.3), r * (c.gloss > 3 ? 0.13 : c.gloss > 2 ? 0.15 : c.gloss > 1 ? 0.21 : c.gloss ? 0.18 : 0.14), -0.55, 0, 7); // polish88 gloss3 tighter specular ctx.fill();
   ctx.fillStyle = 'rgba(255,255,255,.95)';
   ctx.beginPath(); ctx.ellipse(-r * 0.48, -r * 0.62, r * 0.13, r * 0.06, -0.55, 0, 7); ctx.fill();
   ctx.restore();
   ctx.beginPath(); ctx.arc(0, 0, r, 0, 7);
   ctx.strokeStyle = '#2a0518'; ctx.lineWidth = Math.max(7, r * 0.075); ctx.stroke();
-  ctx.strokeStyle = c.gloss > 2 ? 'rgba(255,190,55,1)' : 'rgba(255,230,170,1)'; ctx.lineWidth = Math.max(4, r * (c.gloss > 1 ? 0.078 : c.gloss ? 0.062 : 0.042)); // polish88 gloss3 saturated rim ctx.lineCap = 'round'; // polish86 gloss2 rim lift
+  ctx.strokeStyle = c.gloss > 2 ? 'rgba(255,190,55,1)' : 'rgba(255,230,170,1)'; ctx.lineWidth = Math.max(4, r * (c.gloss > 3 ? 0.090 : c.gloss > 1 ? 0.078 : c.gloss ? 0.062 : 0.042)); // polish88 gloss3 / polish91 gloss4 saturated rim ctx.lineCap = 'round'; // polish86 gloss2 rim lift
   ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = c.gloss > 1 ? 38 : c.gloss ? 26 : 12;
   ctx.beginPath(); ctx.arc(0, 0, r - ctx.lineWidth, Math.PI * 0.78, Math.PI * 1.42); ctx.stroke();
   ctx.shadowBlur = 0;
@@ -468,9 +470,10 @@ export function drawMotherComet(ctx, c, t) {
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,.55)';
   ctx.fillRect(-cw / 2 + 4, -ch * 0.6, cw * 0.2, ch * 0.52);
-  for (const [jx, col] of [[-0.3, '#ff2f96'], [0, '#37f4ff'], [0.3, '#5dff9d']]) {
+  for (const [jx, col] of [[-0.3, c.gloss > 3 ? '#ff1493' : '#ff2f96'], [0, c.gloss > 3 ? '#00e5ff' : '#37f4ff'], [0.3, c.gloss > 3 ? '#00ff88' : '#5dff9d']]) { // polish91 gloss4 crown gems
     ctx.fillStyle = col; ctx.strokeStyle = '#5a3200'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(cw * jx, -ch * 0.18, r * 0.055, 0, 7); ctx.fill(); ctx.stroke();
+    if (c.gloss > 3) { ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(cw * jx - r * 0.018, -ch * 0.18 - r * 0.02, r * 0.016, 0, 7); ctx.fill(); }
   }
   ctx.strokeStyle = 'rgba(90,50,0,.9)'; ctx.lineWidth = Math.max(3, r * 0.03); ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(-cw * 0.05, -ch * 0.98); ctx.lineTo(cw * 0.06, -ch * 0.55);
@@ -479,7 +482,7 @@ export function drawMotherComet(ctx, c, t) {
   if (c.gloss > 2) { // polish88 gloss3 full-face saturation pass (hue+luminance locked); fangs/eye whites stay near-white
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.clip();
     ctx.globalCompositeOperation = 'saturation';
-    ctx.fillStyle = 'rgba(255,90,0,.96)'; ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.fillStyle = c.gloss > 3 ? 'rgba(255,90,0,1)' : 'rgba(255,90,0,.96)'; ctx.fillRect(-r, -r, r * 2, r * 2); // polish91 gloss4
     ctx.restore();
   }
   ctx.restore();

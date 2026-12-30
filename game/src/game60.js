@@ -876,7 +876,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 3 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish86 gloss 1->2, polish88 gloss 2->3 face saturation lift, cover only
+      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.127, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 4 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish86 gloss 1->2, polish88 gloss 2->3, polish91 gloss 3->4 face gloss/saturation lift, cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -889,7 +889,7 @@ export class HeadbuttComet60 {
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 3 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3 face saturation/contrast lift (gate104)
+      c.gloss = cover ? 4 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3; polish91 gloss 3->4 face gloss/saturation lift (gate107)
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
@@ -1009,36 +1009,44 @@ export class HeadbuttComet60 {
       // wider base bloom + tight white bloom + fat white rim drawn
       // BEFORE the fill (visible ring, counters stay open). Same
       // geometry/wording/positions/sizes; cover-only (drawCoverHud).
-      ctx.save(); ctx.globalAlpha = 0.65;
+      // polish91 (gate107): title saturation/gloss lift toward p84
+      // class, white-hot identity kept (hold 10%->7%, saturated stops
+      // earlier/deeper, solid gloss cap -> fading specular band,
+      // thinner brighter rim, less white bloom wash); same geometry.
+      ctx.save(); ctx.globalAlpha = 0.72;
       ctx.shadowColor = base; ctx.shadowBlur = 44; ctx.fillStyle = base;
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.globalAlpha = 0.50;
+      ctx.save(); ctx.globalAlpha = 0.34;
       ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffffff';
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 9;
-      ctx.strokeStyle = 'rgba(255,255,255,.90)';
-      ctx.shadowColor = 'rgba(255,255,255,.90)'; ctx.shadowBlur = 10;
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(255,255,255,.96)';
+      ctx.shadowColor = 'rgba(255,255,255,.96)'; ctx.shadowBlur = 10;
       ctx.strokeText(str, 28, y); ctx.restore();
       const tg = ctx.createLinearGradient(0, y - 60, 0, y + 60);
-      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.10, '#ffffff');
-      tg.addColorStop(0.34, top); tg.addColorStop(0.60, mid);
-      tg.addColorStop(0.78, base); tg.addColorStop(1, base);
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.07, '#ffffff');
+      tg.addColorStop(0.24, top); tg.addColorStop(0.48, mid);
+      tg.addColorStop(0.72, base); tg.addColorStop(1, base);
       ctx.fillStyle = tg; ctx.fillText(str, 28, y);
-      // hard gloss cap + dark lower bevel: letters read as glossy objects
-      ctx.fillStyle = 'rgba(255,255,255,.98)';
-      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 40); ctx.clip();
+      // fading gloss specular band + dark lower bevel: glossy objects
+      const glossCap = ctx.createLinearGradient(0, y - 62, 0, y - 20);
+      glossCap.addColorStop(0, 'rgba(255,255,255,.95)');
+      glossCap.addColorStop(0.45, 'rgba(255,255,255,.50)');
+      glossCap.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = glossCap;
+      ctx.save(); ctx.beginPath(); ctx.rect(22, y - 62, 760, 42); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
       ctx.fillStyle = 'rgba(10,0,40,.28)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y + 34, 760, 30); ctx.clip();
       ctx.fillText(str, 28, y); ctx.restore();
-      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.fillStyle = 'rgba(255,255,255,.88)';
       ctx.save(); ctx.beginPath(); ctx.rect(22, y - 66, 800, 14); ctx.clip();
       ctx.fillText(str, 28, y - 2); ctx.restore();
-      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(str, 28, y);
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(str, 28, y);
     };
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.84, 1); ctx.translate(-36, 0);
-    titleLine('HEADBUTT', 80, '#fff7c0', '#ffa81c', '#ff7a00', '#c2187a');
-    titleLine('THE COMET', 190, '#ffd0ee', '#ff5fa0', '#ff0055', '#3a0a8a');
+    titleLine('HEADBUTT', 80, '#ffec70', '#ffa51c', '#ff6a00', '#c2187a'); // polish91 saturated stops
+    titleLine('THE COMET', 190, '#ffa8dc', '#ff3fa8', '#f50063', '#3a0a8a'); // polish91 saturated stops
     ctx.restore();
     // Instruction block: the exact registered reads (gate82 HOLD
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
