@@ -809,16 +809,16 @@ export class HeadbuttComet60 {
       ctx.save(); ctx.translate(710, 407); ctx.rotate(-0.10); ctx.scale(326, 250); // polish94 halo follows focal pair 0.96x
       ctx.globalCompositeOperation = 'screen';
       const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      halo.addColorStop(0, 'rgba(255,217,172,.55)');
-      halo.addColorStop(0.18, 'rgba(255,168,92,.44)');
-      halo.addColorStop(0.42, 'rgba(240,106,44,.26)');
-      halo.addColorStop(0.68, 'rgba(160,54,32,.10)');
+      halo.addColorStop(0, 'rgba(255,217,172,.61)'); // polish95 focal halo heat +10% rel, geometry/band unchanged
+      halo.addColorStop(0.18, 'rgba(255,168,92,.48)');
+      halo.addColorStop(0.42, 'rgba(240,106,44,.29)');
+      halo.addColorStop(0.68, 'rgba(160,54,32,.11)');
       halo.addColorStop(1, 'rgba(160,54,32,0)');
       ctx.fillStyle = halo;
       ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
       ctx.restore();
       const key = ctx.createRadialGradient(835, 381, 19, 835, 381, 442); // polish94: key follows half-dose shrunk comet
-      key.addColorStop(0, 'rgba(255,205,80,.50)'); key.addColorStop(0.45, 'rgba(255,110,40,.18)');
+      key.addColorStop(0, 'rgba(255,205,80,.55)'); key.addColorStop(0.45, 'rgba(255,110,40,.20)'); // polish95 key heat +10% rel
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -886,7 +886,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 481, y: 517, scale: 1.082, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 4 }); // polish94 half-dose focal shrink 0.96x anchored bottom-right +8/+12 (was 452,504 scale 1.127); gloss 4 cover only
+      drawLeapCat(ctx, { x: 481, y: 517, scale: 1.082, headScale: 1.16, pose: 'leap', t, facing: 1, gloss: 5 }); // polish94 geometry 0.96x +8/+12; polish95 gloss 5 focal heat cover only
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -895,11 +895,11 @@ export class HeadbuttComet60 {
         pose: this.pose(), t, facing: this.facing });
     }
     // --- burst at the impact ---
-    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big, this.burst.scale || 1);
+    if (this.burst && this.burst.until > t) drawStarburst(ctx, this.burst.x, this.burst.y, t, this.burst.big, this.burst.scale || 1, cover ? 1 : 0); // polish95 burst core hotter cover only
     // --- comets (boss faced, regulars plain) ---
     for (const c of this.comets) {
       if (c.dead) continue;
-      c.gloss = cover ? 4 : 0; // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3; polish91 gloss 3->4 face gloss/saturation lift (gate107)
+      c.gloss = cover ? 5 : 0; // polish95 gloss 5 focal heat cover only // polish80 focal gloss cover only; polish86 gloss 1->2; polish88 gloss 2->3; polish91 gloss 3->4 face gloss/saturation lift (gate107)
       if (c.boss) drawMotherComet(ctx, c, t);
       else drawComet(ctx, c, t);
     }
