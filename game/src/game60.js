@@ -131,7 +131,7 @@ export class HeadbuttComet60 {
       // caizhao "MAMA BITES IN 0.4 SEC" mechanism). Cat shifted
       // left defending the house edge; meter/HUD unchanged.
       this.comets = [
-        { x: 846, y: 196, vx: -176, vy: 258, r: 92, hazard: true, touchCd: 0, arcSf: 1.6 }];
+        { x: 788, y: 208, vx: -110, vy: 261, r: 106, hazard: true, touchCd: 0, arcSf: 1.6 }];
       this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
@@ -664,8 +664,10 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      sky.addColorStop(0, '#103a9e'); sky.addColorStop(0.42, '#1663c4');
-      sky.addColorStop(0.74, '#1e9fd8'); sky.addColorStop(0.92, '#e83aa8'); sky.addColorStop(1, '#ff5a26');
+      // polish77 (gate93 caizhao/snowflower "cooler, darker
+      // skyline / lower-contrast"): warm sunset sky, amber horizon
+      sky.addColorStop(0, '#2e1066'); sky.addColorStop(0.34, '#6d1a7e');
+      sky.addColorStop(0.58, '#c93a86'); sky.addColorStop(0.80, '#ff6a2a'); sky.addColorStop(1, '#ffb02a');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -696,24 +698,24 @@ export class HeadbuttComet60 {
       ctx.fillStyle = alert; ctx.fillRect(0, 0, W, H);
     }
     const horizon = ctx.createRadialGradient(512, 620, 60, 512, 620, 720);
-    horizon.addColorStop(0, cover ? 'rgba(0,210,235,.28)' : 'rgba(255,80,190,.3)');
+    horizon.addColorStop(0, cover ? 'rgba(255,150,50,.48)' : 'rgba(255,80,190,.3)');
     horizon.addColorStop(1, 'rgba(0,210,235,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // --- far parallax skyline + haze ---
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(14,40,100,.64)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(58,18,72,.58)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
         if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.5 : 0.4})` : `rgba(150,248,255,${cover ? 0.42 : 0.34})`;
+        ctx.fillStyle = wr() > 0.45 ? `rgba(255,210,90,${cover ? 0.85 : 0.4})` : `rgba(150,248,255,${cover ? 0.5 : 0.34})`;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(4,20,64,.24)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(80,20,60,.16)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -741,15 +743,15 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(2,14,48,.14)'); wash.addColorStop(0.55, 'rgba(2,18,54,.42)');
-      wash.addColorStop(1, 'rgba(1,6,34,.44)');
+      wash.addColorStop(0, 'rgba(40,8,40,.10)'); wash.addColorStop(0.55, 'rgba(46,10,44,.30)');
+      wash.addColorStop(1, 'rgba(30,6,30,.34)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
-      stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
-      stage.addColorStop(1, 'rgba(0,170,230,0)');
+      stage.addColorStop(0, 'rgba(255,170,60,.34)'); stage.addColorStop(0.55, 'rgba(255,110,50,.14)');
+      stage.addColorStop(1, 'rgba(255,110,50,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(842, 384, 20, 842, 384, 460);
-      key.addColorStop(0, 'rgba(255,205,80,.62)'); key.addColorStop(0.45, 'rgba(255,110,40,.22)');
+      key.addColorStop(0, 'rgba(255,215,90,.72)'); key.addColorStop(0.45, 'rgba(255,110,40,.28)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -816,7 +818,15 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
+      // polish77: warm rim-light halo so cat pops off sunset skyline
+      const rim = ctx.createRadialGradient(580, 360, 60, 580, 360, 300);
+      rim.addColorStop(0, 'rgba(255,190,70,.38)'); rim.addColorStop(0.7, 'rgba(255,120,40,.14)');
+      rim.addColorStop(1, 'rgba(255,120,40,0)');
+      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(580, 360, 300, 0, 7); ctx.fill();
       drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1 });
+      ctx.strokeStyle = 'rgba(255,205,90,.7)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.shadowColor = '#ff9a2a'; ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.arc(572, 368, 116, -1.05, 0.35); ctx.stroke(); ctx.shadowBlur = 0;
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -992,7 +1002,10 @@ export class HeadbuttComet60 {
     // the ear art on the hard scrim, height/read size unchanged.
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
     segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 45);
-    segLine([{ t: 'RELEASE IN', col: '#ffffff' }, { t: ' GOLD', col: '#ffe600' }], 36, 312, 45);
+    // polish77 (gate93 caizhao one-line rule): consequence in the
+    // same breath, same element, no new zone — GOLD + ROOFS tied
+    segLine([{ t: 'RELEASE ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' },
+      { t: ', SAVE ', col: '#ffffff' }, { t: 'ROOFS', col: '#ff5d7a' }], 36, 312, 37);
     ctx.restore();
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;

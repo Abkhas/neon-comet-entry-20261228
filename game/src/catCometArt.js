@@ -578,14 +578,33 @@ export function drawComet(ctx, c, t) {
     }
     if (tEnd - tStart > 0.04) {
       const [sx, sy] = pos(tStart), [ex, ey] = pos(tEnd);
-      const pathLen = Math.hypot(ex - sx, ey - sy);
-      const n = Math.max(c.hazard ? 3 : 2, Math.min(6, Math.round(pathLen / 62)));
-      for (let i = 0; i < n; i++) {
-        const [px, py] = pos(tStart + (tEnd - tStart) * (i + 0.5) / n);
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(20,2,24,.95)';
-        ctx.lineWidth = 7; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
-        ctx.beginPath(); ctx.arc(px, py, dia / 2, 0, 7); ctx.fill(); ctx.stroke();
+      if (c.hazard) {
+        // polish77 (gate93 brew90 text-heavy, dots 0/24): ONE thick
+        // glowing trajectory arc comet->roof replaces dot spend;
+        // scene read at 192x80 tile, countdown banner untouched
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const [lw, col, blur] of [[40, 'rgba(20,2,24,.9)', 0],
+          [32, 'rgba(255,140,30,.9)', 22], [19, '#ffd76a', 14], [9, '#ffffff', 0]]) {
+          ctx.strokeStyle = col; ctx.lineWidth = lw;
+          ctx.shadowColor = '#ff8a00'; ctx.shadowBlur = blur;
+          ctx.beginPath(); ctx.moveTo(sx, sy);
+          for (let i = 1; i <= 16; i++) {
+            const [px, py] = pos(tStart + (tEnd - tStart) * i / 16);
+            ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
         ctx.shadowBlur = 0;
+      } else {
+        const pathLen = Math.hypot(ex - sx, ey - sy);
+        const n = Math.max(2, Math.min(6, Math.round(pathLen / 62)));
+        for (let i = 0; i < n; i++) {
+          const [px, py] = pos(tStart + (tEnd - tStart) * (i + 0.5) / n);
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(20,2,24,.95)';
+          ctx.lineWidth = 7; ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(px, py, dia / 2, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
       }
       const aa = Math.atan2((c.vy + 460 * sf * tEnd) * sf, c.vx * sf);
       const as = c.hazard ? 44 : 30;
