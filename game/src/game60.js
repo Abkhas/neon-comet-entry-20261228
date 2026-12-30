@@ -131,7 +131,7 @@ export class HeadbuttComet60 {
       // caizhao "MAMA BITES IN 0.4 SEC" mechanism). Cat shifted
       // left defending the house edge; meter/HUD unchanged.
       this.comets = [
-        { x: 788, y: 208, vx: -110, vy: 261, r: 106, hazard: true, touchCd: 0, arcSf: 1.6 }];
+        { x: 788, y: 208, vx: -110, vy: 261, r: 106, hazard: true, touchCd: 0, arcSf: 1.6 }]; // polish78: r106 focal ported, palette p76 exact
       this.shards = [];
       this.popups = []; // +400 clutter cut: risk/reward pill carries the tile
       this.burst = null; this.shock = null; this.message = ''; this.messageUntil = 0;
@@ -664,10 +664,8 @@ export class HeadbuttComet60 {
     // --- sky: one time of day per moment (night / boss alert / dawn) ---
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (cover) {
-      // polish77 (gate93 caizhao/snowflower "cooler, darker
-      // skyline / lower-contrast"): warm sunset sky, amber horizon
-      sky.addColorStop(0, '#2e1066'); sky.addColorStop(0.34, '#6d1a7e');
-      sky.addColorStop(0.58, '#c93a86'); sky.addColorStop(0.80, '#ff6a2a'); sky.addColorStop(1, '#ffb02a');
+      sky.addColorStop(0, '#103a9e'); sky.addColorStop(0.42, '#1663c4');
+      sky.addColorStop(0.74, '#1e9fd8'); sky.addColorStop(0.92, '#e83aa8'); sky.addColorStop(1, '#ff5a26');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -698,24 +696,24 @@ export class HeadbuttComet60 {
       ctx.fillStyle = alert; ctx.fillRect(0, 0, W, H);
     }
     const horizon = ctx.createRadialGradient(512, 620, 60, 512, 620, 720);
-    horizon.addColorStop(0, cover ? 'rgba(255,150,50,.48)' : 'rgba(255,80,190,.3)');
+    horizon.addColorStop(0, cover ? 'rgba(0,210,235,.28)' : 'rgba(255,80,190,.3)');
     horizon.addColorStop(1, 'rgba(0,210,235,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // --- far parallax skyline + haze ---
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(58,18,72,.58)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(14,40,100,.64)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
         if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.45 ? `rgba(255,210,90,${cover ? 0.85 : 0.4})` : `rgba(150,248,255,${cover ? 0.5 : 0.34})`;
+        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.5 : 0.4})` : `rgba(150,248,255,${cover ? 0.42 : 0.34})`;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(80,20,60,.16)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(4,20,64,.24)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -743,15 +741,15 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(40,8,40,.10)'); wash.addColorStop(0.55, 'rgba(46,10,44,.30)');
-      wash.addColorStop(1, 'rgba(30,6,30,.34)');
+      wash.addColorStop(0, 'rgba(2,14,48,.14)'); wash.addColorStop(0.55, 'rgba(2,18,54,.42)');
+      wash.addColorStop(1, 'rgba(1,6,34,.44)');
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
-      stage.addColorStop(0, 'rgba(255,170,60,.34)'); stage.addColorStop(0.55, 'rgba(255,110,50,.14)');
-      stage.addColorStop(1, 'rgba(255,110,50,0)');
+      stage.addColorStop(0, 'rgba(0,235,255,.42)'); stage.addColorStop(0.55, 'rgba(0,170,230,.13)');
+      stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(842, 384, 20, 842, 384, 460);
-      key.addColorStop(0, 'rgba(255,215,90,.72)'); key.addColorStop(0.45, 'rgba(255,110,40,.28)');
+      key.addColorStop(0, 'rgba(255,205,80,.62)'); key.addColorStop(0.45, 'rgba(255,110,40,.22)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
     }
@@ -818,15 +816,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      // polish77: warm rim-light halo so cat pops off sunset skyline
-      const rim = ctx.createRadialGradient(580, 360, 60, 580, 360, 300);
-      rim.addColorStop(0, 'rgba(255,190,70,.38)'); rim.addColorStop(0.7, 'rgba(255,120,40,.14)');
-      rim.addColorStop(1, 'rgba(255,120,40,0)');
-      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(580, 360, 300, 0, 7); ctx.fill();
       drawLeapCat(ctx, { x: 466, y: 492, scale: 0.98, headScale: 1.16, pose: 'leap', t, facing: 1 });
-      ctx.strokeStyle = 'rgba(255,205,90,.7)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-      ctx.shadowColor = '#ff9a2a'; ctx.shadowBlur = 16;
-      ctx.beginPath(); ctx.arc(572, 368, 116, -1.05, 0.35); ctx.stroke(); ctx.shadowBlur = 0;
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -976,22 +966,34 @@ export class HeadbuttComet60 {
     // SPACE 12/16, RELEASE IN GOLD 15/16), GOLD in the exact meter
     // gold, SPACE as a filled keycap. Two short left-column lines,
     // clear of the face/ears; no third verb competing with PLAY.
-    const segLine = (parts, x0, y, size) => {
+    const segLine = (parts, x0, y, size, opts = {}) => {
       ctx.font = `900 ${size}px Arial, sans-serif`; ctx.textBaseline = 'middle';
       let x = x0;
       for (const part of parts) {
         const w = ctx.measureText(part.t).width;
-        if (part.key) { // SPACE as a physical keycap
-          ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8;
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.roundRect(x - 9, y - size * 0.72, w + 18, size * 1.44, 11); ctx.fill();
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = '#ffe600';
-          ctx.beginPath(); ctx.roundRect(x - 9, y + size * 0.44, w + 18, size * 0.28, 8); ctx.fill();
-          this.text(ctx, part.t, x + w / 2, y - 2, size, '#1a0b45', 'center', 0, true, 1, 40);
-          x += w + 20;
+        if (part.key) { // polish78: REAL physical keycap (gate94
+          // caizhao: plain white box = unstyled text selection) —
+          // dark navy beveled body, cyan rim, hard bottom lip/shadow
+          // slab, top gloss; reads as a key at 384, not a highlight
+          const kx = x - 16, ky = y - size * 0.78, kw = w + 34, kh = size * 1.56;
+          ctx.fillStyle = '#04081c'; // shadow slab / bottom lip
+          ctx.beginPath(); ctx.roundRect(kx, ky + 9, kw, kh, 12); ctx.fill();
+          const kg = ctx.createLinearGradient(0, ky, 0, ky + kh);
+          kg.addColorStop(0, '#35598f'); kg.addColorStop(0.45, '#16294e');
+          kg.addColorStop(1, '#0a1730');
+          ctx.fillStyle = kg;
+          ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, 12); ctx.fill();
+          ctx.strokeStyle = '#7fd8ff'; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.roundRect(kx + 2, ky + 2, kw - 4, kh - 4, 10); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,.34)'; // top gloss
+          ctx.beginPath(); ctx.roundRect(kx + 8, ky + 6, kw - 16, 9, 5); ctx.fill();
+          ctx.fillStyle = '#ffe600'; // gold bottom edge line
+          ctx.beginPath(); ctx.roundRect(kx + 8, ky + kh - 11, kw - 16, 5, 3); ctx.fill();
+          this.text(ctx, part.t, x + w / 2, y - 3, size, '#ffffff', 'center', 0, true, 1, 40);
+          x += w + 38;
         } else {
-          this.text(ctx, part.t, x, y, size, part.col, 'left', 6, true, 1, 12);
+          this.text(ctx, part.t, x, y, size, part.col, 'left',
+            opts.glow ?? 6, true, 1, opts.strokeDiv ?? 12);
           x += w + 4;
         }
       }
@@ -1002,10 +1004,13 @@ export class HeadbuttComet60 {
     // the ear art on the hard scrim, height/read size unchanged.
     ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
     segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 45);
-    // polish77 (gate93 caizhao one-line rule): consequence in the
-    // same breath, same element, no new zone — GOLD + ROOFS tied
+    // polish78 (gate94 isolate): ONLY the rule line ported from p77
+    // onto p76 exact palette (h2h p76 0.70 both-orders credited it;
+    // sunset rejected busy 10/22) — weight fixed vs brew90 "muddy":
+    // 38px (up from 37), no glow blur, thick ink outline (div 7)
     segLine([{ t: 'RELEASE ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' },
-      { t: ', SAVE ', col: '#ffffff' }, { t: 'ROOFS', col: '#ff5d7a' }], 36, 312, 37);
+      { t: ', SAVE ', col: '#ffffff' }, { t: 'ROOFS', col: '#ff6b85' }],
+      36, 314, 38, { glow: 0, strokeDiv: 7 });
     ctx.restore();
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;

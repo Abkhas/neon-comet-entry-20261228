@@ -579,14 +579,14 @@ export function drawComet(ctx, c, t) {
     if (tEnd - tStart > 0.04) {
       const [sx, sy] = pos(tStart), [ex, ey] = pos(tEnd);
       if (c.hazard) {
-        // polish77 (gate93 brew90 text-heavy, dots 0/24): ONE thick
-        // glowing trajectory arc comet->roof replaces dot spend;
-        // scene read at 192x80 tile, countdown banner untouched
+        // polish78: SLIM arc ported from p77 (gate94: thick 40/32
+        // arc read as lightning bolt, named 1/22, busy cost) — one
+        // clean trajectory line comet->roof, countdown untouched
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        for (const [lw, col, blur] of [[40, 'rgba(20,2,24,.9)', 0],
-          [32, 'rgba(255,140,30,.9)', 22], [19, '#ffd76a', 14], [9, '#ffffff', 0]]) {
+        for (const [lw, col, blur] of [[22, 'rgba(20,2,24,.9)', 0],
+          [15, 'rgba(55,220,255,.92)', 12], [8, '#bffbff', 6], [4, '#ffffff', 0]]) {
           ctx.strokeStyle = col; ctx.lineWidth = lw;
-          ctx.shadowColor = '#ff8a00'; ctx.shadowBlur = blur;
+          ctx.shadowColor = '#37dcff'; ctx.shadowBlur = blur;
           ctx.beginPath(); ctx.moveTo(sx, sy);
           for (let i = 1; i <= 16; i++) {
             const [px, py] = pos(tStart + (tEnd - tStart) * i / 16);
