@@ -996,6 +996,24 @@ export class HeadbuttComet60 {
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
+    // polish92 (gate108): soft dark navy scrim behind title +
+    // HOLD SPACE / RELEASE GOLD zone ONLY — kiarash split named
+    // crown/cyan hair crowding the title + instruction lines,
+    // brew90/p54 splits named the same crowded zone; DON'T POP
+    // wins on a giant title over dark empty field. Feathered
+    // radial ellipse x~-60..700, y~-45..340, alpha .45 plateau
+    // -> 0 at the rim (no plate edge), drawn over the scene
+    // hair/skyline but under every title/instruction glyph;
+    // faces, pill, PLAY, field geometry/text unchanged.
+    ctx.save(); ctx.translate(330, 152); ctx.scale(1.32, 0.66);
+    const zone = ctx.createRadialGradient(0, 0, 40, 0, 0, 295);
+    zone.addColorStop(0, 'rgba(7,4,24,.45)');
+    zone.addColorStop(0.62, 'rgba(7,4,24,.43)');
+    zone.addColorStop(0.82, 'rgba(7,4,24,.30)');
+    zone.addColorStop(0.94, 'rgba(7,4,24,.12)');
+    zone.addColorStop(1, 'rgba(7,4,24,0)');
+    ctx.fillStyle = zone; ctx.beginPath(); ctx.arc(0, 0, 295, 0, 7); ctx.fill();
+    ctx.restore();
     const titleLine = (str, y, top, mid, base, shadow) => {
       ctx.font = `900 134px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       for (const [ox, oy, col] of [[14, 17, 'rgba(2,0,18,.75)'], [12, 14, shadow], [10, 12, shadow],
