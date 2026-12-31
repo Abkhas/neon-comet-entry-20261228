@@ -60,17 +60,17 @@ function windows(ctx, b, t, back, cover = false) {
   const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < (cover ? 0.58 : 0.30)) continue; // polish80: cover windows thinned
+    if (lit < (cover ? 0.72 : 0.30)) continue; // polish80: cover windows thinned further (polish118 quiet behind type)
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
     const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
     if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
     ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
     ctx.fillStyle = lit > 0.93
-      ? `rgba(255,140,220,${(cover ? 0.34 : back ? 0.7 : 0.95) * flicker})`
+      ? `rgba(255,140,220,${(cover ? 0.20 : back ? 0.7 : 0.95) * flicker})`
       : lit > 0.76
-        ? `rgba(255,224,110,${(cover ? 0.40 : back ? 0.78 : 1) * flicker})`
-        : `rgba(150,248,255,${(cover ? 0.32 : back ? 0.6 : 0.95) * flicker})`;
+        ? `rgba(255,224,110,${(cover ? 0.25 : back ? 0.78 : 1) * flicker})`
+        : `rgba(150,248,255,${(cover ? 0.19 : back ? 0.6 : 0.95) * flicker})`;
     ctx.fillRect(wx, wy, 9, 13);
     ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
     ctx.fillRect(wx, wy, 3.5, 3.5);

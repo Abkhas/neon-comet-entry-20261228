@@ -65,11 +65,22 @@ export class HeadbuttComet60 {
     // suppression ellipse + stronger/wider title pocket, aurora
     // clear of title, title ink outline 22->30. Poster sky/focal/
     // verb/pill/PLAY unchanged; play/play2/end byte-identical.
-    this.comets = [{ x: 815, y: 363, vx: -260, vy: 190, r: 166, boss: true,
+    // polish118 (gate134 + R2 neighbours #8-12: micro-levers trade
+    // legs zero-sum, clutter 11/38; paid-edge = poster title ~45%,
+    // ONE giant touching actor-vs-threat pair right ~55%, <=4
+    // blocks, decision verb 1-2 lines): STRUCTURAL cover recompose
+    // only — verb collapses to exactly 2 bigger lines HOLD SPACE /
+    // RELEASE IN GOLD, SAVE 24 ROOFS line + red stakes pill
+    // DELETED, stakes = one compact chip 1 MISS = 1 ROOF (24 lives
+    // in thumbs), cat scale 1.17->1.22 headScale 1.20->1.24 shifted
+    // right/down, boss r166->170 x818->832 (eye: r176 cropped cat right eye), contact burst/glow up, stars +
+    // cover windows thinned, PLAY enlarged. Title wording/gloss,
+    // magenta horizon held; play/play2/end byte-identical.
+    this.comets = [{ x: 832, y: 372, vx: -260, vy: 190, r: 170, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 671, y: 373, until: 1e9, big: true, scale: 1.21 };
+    this.burst = { x: 700, y: 378, until: 1e9, big: true, scale: 1.34 }; // polish118 contact point follows enlarged faces
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -732,7 +743,7 @@ export class HeadbuttComet60 {
     }
     ctx.fillStyle = sky; ctx.fillRect(-20, -20, W + 40, H + 40);
     const rng = makeRng(42);
-    const starN = cover ? 22 : over ? 40 : 120;
+    const starN = cover ? 10 : over ? 40 : 120; // polish118 quieter sky behind type
     for (let i = 0; i < starN; i++) {
       const x = rng() * W, y = rng() * 360, r = rng() * 1.9 + 0.4;
       const a = (0.35 + 0.6 * Math.abs(Math.sin(t * 1.4 + i))) * (cover ? 0.8 : 1); // polish80 starfield cohesion
@@ -765,8 +776,8 @@ export class HeadbuttComet60 {
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
-        if (wr() < 0.45) continue;
-        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.30 : 0.4})` : `rgba(150,248,255,${cover ? 0.24 : 0.34})`;
+        if (wr() < (cover ? 0.66 : 0.45)) continue; // polish118 fewer far windows on cover
+        ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.17 : 0.4})` : `rgba(150,248,255,${cover ? 0.13 : 0.34})` // polish118 dimmer far windows;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
@@ -805,7 +816,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,235,255,.58)'); stage.addColorStop(0.55, 'rgba(0,190,255,.22)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(821, 363, 20, 821, 363, 460); // polish82: key follows scaled comet
+      const key = ctx.createRadialGradient(832, 372, 20, 832, 372, 480); // polish118 key follows enlarged comet
       key.addColorStop(0, 'rgba(255,205,80,.66)'); key.addColorStop(0.45, 'rgba(255,90,60,.30)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -851,7 +862,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 452 : this.catX, shadowY, (cover ? 239 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish82 shadow scales with cat
+    ctx.ellipse(cover ? 470 : this.catX, shadowY, (cover ? 252 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish118 shadow follows enlarged cat
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -869,13 +880,17 @@ export class HeadbuttComet60 {
     if (this.shock && this.shock.until > t) drawShockwave(ctx, this.shock.x, this.shock.y, t, this.shock.scale);
     // --- the cat ---
     if (cover) {
-      // speed lines streaming off the leap
+      // polish118: warm contact glow at the forehead meeting point
+      const cg = ctx.createRadialGradient(700, 378, 8, 700, 378, 190);
+      cg.addColorStop(0, 'rgba(255,240,170,.55)'); cg.addColorStop(0.5, 'rgba(255,160,60,.22)');
+      cg.addColorStop(1, 'rgba(255,140,60,0)');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(700, 378, 190, 0, 7); ctx.fill();
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
       for (const [ang, len, col] of [[-2.35, 132, '#ffe600'],
         [-1.55, 94, '#ffe45e'], [2.55, 106, '#ff8a00']]) { // polish82 streaks near p81 length (eye: +15% crossed the cat eye)
-        const x0 = 671 + Math.cos(ang) * 62, y0 = 373 + Math.sin(ang) * 62;
-        const x1 = 671 + Math.cos(ang) * len, y1 = 373 + Math.sin(ang) * len;
+        const x0 = 700 + Math.cos(ang) * 66, y0 = 378 + Math.sin(ang) * 66; // polish118 streaks at new contact
+        const x1 = 700 + Math.cos(ang) * len, y1 = 378 + Math.sin(ang) * len;
         ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
@@ -884,7 +899,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 452, y: 504, scale: 1.17, headScale: 1.20, pose: 'leap', t, facing: 1, gloss: 1 }); // polish82 scale .98->1.127 (+15%) anchored bottom; polish80 gloss kept
+      drawLeapCat(ctx, { x: 470, y: 512, scale: 1.22, headScale: 1.24, pose: 'leap', t, facing: 1, gloss: 1 }); // polish118 giant uncropped head, right/down
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -998,7 +1013,7 @@ export class HeadbuttComet60 {
     // knockout plate flush to the left edge read as a UI box pasted
     // over the scene and lost 3 binding legs; integration > contrast
     // once readable). Punch comes from the sticker title itself.
-    ctx.save(); ctx.translate(300, 150); ctx.scale(1.75, 1); // polish117 wider title pocket
+    ctx.save(); ctx.translate(295, 185); ctx.scale(1.72, 1); // polish118 pocket covers title+verb zone
     const scrim = ctx.createRadialGradient(0, 0, 40, 0, 0, 300);
     scrim.addColorStop(0, 'rgba(2,0,24,.82)'); scrim.addColorStop(0.62, 'rgba(2,0,24,.56)'); // polish117 stronger title pocket
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
@@ -1095,45 +1110,41 @@ export class HeadbuttComet60 {
     // lufiaq "stacked and cluttered", brew90 "laid across the
     // player character", heaven "cramped wall of text").
     // Pill/PLAY/title/focal unchanged.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 258, 47);
+    // polish118 STRUCTURAL (gate134 zero-sum micro-levers, clutter
+    // 11/38; R2 neighbours #8-12 paid-edge = <=4 blocks, decision
+    // verb 1-2 lines): exactly TWO verb lines, bigger — HOLD SPACE
+    // 54px / RELEASE IN GOLD 46px. SAVE 24 ROOFS line and the red
+    // stakes pill are DELETED; stakes = one compact chip below.
+    // Blocks total: title / verb / PLAY / chip = 4.
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 288, 54);
     segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 318, 40, { glow: 0, strokeDiv: 7 });
-    segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
-      36, 376, 40, { glow: 0, strokeDiv: 7 });
-    // PLAY pill bottom-left, below the tail/belly line
-    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
-    this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
+      36, 358, 46, { glow: 0, strokeDiv: 7 });
+    // PLAY pill bottom-left, dominant, below the tail/belly line
+    ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
+    this.pill(ctx, 24, 538, 368, 86, '#ffc21f');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(24, 546, 340, 78, 39); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(24, 546, 340, 78, 39); ctx.clip();
-    const bev = ctx.createLinearGradient(0, 546, 0, 624);
+    ctx.beginPath(); ctx.roundRect(24, 538, 368, 86, 43); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(24, 538, 368, 86, 43); ctx.clip();
+    const bev = ctx.createLinearGradient(0, 538, 0, 624);
     bev.addColorStop(0, 'rgba(255,255,255,.55)'); bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
     bev.addColorStop(0.82, 'rgba(160,80,0,.18)'); bev.addColorStop(1, 'rgba(120,50,0,.48)');
-    ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
+    ctx.fillStyle = bev; ctx.fillRect(24, 538, 368, 86);
     ctx.restore();
-    this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, SINGLE-LINE (polish102, gate118:
-    // p101 single-line pill won binding ALL-PASS 0.750/0.70/4 but
-    // brew90 floor 0.35 both-loss breach + h2h omission read named
-    // the deleted depth tokens). Depth compressed back into the
-    // ONE h44 pill line, no second line: briefed full text
-    // "EVERY MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3"
-    // only fits at 15-16px (p101 line-1 was 26px) and read muddy/
-    // illegible at 384 in eye rounds, so the task's shorter
-    // variant ships instead: "1 MISS = 1 OF 24 ROOFS" + depth
-    // tokens at 22px spacing 0, house icon kept, same pill
-    // position/size. "3 TOYS" dropped (least-priced token).
-    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
-    this.pill(ctx, 392, 546, 608, 44, '#c20843');
+    this.fitText(ctx, '▶ PLAY 60s', 208, 582, 60, 336, '#2a1500', 'center', 1);
+    // Stakes chip bottom-right (polish118): ONE compact dark chip,
+    // house icon + 1 MISS = 1 ROOF; the 24 count, waves and boss HP
+    // live in the thumbs/HUD, not repeated on the cover.
+    ctx.shadowColor = 'rgba(255,47,109,.8)'; ctx.shadowBlur = 6;
+    this.pill(ctx, 632, 556, 368, 58, 'rgba(10,4,44,.92)');
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(392, 546, 608, 44, 22); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(392, 546, 608, 44, 22); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
+    ctx.strokeStyle = '#ff5d8f'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(632, 556, 368, 58, 29); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(632, 556, 368, 58, 29); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(632, 556, 368, 10);
     ctx.restore();
-    this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 22, 538, '#ffffff', 'center', 0);
+    this.drawHouseIcon(ctx, 672, 586, 1.25);
+    this.fitText(ctx, '1 MISS = 1 ROOF', 838, 587, 34, 300, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
