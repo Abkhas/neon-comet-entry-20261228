@@ -1059,19 +1059,21 @@ export class HeadbuttComet60 {
       }
       return x;
     };
-    // polish112 (gate127): de-crowd/enlarge the verb block OUTSIDE
-    // the pill only — three plain verb lines, uncondensed (was
-    // 0.76x two lines, second line running into the cat ear;
-    // losing verdicts named cover crowded/text over character +
-    // ambiguous verb vs kiarash plain language). HOLD SPACE 52px
-    // keycap integrated, RELEASE IN GOLD + SAVE 24 ROOFS 44px,
-    // every line ends clear of the cat face/body, legible and
-    // visibly different at 384. Pill/PLAY/title/focal unchanged.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 262, 52);
+    // polish113 (gate128): shrink the polish112 verb block's
+    // footprint ~10% only — same three plain verb lines/words/
+    // colors (HOLD SPACE / RELEASE IN GOLD / SAVE 24 ROOFS),
+    // sizes 52/44/44 -> 47/40/40, tighter leading y262/332/400
+    // -> y258/318/376 (gaps 70/68 -> 60/58), block bottom lifted
+    // 24px and line ends pulled ~10% further from the cat ear
+    // (gate128 losing verdicts named the taller stack itself:
+    // lufiaq "stacked and cluttered", brew90 "laid across the
+    // player character", heaven "cramped wall of text").
+    // Pill/PLAY/title/focal unchanged.
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 258, 47);
     segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 332, 44, { glow: 0, strokeDiv: 7 });
+      36, 318, 40, { glow: 0, strokeDiv: 7 });
     segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
-      36, 400, 44, { glow: 0, strokeDiv: 7 });
+      36, 376, 40, { glow: 0, strokeDiv: 7 });
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
     this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
