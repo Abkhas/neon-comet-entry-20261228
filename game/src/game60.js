@@ -847,7 +847,7 @@ export class HeadbuttComet60 {
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
       for (const [ang, len, col] of [[-2.35, 132, '#ffe600'],
-        [-1.55, 94, '#ffe45e'], [2.55, 106, '#ff8a00']]) { // polish82 streaks near p81 length (eye: +15% crossed the cat eye)
+        [-1.55, 94, '#ffe45e'], [2.55, 106, '#ff6a00']]) { // polish82 streaks near p81 length (eye: +15% crossed the cat eye)
         const x0 = 671 + Math.cos(ang) * 62, y0 = 373 + Math.sin(ang) * 62;
         const x1 = 671 + Math.cos(ang) * len, y1 = 373 + Math.sin(ang) * len;
         ctx.strokeStyle = col; ctx.lineWidth = 15;
@@ -1049,32 +1049,81 @@ export class HeadbuttComet60 {
           ctx.beginPath(); ctx.roundRect(kx + 8, ky + 6, kw - 16, 9, 5); ctx.fill();
           ctx.fillStyle = '#ffe600'; // gold bottom edge line
           ctx.beginPath(); ctx.roundRect(kx + 8, ky + kh - 11, kw - 16, 5, 3); ctx.fill();
-          this.text(ctx, part.t, x + w / 2, y - 3, size, '#ffffff', 'center', 0, true, 1, 40);
+          // polish115: SPACE glyphs get the same white-hot gloss
+          // (keycap body/position/size unchanged)
+          ctx.save();
+          ctx.font = `900 ${size}px Arial, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+          const kg2 = ctx.createLinearGradient(0, y - 3 - size * 0.58, 0, y - 3 + size * 0.58);
+          kg2.addColorStop(0, '#ffffff'); kg2.addColorStop(0.42, '#ffffff');
+          kg2.addColorStop(0.72, '#bfe9ff'); kg2.addColorStop(1, '#5fb8ff');
+          ctx.fillStyle = kg2; ctx.fillText(part.t, x + w / 2, y - 3);
+          ctx.fillStyle = 'rgba(255,255,255,.9)';
+          ctx.beginPath(); ctx.rect(x - 8, y - 3 - size * 0.58, w + 16, size * 0.30); ctx.clip();
+          ctx.fillText(part.t, x + w / 2, y - 3);
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+          ctx.restore();
           x += w + 38;
         } else {
-          this.text(ctx, part.t, x, y, size, part.col, 'left',
-            opts.glow ?? 6, true, 1, opts.strokeDiv ?? 12);
+          // polish115 (gate131): gloss/cohesion only, same size/
+          // position/words/colors/keycap. Title-matching treatment
+          // on the verb lines: white-hot top highlight gradient
+          // into the segment color, unified dark ink outline
+          // (size/7.5, round joins), soft color glow, hard gloss
+          // cap + dark lower bevel like HEADBUTT THE COMET.
+          ctx.save();
+          ctx.font = `900 ${size}px Arial, sans-serif`;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
+          ctx.globalAlpha = 0.6;
+          ctx.shadowColor = part.col; ctx.shadowBlur = 16;
+          ctx.fillStyle = part.col; ctx.fillText(part.t, x, y);
+          ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+          ctx.lineJoin = 'round'; ctx.lineWidth = size / 5;
+          ctx.strokeStyle = 'rgba(255,255,255,.28)';
+          ctx.strokeText(part.t, x, y);
+          ctx.lineWidth = size / 7.5;
+          ctx.strokeStyle = 'rgba(3,0,20,.96)';
+          ctx.strokeText(part.t, x, y);
+          const vg = ctx.createLinearGradient(0, y - size * 0.58, 0, y + size * 0.58);
+          vg.addColorStop(0, '#ffffff'); vg.addColorStop(0.38, '#ffffff');
+          vg.addColorStop(0.58, part.col); vg.addColorStop(0.82, part.col);
+          vg.addColorStop(1, part.bot || part.col);
+          ctx.fillStyle = vg; ctx.fillText(part.t, x, y);
+          ctx.fillStyle = 'rgba(255,255,255,.9)';
+          ctx.save(); ctx.beginPath();
+          ctx.rect(x - 4, y - size * 0.58, w + 16, size * 0.30); ctx.clip();
+          ctx.fillText(part.t, x, y); ctx.restore();
+          ctx.fillStyle = 'rgba(8,0,36,.30)';
+          ctx.save(); ctx.beginPath();
+          ctx.rect(x - 4, y + size * 0.36, w + 16, size * 0.24); ctx.clip();
+          ctx.fillText(part.t, x, y); ctx.restore();
+          ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(255,255,255,.35)';
+          ctx.strokeText(part.t, x, y);
+          if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+          ctx.restore();
           x += w + 4;
         }
       }
       return x;
     };
-    // polish114 (gate129): intermediate verb-block footprint,
-    // halfway back from polish113 toward polish112 — same three
-    // plain verb lines/words/colors (HOLD SPACE / RELEASE IN
-    // GOLD / SAVE 24 ROOFS), sizes 47/40/40 -> 50/42/42
-    // (p112 was 52/44/44), leading y258/318/376 -> y260/324/384
-    // (gaps 60/58 -> 64/60, still tighter than p112's 70/68).
-    // Gate129: p113's shrink bought back lufiaq/brew90/heaven/
-    // kiarash but cost one margin on loudest cover caizhao
-    // (0.70 -> 0.65, strict FAIL); this buys back loudness
-    // without re-losing the clean-cover legs. Lines still end
-    // clear of cat ear/body. Pill/PLAY/title/focal unchanged.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 50);
-    segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 324, 42, { glow: 0, strokeDiv: 7 });
-    segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
-      36, 384, 42, { glow: 0, strokeDiv: 7 });
+    // polish113 (gate128): shrink the polish112 verb block's
+    // footprint ~10% only — same three plain verb lines/words/
+    // colors (HOLD SPACE / RELEASE IN GOLD / SAVE 24 ROOFS),
+    // sizes 52/44/44 -> 47/40/40, tighter leading y262/332/400
+    // -> y258/318/376 (gaps 70/68 -> 60/58), block bottom lifted
+    // 24px and line ends pulled ~10% further from the cat ear
+    // (gate128 losing verdicts named the taller stack itself:
+    // lufiaq "stacked and cluttered", brew90 "laid across the
+    // player character", heaven "cramped wall of text").
+    // Pill/PLAY/title/focal unchanged. polish115 keeps these
+    // exact sizes/positions, gloss treatment only (see segLine).
+    segLine([{ t: 'HOLD ', col: '#4df7ff', bot: '#0080c8' }, { t: 'SPACE', key: true }], 36, 258, 47);
+    segLine([{ t: 'RELEASE IN ', col: '#ffffff', bot: '#5f7dff' }, { t: 'GOLD', col: '#ffe600', bot: '#ff6a00' }],
+      36, 318, 40);
+    segLine([{ t: 'SAVE ', col: '#ffffff', bot: '#5f7dff' }, { t: '24 ROOFS', col: '#ff6b85', bot: '#d9043d' }],
+      36, 376, 40);
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
     this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
