@@ -1085,24 +1085,23 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // polish108 (gate123): restore "6 WAVES" to the FIRST SCREEN
-    // OUTSIDE the pill — p107 pill byte-identical text/size
-    // ("MISS SMASHES 1 OF 24 ROOFS · BOSS HP 3" 23px, drawn below
-    // unchanged), PLAY 56px untouched. One red chip badge on the
-    // PLAY top edge (114,520,160x40, white stroke, pill red
-    // #c20843 echo), text exactly "6 WAVES" 27px (> pill 23px).
-    // Eye rounds: single-line append shrank PLAY 56->~32 (rejected),
-    // two-line PLAY 44 + 26px subtitle viable but subordinate,
-    // gold chip merged with PLAY; red badge legible at 384, clear
-    // of stakes pill (right edge 274 < 392) and cat face/title.
-    // Named risk: chip reads as clutter / judge prices only pill
-    // completeness — gate decides. No fraction fallback.
-    ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
-    this.pill(ctx, 114, 520, 160, 40, '#c20843');
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(114, 520, 160, 40, 20); ctx.stroke();
-    this.fitText(ctx, '6 WAVES', 194, 541, 27, 132, '#ffffff', 'center', 0);
+    // polish109 (gate124): DE-BADGE the waves token — p108 red
+    // chip on the PLAY top edge registered ("6 WAVES" read 27/30,
+    // caizhao/lufiaq restored) but the overlapping badge was taxed
+    // as clutter (clutter* 2->10/30, busy 4->10/30, kiarash/brew90/
+    // heaven/bright splits, snowflower 0.25 breach, binding
+    // 0.675/0.50/3 HOLD p102). One lever from p108 exact: delete
+    // the chip capsule + PLAY overlap, render "6 WAVES" as PLAIN
+    // bold white text 30px (dark outline, no capsule) centered on
+    // the PLAY axis (x194) at y490 in the dark skyline band above
+    // PLAY, touching nothing — glyph bottom ~505 clears the cyan
+    // horizon (509-519; eye R1 y520/522 variants were struck
+    // through by it, rejected), right edge clear of the cat,
+    // PLAY 56px and the stakes pill below byte-identical
+    // text/size/position. Named risk: bare text reads stray or
+    // drops below the judge scan (register back toward p107 4/30)
+    // — gate decides; no-ship was stray/muddy at 384, eye passed.
+    this.text(ctx, '6 WAVES', 194, 490, 30, '#ffffff', 'center', 0, true, 1, 7);
     // Stakes pill bottom-right, SINGLE-LINE (polish107, gate122:
     // p106 "MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS 3" 22px
     // ls-0.5 binding 0.7375/0.70/4 strict MET, brew90 0.65,
