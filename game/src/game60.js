@@ -80,7 +80,7 @@ export class HeadbuttComet60 {
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 735, y: 395, until: 1e9, big: true, scale: 0.78 }; // polish119 smaller burst offset right/down, cat eyes clear
+    this.burst = { x: 742, y: 402, until: 1e9, big: true, scale: 0.98 }; // polish120 splash burst at contact, eyes clear (gate136 caizhao splash)
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -732,8 +732,8 @@ export class HeadbuttComet60 {
     if (cover) {
       // polish80: dark navy contrast field (gate96 lighter/busier cover
       // fault); same cool hue family, warm bottom stops removed
-      sky.addColorStop(0, '#0d0338'); sky.addColorStop(0.22, '#18085c'); sky.addColorStop(0.42, '#2a1a9e'); // polish117 title-zone: deepened top indigo band
-      sky.addColorStop(0.72, '#5e1a9e'); sky.addColorStop(0.90, '#8f1c86'); sky.addColorStop(1, '#47105e');
+      sky.addColorStop(0, '#16065c'); sky.addColorStop(0.22, '#28117e'); sky.addColorStop(0.42, '#3d24c4'); // polish120 brighter cover sky (gate136 caizhao: ours darker)
+      sky.addColorStop(0.72, '#8228c0'); sky.addColorStop(0.90, '#c22ea4'); sky.addColorStop(1, '#661c78');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -764,14 +764,14 @@ export class HeadbuttComet60 {
       ctx.fillStyle = alert; ctx.fillRect(0, 0, W, H);
     }
     const horizon = ctx.createRadialGradient(512, 620, 60, 512, 620, 720);
-    horizon.addColorStop(0, cover ? 'rgba(255,60,190,.34)' : 'rgba(255,80,190,.3)');
+    horizon.addColorStop(0, cover ? 'rgba(255,60,190,.48)' : 'rgba(255,80,190,.3)');
     horizon.addColorStop(1, 'rgba(0,210,235,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // --- far parallax skyline + haze ---
     const far = makeRng(7);
     for (let x = -10; x < W; x += 46 + far() * 40) {
       const fh = 190 + far() * 210, fw = 40 + far() * 34;
-      ctx.fillStyle = cover ? 'rgba(5,16,48,.80)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
+      ctx.fillStyle = cover ? 'rgba(10,24,72,.72)' : over ? 'rgba(60,16,70,.55)' : 'rgba(58,38,130,.55)';
       ctx.fillRect(x, 606 - fh, fw, fh);
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
@@ -781,7 +781,7 @@ export class HeadbuttComet60 {
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
     }
-    ctx.fillStyle = cover ? 'rgba(2,9,36,.36)' : 'rgba(120,90,220,.15)';
+    ctx.fillStyle = cover ? 'rgba(2,9,36,.22)' : 'rgba(120,90,220,.15)';
     ctx.fillRect(0, 300, W, 306);
     // --- the 24 buildings ---
     drawCity(ctx, this.city, t, cover);
@@ -809,15 +809,15 @@ export class HeadbuttComet60 {
     }
     if (cover) { // blue value plane + teal stage behind the leap
       const wash = ctx.createLinearGradient(0, 240, 0, H);
-      wash.addColorStop(0, 'rgba(10,4,60,.16)'); wash.addColorStop(0.55, 'rgba(16,6,70,.34)');
-      wash.addColorStop(1, 'rgba(6,2,44,.40)');
+      wash.addColorStop(0, 'rgba(10,4,60,.06)'); wash.addColorStop(0.55, 'rgba(16,6,70,.18)');
+      wash.addColorStop(1, 'rgba(6,2,44,.24)'); // polish120 thinner wash, brighter
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(590, 360, 60, 590, 360, 430);
-      stage.addColorStop(0, 'rgba(0,235,255,.58)'); stage.addColorStop(0.55, 'rgba(0,190,255,.22)');
+      stage.addColorStop(0, 'rgba(0,235,255,.68)'); stage.addColorStop(0.55, 'rgba(0,190,255,.30)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(858, 350, 20, 858, 350, 480); // polish119 key follows comet up/right
-      key.addColorStop(0, 'rgba(255,205,80,.66)'); key.addColorStop(0.45, 'rgba(255,90,60,.30)');
+      key.addColorStop(0, 'rgba(255,205,80,.78)'); key.addColorStop(0.45, 'rgba(255,90,60,.38)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
       // polish117: feathered title-zone suppression — deepens the
@@ -1116,7 +1116,17 @@ export class HeadbuttComet60 {
     // 54px / RELEASE IN GOLD 46px. SAVE 24 ROOFS line and the red
     // stakes pill are DELETED; stakes = one compact chip below.
     // Blocks total: title / verb / PLAY / chip = 4.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 292, 54);
+    // polish120 (gate136 p119 binding 0.613: kiencx/lufiaq 0.75,
+    // caizhao 0.40 breach labelled-YOU/bite-countdown/splash +
+    // ours darker/wordier, kiarash 0.55, h2h ties vs p113/p116
+    // SAVE suffix crammed/smaller vs stacked goal line): SAVE 24
+    // ROOFS back STACKED full size own line (p113/p117 hierarchy),
+    // verb 3 big lines; compensated by PLAY + wide token chip in
+    // ONE action row (rows = title / verb / action), labelled
+    // YOU tag + ROOF IN 0.5s countdown chip + contact splash,
+    // brighter sky. Quiet bg, glossy full faces, forehead contact,
+    // wide chip tokens, title gloss, magenta horizon held.
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 288, 54);
     // polish119 HYBRID (gate135: p118 cleaner clutter 5/20 clean
     // 12/20 but h2h losses vs p113/p116/p117 0.35/0.35/0.30, every
     // call naming deleted SAVE 24 ROOFS + full token pill): tokens
@@ -1124,12 +1134,33 @@ export class HeadbuttComet60 {
     // 5th block. Line 2 = RELEASE IN GOLD 40px + integrated bold
     // suffix SAVE 24 ROOFS 29px condensed 0.72 (RELEASE 0.75) on the SAME
     // line ending before the face; chip carries full tokens.
-    ctx.save(); ctx.translate(36, 0); ctx.scale(0.75, 1); ctx.translate(-36, 0);
-    const verbEnd = segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 365, 40, { glow: 0, strokeDiv: 7 });
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.88, 1); ctx.translate(-36, 0);
+    segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
+      36, 352, 44, { glow: 0, strokeDiv: 7 });
     ctx.restore();
-    ctx.save(); ctx.translate(36 + (verbEnd - 36) * 0.75 + 8, 366); ctx.scale(0.72, 1);
-    this.text(ctx, 'SAVE 24 ROOFS', 0, 0, 29, '#ff9ec4', 'left', 0, true, 1, 7);
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.88, 1); ctx.translate(-36, 0);
+    segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
+      36, 414, 44, { glow: 0, strokeDiv: 7 }); // polish120 stacked goal line full size
+    ctx.restore();
+    // polish120 labelled hazard (caizhao YOU + bite countdown):
+    // YOU tag with arrow on the cat, countdown chip on the comet.
+    ctx.save();
+    ctx.fillStyle = '#00c2e8'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    ctx.shadowColor = 'rgba(0,220,255,.8)'; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.roundRect(352, 458, 104, 46, 23); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.moveTo(438, 492); ctx.lineTo(486, 516); ctx.lineTo(420, 500); ctx.closePath();
+    ctx.fillStyle = '#00c2e8'; ctx.fill(); ctx.stroke();
+    this.text(ctx, 'YOU', 404, 482, 34, '#ffffff', 'center', 0, true, 1, 40);
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle = '#d9043d'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    ctx.shadowColor = 'rgba(255,47,109,.85)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.roundRect(752, 26, 252, 54, 27); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.moveTo(858, 78); ctx.lineTo(892, 118); ctx.lineTo(826, 80); ctx.closePath();
+    ctx.fillStyle = '#d9043d'; ctx.fill(); ctx.stroke();
+    this.text(ctx, 'ROOF IN 0.5s', 878, 54, 34, '#ffffff', 'center', 0, true, 0, 40);
     ctx.restore();
     // PLAY pill bottom-left, dominant, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
