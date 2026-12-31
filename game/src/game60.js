@@ -58,6 +58,13 @@ export class HeadbuttComet60 {
     // stage/key up, focal cat scale 1.127->1.17 headScale
     // 1.16->1.20, boss r160->166 x821->815. Verb words/sizes/
     // positions, pill, PLAY, title wording unchanged (p113 exact).
+    // polish117 (gate133: p116 binding 0.65/0.55/2 strict FAIL —
+    // kiencx+caizhao 0.75 pass, lufiaq+kiarash 0.55 splits naming
+    // title-muddy/busy hierarchy): ONE lever, title-zone contrast/
+    // hierarchy clean-up only — top indigo band deepened, feathered
+    // suppression ellipse + stronger/wider title pocket, aurora
+    // clear of title, title ink outline 22->30. Poster sky/focal/
+    // verb/pill/PLAY unchanged; play/play2/end byte-identical.
     this.comets = [{ x: 815, y: 363, vx: -260, vy: 190, r: 166, boss: true,
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
@@ -714,7 +721,7 @@ export class HeadbuttComet60 {
     if (cover) {
       // polish80: dark navy contrast field (gate96 lighter/busier cover
       // fault); same cool hue family, warm bottom stops removed
-      sky.addColorStop(0, '#1c0a68'); sky.addColorStop(0.42, '#2a1a9e');
+      sky.addColorStop(0, '#0d0338'); sky.addColorStop(0.22, '#18085c'); sky.addColorStop(0.42, '#2a1a9e'); // polish117 title-zone: deepened top indigo band
       sky.addColorStop(0.72, '#5e1a9e'); sky.addColorStop(0.90, '#8f1c86'); sky.addColorStop(1, '#47105e');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
@@ -785,7 +792,7 @@ export class HeadbuttComet60 {
       for (const [col, lw, dy] of [['rgba(55,244,255,.16)', 34, 0], ['rgba(255,79,216,.13)', 26, 44],
         ['rgba(93,255,157,.09)', 20, 82]]) {
         ctx.strokeStyle = col; ctx.lineWidth = lw;
-        ctx.beginPath(); ctx.moveTo(620, 36 + dy);
+        ctx.beginPath(); ctx.moveTo(690, 36 + dy); // polish117 aurora clear of title zone
         ctx.bezierCurveTo(720, -6 + dy, 850, 92 + dy, 1040, 30 + dy); ctx.stroke();
       }
     }
@@ -802,6 +809,17 @@ export class HeadbuttComet60 {
       key.addColorStop(0, 'rgba(255,205,80,.66)'); key.addColorStop(0.45, 'rgba(255,90,60,.30)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
+      // polish117: feathered title-zone suppression — deepens the
+      // top indigo band behind HEADBUTT THE COMET and quiets stars/
+      // building windows/aurora detail there (gate133 lufiaq+kiarash
+      // shown-second reads: title muddier/busier hierarchy); focal,
+      // verb, pill, PLAY drawn after/above, poster sky held below.
+      ctx.save(); ctx.translate(310, 105); ctx.scale(1.85, 0.72);
+      const tz = ctx.createRadialGradient(0, 0, 40, 0, 0, 320);
+      tz.addColorStop(0, 'rgba(4,0,34,.50)'); tz.addColorStop(0.62, 'rgba(4,0,34,.28)');
+      tz.addColorStop(1, 'rgba(4,0,34,0)');
+      ctx.fillStyle = tz; ctx.beginPath(); ctx.arc(0, 0, 320, 0, 7); ctx.fill();
+      ctx.restore();
     }
     // --- foreground rooftop plane ---
     this.drawRoofPlane(ctx, t, cover);
@@ -980,9 +998,9 @@ export class HeadbuttComet60 {
     // knockout plate flush to the left edge read as a UI box pasted
     // over the scene and lost 3 binding legs; integration > contrast
     // once readable). Punch comes from the sticker title itself.
-    ctx.save(); ctx.translate(300, 150); ctx.scale(1.55, 1);
+    ctx.save(); ctx.translate(300, 150); ctx.scale(1.75, 1); // polish117 wider title pocket
     const scrim = ctx.createRadialGradient(0, 0, 40, 0, 0, 300);
-    scrim.addColorStop(0, 'rgba(2,0,24,.66)'); scrim.addColorStop(0.62, 'rgba(2,0,24,.40)');
+    scrim.addColorStop(0, 'rgba(2,0,24,.82)'); scrim.addColorStop(0.62, 'rgba(2,0,24,.56)'); // polish117 stronger title pocket
     scrim.addColorStop(1, 'rgba(2,0,24,0)');
     ctx.fillStyle = scrim; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill();
     ctx.restore();
@@ -992,7 +1010,7 @@ export class HeadbuttComet60 {
         [8, 10, shadow], [6, 7, shadow], [4, 5, shadow], [2, 3, shadow]]) {
         ctx.fillStyle = col; ctx.fillText(str, 28 + ox, y + oy);
       }
-      ctx.lineWidth = 22; ctx.strokeStyle = 'rgba(4,0,24,.97)'; ctx.strokeText(str, 28, y);
+      ctx.lineWidth = 30; ctx.strokeStyle = 'rgba(4,0,24,.97)'; // polish117 stronger title ink outline ctx.strokeText(str, 28, y);
       // polish81 (gate97): title luminance pop ONLY — white-hot core
       // held through the top band, saturated colour pushed to the
       // lower third so orange/magenta identity survives at 384/192,
