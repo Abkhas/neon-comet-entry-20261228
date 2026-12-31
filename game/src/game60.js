@@ -1085,16 +1085,16 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, SINGLE-LINE (polish110, gate125:
-    // p102 "1 MISS = 1 OF 24 ROOFS" + depth at 22px is pool pick;
-    // every outside-pill waves cell failed gate123-125 - deleted
-    // p107, chip p108, plain p109 orphan/stray - so the token
-    // stays inside this ONE h44 pill). One lever vs p102: drop
-    // the leading "1" to buy type size, every fact kept (miss ->
-    // roof count, waves, boss HP). Canvas-measured 900 Arial
-    // spacing 0, maxW 538: shipped 23px = 517.8 fits, 24px =
-    // 540.4 overflows, p102 22px = 513.7. House icon kept, same
-    // pill position/size, PLAY untouched. "3 TOYS" stays dropped.
+    // Stakes pill bottom-right, SINGLE-LINE (polish111, gate126:
+    // p102 pool pick, p110 drop-"1"-at-23px HOLD binding
+    // 0.6375/0.50/2 + h2h vs p102 split identical-sheet + eye
+    // tie). One lever vs p102 exact: keep the full symmetric
+    // text "1 MISS = 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3" and
+    // raise type 22px -> 23px spacing 0, same h44 pill, house
+    // icon and PLAY untouched. In-game canvas-measured 900
+    // Arial: 22px = 513.7, 23px = 537.0 <= maxW 538 (~1px
+    // headroom, render-verified no clip vs icon/pill edge).
+    // "3 TOYS" stays dropped.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
     this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
@@ -1104,7 +1104,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, 'MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
+    this.fitText(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
