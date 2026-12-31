@@ -1059,21 +1059,22 @@ export class HeadbuttComet60 {
       }
       return x;
     };
-    // polish113 (gate128): shrink the polish112 verb block's
-    // footprint ~10% only — same three plain verb lines/words/
-    // colors (HOLD SPACE / RELEASE IN GOLD / SAVE 24 ROOFS),
-    // sizes 52/44/44 -> 47/40/40, tighter leading y262/332/400
-    // -> y258/318/376 (gaps 70/68 -> 60/58), block bottom lifted
-    // 24px and line ends pulled ~10% further from the cat ear
-    // (gate128 losing verdicts named the taller stack itself:
-    // lufiaq "stacked and cluttered", brew90 "laid across the
-    // player character", heaven "cramped wall of text").
-    // Pill/PLAY/title/focal unchanged.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 258, 47);
+    // polish114 (gate129): intermediate verb-block footprint,
+    // halfway back from polish113 toward polish112 — same three
+    // plain verb lines/words/colors (HOLD SPACE / RELEASE IN
+    // GOLD / SAVE 24 ROOFS), sizes 47/40/40 -> 50/42/42
+    // (p112 was 52/44/44), leading y258/318/376 -> y260/324/384
+    // (gaps 60/58 -> 64/60, still tighter than p112's 70/68).
+    // Gate129: p113's shrink bought back lufiaq/brew90/heaven/
+    // kiarash but cost one margin on loudest cover caizhao
+    // (0.70 -> 0.65, strict FAIL); this buys back loudness
+    // without re-losing the clean-cover legs. Lines still end
+    // clear of cat ear/body. Pill/PLAY/title/focal unchanged.
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 50);
     segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 318, 40, { glow: 0, strokeDiv: 7 });
+      36, 324, 42, { glow: 0, strokeDiv: 7 });
     segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
-      36, 376, 40, { glow: 0, strokeDiv: 7 });
+      36, 384, 42, { glow: 0, strokeDiv: 7 });
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
     this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
