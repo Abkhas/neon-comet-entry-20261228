@@ -76,11 +76,11 @@ export class HeadbuttComet60 {
     // right/down, boss r166->170 x818->832 (eye: r176 cropped cat right eye), contact burst/glow up, stars +
     // cover windows thinned, PLAY enlarged. Title wording/gloss,
     // magenta horizon held; play/play2/end byte-identical.
-    this.comets = [{ x: 832, y: 372, vx: -260, vy: 190, r: 170, boss: true,
+    this.comets = [{ x: 858, y: 350, vx: -260, vy: 190, r: 162, boss: true, // polish119 comet up/right off cat eye
       hp: 2, maxHp: BOSS_HP, crack: 0.55, tailAngle: -0.72, noArc: true }];
     this.shards = []; // polish73 (gate89): scattered cover sparkles cut
     this.particles = []; this.popups = []; this.debris = [];
-    this.burst = { x: 700, y: 378, until: 1e9, big: true, scale: 1.34 }; // polish118 contact point follows enlarged faces
+    this.burst = { x: 735, y: 395, until: 1e9, big: true, scale: 0.78 }; // polish119 smaller burst offset right/down, cat eyes clear
     this.shock = null; // polish73: cover shockwave rings cut (scribble at contact)
     this.message = ''; this.messageUntil = 0;
   }
@@ -816,7 +816,7 @@ export class HeadbuttComet60 {
       stage.addColorStop(0, 'rgba(0,235,255,.58)'); stage.addColorStop(0.55, 'rgba(0,190,255,.22)');
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
-      const key = ctx.createRadialGradient(832, 372, 20, 832, 372, 480); // polish118 key follows enlarged comet
+      const key = ctx.createRadialGradient(858, 350, 20, 858, 350, 480); // polish119 key follows comet up/right
       key.addColorStop(0, 'rgba(255,205,80,.66)'); key.addColorStop(0.45, 'rgba(255,90,60,.30)');
       key.addColorStop(1, 'rgba(255,110,60,0)');
       ctx.fillStyle = key; ctx.fillRect(300, 0, W - 300, H);
@@ -862,7 +862,7 @@ export class HeadbuttComet60 {
     const shadowScale = cover ? 1 : Math.max(0.45, 1 - (ROOF_Y - 150 - this.catY) / 420);
     ctx.fillStyle = cover ? 'rgba(4,0,24,.62)' : 'rgba(4,0,24,.5)';
     ctx.beginPath();
-    ctx.ellipse(cover ? 470 : this.catX, shadowY, (cover ? 252 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish118 shadow follows enlarged cat
+    ctx.ellipse(cover ? 505 : this.catX, shadowY, (cover ? 252 : 150) * shadowScale, (cover ? 19 : 17) * shadowScale, 0, 0, 7); // polish119 shadow follows cat
     ctx.fill();
     if (over && this.won) { // confetti over the saved skyline
       const conf = makeRng(99), cols = ['#37f4ff', '#ff4fd8', '#ffe45e', '#5dff9d'];
@@ -880,17 +880,17 @@ export class HeadbuttComet60 {
     if (this.shock && this.shock.until > t) drawShockwave(ctx, this.shock.x, this.shock.y, t, this.shock.scale);
     // --- the cat ---
     if (cover) {
-      // polish118: warm contact glow at the forehead meeting point
-      const cg = ctx.createRadialGradient(700, 378, 8, 700, 378, 190);
+      // polish119: warm contact glow at forehead point, off the eyes
+      const cg = ctx.createRadialGradient(735, 395, 8, 735, 395, 140);
       cg.addColorStop(0, 'rgba(255,240,170,.55)'); cg.addColorStop(0.5, 'rgba(255,160,60,.22)');
       cg.addColorStop(1, 'rgba(255,140,60,0)');
-      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(700, 378, 190, 0, 7); ctx.fill();
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(735, 395, 140, 0, 7); ctx.fill();
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
-      for (const [ang, len, col] of [[-2.35, 132, '#ffe600'],
-        [-1.55, 94, '#ffe45e'], [2.55, 106, '#ff8a00']]) { // polish82 streaks near p81 length (eye: +15% crossed the cat eye)
-        const x0 = 700 + Math.cos(ang) * 66, y0 = 378 + Math.sin(ang) * 66; // polish118 streaks at new contact
-        const x1 = 700 + Math.cos(ang) * len, y1 = 378 + Math.sin(ang) * len;
+      for (const [ang, len, col] of [[-1.9, 88, '#ffe600'],
+        [-1.15, 76, '#ffe45e'], [2.55, 84, '#ff8a00']]) { // polish119 streaks steep/short, clear of both eyes
+        const x0 = 735 + Math.cos(ang) * 44, y0 = 395 + Math.sin(ang) * 44;
+        const x1 = 735 + Math.cos(ang) * len, y1 = 395 + Math.sin(ang) * len;
         ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
@@ -899,7 +899,7 @@ export class HeadbuttComet60 {
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
       // raised 18px so belly + tail clear the bottom pills entirely
-      drawLeapCat(ctx, { x: 470, y: 512, scale: 1.22, headScale: 1.24, pose: 'leap', t, facing: 1, gloss: 1 }); // polish118 giant uncropped head, right/down
+      drawLeapCat(ctx, { x: 505, y: 520, scale: 1.16, headScale: 1.18, pose: 'leap', t, facing: 1, gloss: 1 }); // polish119 head down/right, both eyes unoccluded
     } else if (over) {
       // no scene cat: drawEndHud draws her INSIDE the single panel,
       // so the end frame can never split into panel + narrow thumb
@@ -1116,35 +1116,49 @@ export class HeadbuttComet60 {
     // 54px / RELEASE IN GOLD 46px. SAVE 24 ROOFS line and the red
     // stakes pill are DELETED; stakes = one compact chip below.
     // Blocks total: title / verb / PLAY / chip = 4.
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 288, 54);
-    segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
-      36, 358, 46, { glow: 0, strokeDiv: 7 });
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 292, 54);
+    // polish119 HYBRID (gate135: p118 cleaner clutter 5/20 clean
+    // 12/20 but h2h losses vs p113/p116/p117 0.35/0.35/0.30, every
+    // call naming deleted SAVE 24 ROOFS + full token pill): tokens
+    // restored INSIDE the surviving 4 blocks, no 3rd verb line, no
+    // 5th block. Line 2 = RELEASE IN GOLD 40px + integrated bold
+    // suffix SAVE 24 ROOFS 29px condensed 0.72 (RELEASE 0.75) on the SAME
+    // line ending before the face; chip carries full tokens.
+    ctx.save(); ctx.translate(36, 0); ctx.scale(0.75, 1); ctx.translate(-36, 0);
+    const verbEnd = segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
+      36, 365, 40, { glow: 0, strokeDiv: 7 });
+    ctx.restore();
+    ctx.save(); ctx.translate(36 + (verbEnd - 36) * 0.75 + 8, 366); ctx.scale(0.72, 1);
+    this.text(ctx, 'SAVE 24 ROOFS', 0, 0, 29, '#ff9ec4', 'left', 0, true, 1, 7);
+    ctx.restore();
     // PLAY pill bottom-left, dominant, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
-    this.pill(ctx, 24, 538, 368, 86, '#ffc21f');
+    this.pill(ctx, 24, 538, 300, 86, '#ffc21f'); // polish119 PLAY shrinks slightly for full-token chip
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(24, 538, 368, 86, 43); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(24, 538, 368, 86, 43); ctx.clip();
+    ctx.beginPath(); ctx.roundRect(24, 538, 300, 86, 43); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(24, 538, 300, 86, 43); ctx.clip();
     const bev = ctx.createLinearGradient(0, 538, 0, 624);
     bev.addColorStop(0, 'rgba(255,255,255,.55)'); bev.addColorStop(0.42, 'rgba(255,255,255,.06)');
     bev.addColorStop(0.82, 'rgba(160,80,0,.18)'); bev.addColorStop(1, 'rgba(120,50,0,.48)');
-    ctx.fillStyle = bev; ctx.fillRect(24, 538, 368, 86);
+    ctx.fillStyle = bev; ctx.fillRect(24, 538, 300, 86);
     ctx.restore();
-    this.fitText(ctx, '▶ PLAY 60s', 208, 582, 60, 336, '#2a1500', 'center', 1);
-    // Stakes chip bottom-right (polish118): ONE compact dark chip,
-    // house icon + 1 MISS = 1 ROOF; the 24 count, waves and boss HP
-    // live in the thumbs/HUD, not repeated on the cover.
+    this.fitText(ctx, '▶ PLAY 60s', 174, 582, 56, 272, '#2a1500', 'center', 1); // polish119 still dominant
+    // Stakes chip (polish119): widened leftward inside the same
+    // block, house + FULL tokens one line, condensed bold so it
+    // reads at 384: 1 MISS = 1 OF 24 ROOFS / 6 WAVES / BOSS HP 3.
     ctx.shadowColor = 'rgba(255,47,109,.8)'; ctx.shadowBlur = 6;
-    this.pill(ctx, 632, 556, 368, 58, 'rgba(10,4,44,.92)');
+    this.pill(ctx, 340, 556, 660, 58, 'rgba(10,4,44,.92)');
     ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ff5d8f'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(632, 556, 368, 58, 29); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(632, 556, 368, 58, 29); ctx.clip();
-    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(632, 556, 368, 10);
+    ctx.beginPath(); ctx.roundRect(340, 556, 660, 58, 29); ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(340, 556, 660, 58, 29); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(340, 556, 660, 10);
     ctx.restore();
-    this.drawHouseIcon(ctx, 672, 586, 1.25);
-    this.fitText(ctx, '1 MISS = 1 ROOF', 838, 587, 34, 300, '#ffffff', 'center', 0);
+    this.drawHouseIcon(ctx, 376, 586, 1.1);
+    ctx.save(); ctx.translate(695, 587); ctx.scale(0.82, 1);
+    this.text(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 0, 0, 31, '#ffffff', 'center', 0, true, 0, 40);
+    ctx.restore();
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
