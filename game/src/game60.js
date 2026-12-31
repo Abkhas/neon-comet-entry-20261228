@@ -1085,37 +1085,16 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // polish109 (gate124): DE-BADGE the waves token — p108 red
-    // chip on the PLAY top edge registered ("6 WAVES" read 27/30,
-    // caizhao/lufiaq restored) but the overlapping badge was taxed
-    // as clutter (clutter* 2->10/30, busy 4->10/30, kiarash/brew90/
-    // heaven/bright splits, snowflower 0.25 breach, binding
-    // 0.675/0.50/3 HOLD p102). One lever from p108 exact: delete
-    // the chip capsule + PLAY overlap, render "6 WAVES" as PLAIN
-    // bold white text 30px (dark outline, no capsule) centered on
-    // the PLAY axis (x194) at y490 in the dark skyline band above
-    // PLAY, touching nothing — glyph bottom ~505 clears the cyan
-    // horizon (509-519; eye R1 y520/522 variants were struck
-    // through by it, rejected), right edge clear of the cat,
-    // PLAY 56px and the stakes pill below byte-identical
-    // text/size/position. Named risk: bare text reads stray or
-    // drops below the judge scan (register back toward p107 4/30)
-    // — gate decides; no-ship was stray/muddy at 384, eye passed.
-    this.text(ctx, '6 WAVES', 194, 490, 30, '#ffffff', 'center', 0, true, 1, 7);
-    // Stakes pill bottom-right, SINGLE-LINE (polish107, gate122:
-    // p106 "MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS 3" 22px
-    // ls-0.5 binding 0.7375/0.70/4 strict MET, brew90 0.65,
-    // field13 0.738, no breach, BUT h2h vs p102 0.40 both-loss
-    // naming "BOSS 3" ambiguity, eye not best -> HOLD p102).
-    // One lever, variant C: trade "6 WAVES" (duplicated in the
-    // thumbs WAVE 5 OF 6 / 6 OF 6) for explicit HP back, keeping
-    // verb+count+noun+HP in the same ONE h44 line, house
-    // icon/position kept. Canvas-measured actual rendered width
-    // (900 Arial, letterSpacing included, maxW 538): shipped
-    // line 23px ls0 = 497.2px <= 538 (40.8px margin, larger type,
-    // no tracking); p106 line 22px ls-0.5 = 532.1px. Named risk:
-    // depth/structure read may thin without the waves token.
-    // No second line, "3 TOYS" stays dropped.
+    // Stakes pill bottom-right, SINGLE-LINE (polish110, gate125:
+    // p102 "1 MISS = 1 OF 24 ROOFS" + depth at 22px is pool pick;
+    // every outside-pill waves cell failed gate123-125 - deleted
+    // p107, chip p108, plain p109 orphan/stray - so the token
+    // stays inside this ONE h44 pill). One lever vs p102: drop
+    // the leading "1" to buy type size, every fact kept (miss ->
+    // roof count, waves, boss HP). Canvas-measured 900 Arial
+    // spacing 0, maxW 538: shipped 23px = 517.8 fits, 24px =
+    // 540.4 overflows, p102 22px = 513.7. House icon kept, same
+    // pill position/size, PLAY untouched. "3 TOYS" stays dropped.
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
     this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
@@ -1125,7 +1104,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, 'MISS SMASHES 1 OF 24 ROOFS · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
+    this.fitText(ctx, 'MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
