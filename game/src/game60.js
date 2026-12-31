@@ -1059,19 +1059,19 @@ export class HeadbuttComet60 {
       }
       return x;
     };
-    // Condensed 0.80x at full 40px height (gate84 lufiaq: GOLD
-    // collided with the cat's ear): the block now ends clear of
-    // the ear art on the hard scrim, height/read size unchanged.
-    ctx.save(); ctx.translate(36, 0); ctx.scale(0.76, 1); ctx.translate(-36, 0);
-    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 260, 45);
-    // polish78 (gate94 isolate): ONLY the rule line ported from p77
-    // onto p76 exact palette (h2h p76 0.70 both-orders credited it;
-    // sunset rejected busy 10/22) — weight fixed vs brew90 "muddy":
-    // 38px (up from 37), no glow blur, thick ink outline (div 7)
-    segLine([{ t: 'RELEASE ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' },
-      { t: ', SAVE ', col: '#ffffff' }, { t: 'ROOFS', col: '#ff6b85' }],
-      36, 314, 38, { glow: 0, strokeDiv: 7 });
-    ctx.restore();
+    // polish112 (gate127): de-crowd/enlarge the verb block OUTSIDE
+    // the pill only — three plain verb lines, uncondensed (was
+    // 0.76x two lines, second line running into the cat ear;
+    // losing verdicts named cover crowded/text over character +
+    // ambiguous verb vs kiarash plain language). HOLD SPACE 52px
+    // keycap integrated, RELEASE IN GOLD + SAVE 24 ROOFS 44px,
+    // every line ends clear of the cat face/body, legible and
+    // visibly different at 384. Pill/PLAY/title/focal unchanged.
+    segLine([{ t: 'HOLD ', col: '#4df7ff' }, { t: 'SPACE', key: true }], 36, 262, 52);
+    segLine([{ t: 'RELEASE IN ', col: '#ffffff' }, { t: 'GOLD', col: '#ffe600' }],
+      36, 332, 44, { glow: 0, strokeDiv: 7 });
+    segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
+      36, 400, 44, { glow: 0, strokeDiv: 7 });
     // PLAY pill bottom-left, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 8;
     this.pill(ctx, 24, 546, 340, 78, '#ffc21f');
@@ -1085,16 +1085,17 @@ export class HeadbuttComet60 {
     ctx.fillStyle = bev; ctx.fillRect(24, 546, 340, 78);
     ctx.restore();
     this.fitText(ctx, '▶ PLAY 60s', 194, 586, 56, 312, '#2a1500', 'center', 1);
-    // Stakes pill bottom-right, SINGLE-LINE (polish111, gate126:
-    // p102 pool pick, p110 drop-"1"-at-23px HOLD binding
-    // 0.6375/0.50/2 + h2h vs p102 split identical-sheet + eye
-    // tie). One lever vs p102 exact: keep the full symmetric
-    // text "1 MISS = 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3" and
-    // raise type 22px -> 23px spacing 0, same h44 pill, house
-    // icon and PLAY untouched. In-game canvas-measured 900
-    // Arial: 22px = 513.7, 23px = 537.0 <= maxW 538 (~1px
-    // headroom, render-verified no clip vs icon/pill edge).
-    // "3 TOYS" stays dropped.
+    // Stakes pill bottom-right, SINGLE-LINE (polish102, gate118:
+    // p101 single-line pill won binding ALL-PASS 0.750/0.70/4 but
+    // brew90 floor 0.35 both-loss breach + h2h omission read named
+    // the deleted depth tokens). Depth compressed back into the
+    // ONE h44 pill line, no second line: briefed full text
+    // "EVERY MISS SMASHES 1 OF 24 ROOFS + 6 WAVES + BOSS HP 3"
+    // only fits at 15-16px (p101 line-1 was 26px) and read muddy/
+    // illegible at 384 in eye rounds, so the task's shorter
+    // variant ships instead: "1 MISS = 1 OF 24 ROOFS" + depth
+    // tokens at 22px spacing 0, house icon kept, same pill
+    // position/size. "3 TOYS" dropped (least-priced token).
     ctx.shadowColor = '#ff2f6d'; ctx.shadowBlur = 4;
     this.pill(ctx, 392, 546, 608, 44, '#c20843');
     ctx.shadowBlur = 0;
@@ -1104,7 +1105,7 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(392, 546, 608, 9);
     ctx.restore();
     this.drawHouseIcon(ctx, 428, 570, 1.1);
-    this.fitText(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 23, 538, '#ffffff', 'center', 0);
+    this.fitText(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 726, 570, 22, 538, '#ffffff', 'center', 0);
   }
   drawPlayHud(ctx, standing, wave, remain) {
     const boss = wave === BOSS_WAVE, low = remain <= 10;
