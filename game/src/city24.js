@@ -60,16 +60,16 @@ function windows(ctx, b, t, back, cover = false) {
   const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < (cover ? 0.72 : 0.30)) continue; // polish80: cover windows thinned further (polish118 quiet behind type)
+    if (lit < (cover ? 0.80 : 0.30)) continue; // polish121 quieter cover windows // polish80: cover windows thinned further (polish118 quiet behind type)
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
     const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
     if (wy > 592) continue;
     ctx.fillStyle = 'rgba(4,0,22,.65)'; // recessed frame behind the glass
     ctx.fillRect(wx - 1.5, wy - 1.5, 12, 16);
     ctx.fillStyle = lit > 0.93
-      ? `rgba(255,140,220,${(cover ? 0.20 : back ? 0.7 : 0.95) * flicker})`
+      ? `rgba(255,140,220,${(cover ? 0.14 : back ? 0.7 : 0.95) * flicker})`
       : lit > 0.76
-        ? `rgba(255,224,110,${(cover ? 0.25 : back ? 0.78 : 1) * flicker})`
+        ? `rgba(255,224,110,${(cover ? 0.18 : back ? 0.78 : 1) * flicker})`
         : `rgba(150,248,255,${(cover ? 0.19 : back ? 0.6 : 0.95) * flicker})`;
     ctx.fillRect(wx, wy, 9, 13);
     ctx.fillStyle = 'rgba(255,255,255,.4)'; // glass glint, top-left
@@ -186,8 +186,8 @@ export function drawCity(ctx, city, t, cover = false) {
       const g = ctx.createLinearGradient(b.x, b.top, b.x + b.w, base);
       // Polish11 (gate14 fix 1): facades lifted ~one stop so the small
       // row reads as a lit city, not dark blocks, at thumbnail size.
-      if (cover && back) { g.addColorStop(0, '#102a5e'); g.addColorStop(0.55, '#0a1c46'); g.addColorStop(1, '#050f2c'); } // polish80 dark navy
-      else if (cover) { g.addColorStop(0, '#173a7c'); g.addColorStop(0.55, '#0f285c'); g.addColorStop(1, '#071838'); }
+      if (cover && back) { g.addColorStop(0, '#1a3a7c'); g.addColorStop(0.55, '#122a66'); g.addColorStop(1, '#0a1c46'); } // polish122 lighter cover city // polish80 dark navy
+      else if (cover) { g.addColorStop(0, '#24509c'); g.addColorStop(0.55, '#183a7c'); g.addColorStop(1, '#0f285c'); }
       else if (back) { g.addColorStop(0, '#4c338e'); g.addColorStop(0.55, '#35206e'); g.addColorStop(1, '#1d1247'); }
       else { g.addColorStop(0, '#6834bc'); g.addColorStop(0.55, '#44208c'); g.addColorStop(1, '#23104f'); }
       ctx.fillStyle = g;
