@@ -60,7 +60,7 @@ function windows(ctx, b, t, back, cover = false) {
   const cols = 4, rowsN = Math.max(3, Math.floor(b.h / 30));
   for (let c = 0; c < cols; c++) for (let r = 0; r < rowsN; r++) {
     const lit = rng();
-    if (lit < (cover ? 0.80 : 0.30)) continue; // polish121 quieter cover windows // polish80: cover windows thinned further (polish118 quiet behind type)
+    if (lit < (cover ? 0.88 : 0.30)) continue; // polish123 quieter cover windows // polish80: cover windows thinned further (polish118 quiet behind type)
     const flicker = 0.75 + 0.25 * Math.sin(t * 2 + b.seed % 17 + r * 1.7 + c);
     const wx = b.x + 8 + c * (b.w - 16) / cols, wy = b.top + 16 + r * 28;
     if (wy > 592) continue;

@@ -732,8 +732,8 @@ export class HeadbuttComet60 {
     if (cover) {
       // polish80: dark navy contrast field (gate96 lighter/busier cover
       // fault); same cool hue family, warm bottom stops removed
-      sky.addColorStop(0, '#2a0e9e'); sky.addColorStop(0.22, '#4522c4'); sky.addColorStop(0.42, '#5c3ae8'); // polish122 brighter still (kiencx call: darker up front)
-      sky.addColorStop(0.72, '#a844dc'); sky.addColorStop(0.90, '#e848bc'); sky.addColorStop(1, '#8c2ea4');
+      sky.addColorStop(0, '#210a8c'); sky.addColorStop(0.22, '#3a1cb4'); sky.addColorStop(0.42, '#5234e0'); // polish123 mid-bright (p122 brew90: brighter but cluttered)
+      sky.addColorStop(0.72, '#9c3ed2'); sky.addColorStop(0.90, '#de41b6'); sky.addColorStop(1, '#822a9c');
     } else if (over && this.won) {
       sky.addColorStop(0, '#1c0a52'); sky.addColorStop(0.45, '#6d1a6e');
       sky.addColorStop(0.78, '#e85a7a'); sky.addColorStop(1, '#ffb02a');
@@ -764,7 +764,7 @@ export class HeadbuttComet60 {
       ctx.fillStyle = alert; ctx.fillRect(0, 0, W, H);
     }
     const horizon = ctx.createRadialGradient(512, 620, 60, 512, 620, 720);
-    horizon.addColorStop(0, cover ? 'rgba(255,60,190,.58)' : 'rgba(255,80,190,.3)');
+    horizon.addColorStop(0, cover ? 'rgba(255,60,190,.50)' : 'rgba(255,80,190,.3)');
     horizon.addColorStop(1, 'rgba(0,210,235,0)');
     ctx.fillStyle = horizon; ctx.fillRect(0, 0, W, H);
     // --- far parallax skyline + haze ---
@@ -776,7 +776,7 @@ export class HeadbuttComet60 {
       ctx.fillRect(x + fw * 0.22, 606 - fh - 16, fw * 0.5, 16);
       const wr = makeRng(1000 + Math.floor(x));
       for (let i = 0; i < 14; i++) {
-        if (wr() < (cover ? 0.78 : 0.45)) continue; // polish121 fewer far windows on cover
+        if (wr() < (cover ? 0.94 : 0.45)) continue; // polish123 far windows near-off on cover
         ctx.fillStyle = wr() > 0.6 ? `rgba(255,224,110,${cover ? 0.12 : 0.4})` : `rgba(150,248,255,${cover ? 0.09 : 0.34})` // polish118 dimmer far windows;
         ctx.fillRect(x + 5 + wr() * (fw - 12), 606 - fh + 12 + wr() * (fh - 30), 4, 6);
       }
@@ -800,8 +800,8 @@ export class HeadbuttComet60 {
     }
     if (cover) { // aurora ribbons + distant comets: no empty sky
       ctx.lineCap = 'round';
-      for (const [col, lw, dy] of [['rgba(55,244,255,.10)', 30, 0], ['rgba(255,79,216,.08)', 22, 44],
-        ['rgba(93,255,157,.06)', 16, 82]]) {
+      for (const [col, lw, dy] of [['rgba(55,244,255,.05)', 26, 0], ['rgba(255,79,216,.04)', 18, 44],
+        ['rgba(93,255,157,.03)', 12, 82]]) { // polish123 aurora near-off, cleaner first screen
         ctx.strokeStyle = col; ctx.lineWidth = lw;
         ctx.beginPath(); ctx.moveTo(690, 36 + dy); // polish117 aurora clear of title zone
         ctx.bezierCurveTo(720, -6 + dy, 850, 92 + dy, 1040, 30 + dy); ctx.stroke();
@@ -813,7 +813,7 @@ export class HeadbuttComet60 {
       wash.addColorStop(1, 'rgba(6,2,44,.16)'); // polish121 thinner wash, brighter
       ctx.fillStyle = wash; ctx.fillRect(0, 240, W, H - 240);
       const stage = ctx.createRadialGradient(610, 370, 60, 610, 370, 500);
-      stage.addColorStop(0, 'rgba(0,235,255,.82)'); stage.addColorStop(0.55, 'rgba(0,190,255,.40)'); // polish122 lit depth-stack glow
+      stage.addColorStop(0, 'rgba(0,235,255,.72)'); stage.addColorStop(0.55, 'rgba(0,190,255,.34)'); // polish123 lit depth-stack glow, calmer
       stage.addColorStop(1, 'rgba(0,170,230,0)');
       ctx.fillStyle = stage; ctx.fillRect(160, 0, W - 160, H);
       const key = ctx.createRadialGradient(848, 358, 20, 848, 358, 500); // polish121 key follows giant comet
