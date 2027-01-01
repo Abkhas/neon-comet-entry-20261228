@@ -887,14 +887,14 @@ export class HeadbuttComet60 {
       ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(738, 400, 150, 0, 7); ctx.fill();
       ctx.lineCap = 'round';
       // impact streak shards radiating from the headbutt contact
-      for (const [ang, len, col] of [[-1.9, 108, '#ffe600'],
-        [-1.15, 94, '#ffe45e'], [2.55, 102, '#ff8a00'], [-2.65, 82, '#ffffff']]) { // polish124 bigger contact splash, clear of both eyes
+      for (const [ang, len, col] of [[-1.9, 88, '#ffe600'],
+        [-1.15, 76, '#ffe45e'], [2.55, 84, '#ff8a00']]) { // polish119 streaks steep/short, clear of both eyes
         const x0 = 738 + Math.cos(ang) * 44, y0 = 400 + Math.sin(ang) * 44;
         const x1 = 738 + Math.cos(ang) * len, y1 = 400 + Math.sin(ang) * len;
-        ctx.strokeStyle = col; ctx.lineWidth = 21; // polish124 splash punch
+        ctx.strokeStyle = col; ctx.lineWidth = 15;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(x1, y1, 13, 0, 7); ctx.fill(); // polish124
+        ctx.beginPath(); ctx.arc(x1, y1, 10, 0, 7); ctx.fill();
       }
       // p62 full-body diagonal restored (gate82: the p65 dock sliced
       // across the cat, caizhao 0.35 floor breach both orders);
@@ -1142,25 +1142,24 @@ export class HeadbuttComet60 {
     segLine([{ t: 'SAVE ', col: '#ffffff' }, { t: '24 ROOFS', col: '#ff6b85' }],
       36, 434, 46, { glow: 0, strokeDiv: 7 }); // polish121 stacked goal line full size
     ctx.restore();
-    // polish120 labelled hazard (caizhao YOU + bite countdown):
-    // YOU tag with arrow on the cat, countdown chip on the comet.
+    // polish125 SUBTRACTIVE (p124 label enlargement died 0.55/0.55:
+    // text-heavy, stacked pills diluting focal): the YOU pill +
+    // arrow furniture is DELETED and YOU is painted straight onto
+    // the cat's body beside its bell, integrated into the art.
+    // Same word, same size class, one less stacked pill between
+    // SAVE 24 ROOFS and PLAY; ROOF IN countdown chip held.
     ctx.save();
-    ctx.fillStyle = '#00c2e8'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; // polish124 unified sticker labels
-    ctx.shadowColor = 'rgba(0,220,255,.8)'; ctx.shadowBlur = 8;
-    ctx.beginPath(); ctx.roundRect(306, 460, 128, 56, 28); ctx.fill(); ctx.stroke(); // polish124 YOU bigger
-    ctx.shadowBlur = 0;
-    ctx.beginPath(); ctx.moveTo(404, 500); ctx.lineTo(462, 522); ctx.lineTo(392, 508); ctx.closePath();
-    ctx.fillStyle = '#00c2e8'; ctx.fill(); ctx.stroke();
-    this.text(ctx, 'YOU', 370, 489, 40, '#ffffff', 'center', 0, true, 1, 40); // polish124
+    ctx.translate(512, 520); ctx.rotate(-0.07);
+    this.text(ctx, 'YOU', 0, 0, 36, '#aefcff', 'center', 6, true, 2, 7);
     ctx.restore();
     ctx.save();
-    ctx.fillStyle = '#d9043d'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; // polish124
+    ctx.fillStyle = '#d9043d'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
     ctx.shadowColor = 'rgba(255,47,109,.85)'; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.roundRect(738, 22, 276, 62, 31); ctx.fill(); ctx.stroke(); // polish124 countdown bigger
+    ctx.beginPath(); ctx.roundRect(752, 26, 252, 54, 27); ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0;
     ctx.beginPath(); ctx.moveTo(858, 78); ctx.lineTo(892, 118); ctx.lineTo(826, 80); ctx.closePath();
     ctx.fillStyle = '#d9043d'; ctx.fill(); ctx.stroke();
-    this.text(ctx, 'ROOF IN 0.5s', 876, 54, 40, '#ffffff', 'center', 0, true, 0, 40); // polish124
+    this.text(ctx, 'ROOF IN 0.5s', 878, 54, 34, '#ffffff', 'center', 0, true, 0, 40);
     ctx.restore();
     // PLAY pill bottom-left, dominant, below the tail/belly line
     ctx.shadowColor = '#ffb02a'; ctx.shadowBlur = 10;
@@ -1187,8 +1186,8 @@ export class HeadbuttComet60 {
     ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(376, 556, 624, 10);
     ctx.restore();
     this.drawHouseIcon(ctx, 410, 586, 1.1);
-    ctx.save(); ctx.translate(702, 587); ctx.scale(0.88, 1); // polish124 shorter chip, bigger type (BOSS HP misread as 1; 24 already in SAVE line)
-    this.text(ctx, '1 MISS = 1 ROOF · 6 WAVES · BOSS HP 3', 0, 0, 34, '#ffffff', 'center', 0, true, 0, 40);
+    ctx.save(); ctx.translate(706, 587); ctx.scale(0.80, 1);
+    this.text(ctx, '1 MISS = 1 OF 24 ROOFS · 6 WAVES · BOSS HP 3', 0, 0, 30, '#ffffff', 'center', 0, true, 0, 40);
     ctx.restore();
   }
   drawPlayHud(ctx, standing, wave, remain) {
